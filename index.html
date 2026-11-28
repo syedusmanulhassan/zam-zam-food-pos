@@ -372,6 +372,2593 @@
       display: grid;
       grid-template-columns: repeat(5, 1fr);
       gap: 12px;
+    }
+
+    @media (max-width: 1100px) {
+      .kpi-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+      .kpi-grid .kpi-card:last-child {
+        grid-column: 1 / -1;
+      }
+    }
+
+    .kpi-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 15px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.16);
+      min-width: 0;
+    }
+
+    .kpi-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold-light), #ffffff, var(--gold-light), var(--gold-dark));
+      background-size: 200% 100%;
+      animation: lightSweep 5s linear infinite;
+    }
+
+    .kpi-card.green-accent::before {
+      background: linear-gradient(90deg, #15803d, #4ade80, #ffffff, #4ade80, #15803d);
+      background-size: 200% 100%;
+      animation: lightSweep 5s linear infinite;
+    }
+
+    .kpi-card.red-accent::before {
+      background: linear-gradient(90deg, #991b1b, #f87171, #ffffff, #f87171, #991b1b);
+      background-size: 200% 100%;
+      animation: lightSweep 5s linear infinite;
+    }
+
+    .kpi-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-secondary);
+      margin-bottom: 5px;
+    }
+
+    .kpi-value {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      word-break: break-word;
+    }
+
+    .kpi-sub {
+      font-size: 0.73rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    /* Views */
+    .view-section {
+      display: none;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    .section-gap {
+      margin-top: 18px;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.16);
+      width: 100%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(253, 224, 115, 0.55), rgba(255, 255, 255, 0.7), rgba(253, 224, 115, 0.55), transparent);
+      background-size: 200% 100%;
+      animation: lightSweep 6s linear infinite;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--gold-light);
+    }
+
+    /* Forms */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    input, select, textarea {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+      width: 100%;
+      min-width: 0;
+    }
+
+    input::placeholder {
+      color: var(--text-muted);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--gold);
+      background: #4d566e;
+    }
+
+    input[readonly] {
+      background: #252a36;
+      color: var(--gold-light);
+      font-weight: 700;
+    }
+
+    /* Deal Toggle Box */
+    .deal-box {
+      background: rgba(240, 196, 58, 0.09);
+      border: 1px dashed var(--border-gold);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      margin: 16px 0;
+    }
+
+    .deal-toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .switch-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--gold-light);
+    }
+
+    .switch-label input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--gold);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* Line Items */
+    .items-section {
+      margin-top: 16px;
+    }
+
+    .items-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      gap: 10px;
+    }
+
+    .item-row {
+      display: grid;
+      grid-template-columns: 2.3fr 0.75fr 1fr 1fr 38px;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .item-line-total {
+      text-align: right;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      padding-right: 4px;
+      white-space: nowrap;
+    }
+
+    .btn-icon-del {
+      background: var(--red-soft);
+      color: #fecaca;
+      border: 1px solid rgba(229, 57, 53, 0.4);
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .btn-icon-del:hover {
+      background: var(--red);
+      color: #fff;
+    }
+
+    /* Buttons */
+    .btn {
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+      color: #1a1e26;
+    }
+
+    .btn-gold:hover {
+      filter: brightness(1.07);
+    }
+
+    .btn-red {
+      background: var(--red);
+      color: #fff;
+    }
+
+    .btn-red:hover {
+      background: #c62828;
+    }
+
+    .btn-outline {
+      background: var(--bg-elevated);
+      border-color: var(--border);
+      color: var(--text-primary);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--gold);
+      color: var(--gold-light);
+    }
+
+    .btn-share-main {
+      background: #22c55e;
+      color: #102418;
+    }
+
+    .btn-share-main:hover {
+      filter: brightness(1.05);
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 0.76rem;
+    }
+
+    .row-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: nowrap;
+    }
+
+    .actions-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    /* Mobile Specific Layout Fixes */
+    @media (max-width: 768px) {
+      .topbar {
+        position: static;
+      }
+
+      .topbar-inner {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        padding: 12px 14px;
+      }
+
+      .nav-controls {
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+        gap: 8px;
+      }
+
+      .nav-top-actions {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 8px;
+        width: 100%;
+      }
+
+      .month-picker {
+        width: 100%;
+      }
+
+      .tabs {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        width: 100%;
+        gap: 4px;
+      }
+
+      .tab-btn {
+        padding: 8px 6px;
+        font-size: 0.76rem;
+        text-align: center;
+      }
+
+      .container {
+        padding: 14px 12px 48px;
+      }
+
+      .card {
+        padding: 16px 14px;
+      }
+
+      .item-row {
+        grid-template-columns: 1fr 1fr auto auto;
+        gap: 8px;
+        background: var(--bg-elevated);
+        border: 1px solid var(--border);
+        padding: 10px;
+        border-radius: var(--radius-sm);
+      }
+
+      .item-row .it-name {
+        grid-column: 1 / -1;
+      }
+
+      .item-line-total {
+        font-size: 0.85rem;
+        padding: 0 4px;
+      }
+
+      .actions-bar {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .actions-bar .btn {
+        width: 100%;
+        padding: 12px;
+      }
+    }
+
+    /* Share Modal */
+    .share-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(18, 22, 30, 0.76);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 150;
+      overflow-y: auto;
+    }
+
+    .share-modal-backdrop.open {
+      display: flex;
+    }
+
+    .share-modal-box {
+      width: 100%;
+      max-width: 540px;
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-gold);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    .modal-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-top h3 {
+      font-size: 1.02rem;
+      color: var(--gold-light);
+      font-weight: 800;
+    }
+
+    .share-primary-row {
+      margin-top: 12px;
+    }
+
+    .share-fallback-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 480px) {
+      .share-fallback-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Invoice Paper */
+    .invoice-paper {
+      background: #ffffff;
+      border: 2px solid var(--gold);
+      border-radius: 14px;
+      padding: 16px;
+      color: #1e293b;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .invoice-paper::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--red) 0%, var(--gold) 50%, var(--red) 100%);
+    }
+
+    .inv-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1.5px solid #e2e8f0;
+      flex-wrap: wrap;
+    }
+
+    .inv-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .inv-shop-name {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #1e293b;
+    }
+
+    .inv-shop-meta {
+      font-size: 0.7rem;
+      color: #475569;
+      line-height: 1.35;
+      margin-top: 2px;
+    }
+
+    .inv-badge-box {
+      text-align: right;
+    }
+
+    .inv-title-tag {
+      display: inline-block;
+      background: var(--red);
+      color: #fff;
+      font-size: 0.66rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      letter-spacing: 0.7px;
+    }
+
+    .inv-num {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-top: 4px;
+    }
+
+    .inv-date {
+      font-size: 0.72rem;
+      color: #64748b;
+    }
+
+    .inv-customer-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin: 12px 0;
+    }
+
+    .inv-cust-label {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #b45309;
+      font-weight: 800;
+    }
+
+    .inv-cust-name {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .inv-cust-phone {
+      font-size: 0.76rem;
+      color: #475569;
+    }
+
+    .inv-deal-banner {
+      background: #fef9c3;
+      border-left: 4px solid var(--gold-dark);
+      padding: 7px 11px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+      font-size: 0.78rem;
+      color: #713f12;
+      font-weight: 700;
+    }
+
+    .inv-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 12px;
+    }
+
+    .inv-table th {
+      text-align: left;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      color: #1e293b;
+      background: #f1f5f9;
+      padding: 7px 6px;
+      border-bottom: 1.5px solid #cbd5e1;
+    }
+
+    .inv-table th:nth-child(2),
+    .inv-table td:nth-child(2) {
+      text-align: center;
+    }
+
+    .inv-table th:nth-child(3),
+    .inv-table td:nth-child(3),
+    .inv-table th:nth-child(4),
+    .inv-table td:nth-child(4) {
+      text-align: right;
+    }
+
+    .inv-table td {
+      padding: 8px 6px;
+      font-size: 0.8rem;
+      border-bottom: 1px dashed #cbd5e1;
+      color: #1e293b;
+    }
+
+    .inv-totals {
+      margin-left: auto;
+      width: 100%;
+      max-width: 250px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 0.8rem;
+    }
+
+    .inv-tot-row {
+      display: flex;
+      justify-content: space-between;
+      color: #475569;
+    }
+
+    .inv-tot-row.grand {
+      border-top: 1.5px solid #cbd5e1;
+      padding-top: 7px;
+      margin-top: 2px;
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .inv-tot-row.pending {
+      color: #dc2626;
+      font-weight: 700;
+    }
+
+    .inv-footer {
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .status-pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+    }
+
+    .data-table .status-paid {
+      background: var(--green-soft);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.4);
+    }
+
+    .data-table .status-partial {
+      background: rgba(240, 196, 58, 0.2);
+      color: var(--gold-light);
+      border: 1px solid rgba(240, 196, 58, 0.45);
+    }
+
+    .data-table .status-pending {
+      background: var(--red-soft);
+      color: #fca5a5;
+      border: 1px solid rgba(229, 57, 53, 0.4);
+    }
+
+    .invoice-paper .status-paid {
+      background: #dcfce7;
+      color: #15803d;
+      border: 1px solid #86efac;
+    }
+
+    .invoice-paper .status-partial {
+      background: #fef9c3;
+      color: #a16207;
+      border: 1px solid #fde047;
+    }
+
+    .invoice-paper .status-pending {
+      background: #fee2e2;
+      color: #b91c1c;
+      border: 1px solid #fca5a5;
+    }
+
+    .inv-thanks {
+      font-size: 0.72rem;
+      color: #475569;
+      text-align: right;
+    }
+
+    /* Data Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border-radius: var(--radius-sm);
+    }
+
+    table.data-table {
+      width: 100%;
+      min-width: 720px;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+
+    table.data-table th {
+      text-align: left;
+      padding: 10px 12px;
+      background: var(--bg-elevated);
+      color: var(--gold-light);
+      font-size: 0.73rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    table.data-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-primary);
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+
+    table.data-table tr:hover td {
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(14px);
+      background: var(--bg-elevated);
+      border: 1px solid var(--gold);
+      color: #fff;
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      z-index: 999;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Print Styles */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #invoicePreviewCard, #invoicePreviewCard * {
+        visibility: visible;
+      }
+      #invoicePreviewCard {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 100%;
+        max-width: 100%;
+        border: 2px solid #000;
+        box-shadow: none;
+        background: #ffffff !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LOGIN SCREEN -->
+  <div id="loginScreen" class="login-screen">
+    <div class="login-card">
+      <div class="login-brand">
+        <div id="loginLogoSlot" class="brand-mark-box lg"></div>
+        <h2>ZAM ZAM <span>FOOD</span></h2>
+        <p>Billing, Inventory & Profit Portal</p>
+      </div>
+
+      <form class="login-form" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="loginEmail" placeholder="Enter your email" required autocomplete="email" />
+        </div>
+
+        <div class="form-group">
+          <label>Password</label>
+          <div class="pass-wrap">
+            <input type="password" id="loginPassword" placeholder="Enter password" required autocomplete="current-password" />
+            <button type="button" class="pass-toggle" onclick="togglePasswordVisibility()">Show</button>
+          </div>
+        </div>
+
+        <div id="loginErrorMsg" class="login-error">Invalid Email or Password</div>
+
+        <button type="submit" id="loginSubmitBtn" class="btn btn-gold" style="width:100%; padding:12px; font-size:0.95rem;">
+          Sign In
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MAIN APP SHELL -->
+  <div id="appShell">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div id="headerLogoSlot" class="brand-mark-box logo-trigger" title="Click to replace logo" onclick="document.getElementById('logoUploadInput').click()"></div>
+          <input type="file" id="logoUploadInput" accept="image/*" style="display:none" onchange="handleLogoUpload(event)" />
+          <div class="brand-title">
+            <h1>ZAM ZAM <span>FOOD</span></h1>
+            <p>New Canal Park Main Taj Bagh, Opp. Gourmet Bakery, Lahore</p>
+          </div>
+        </div>
+
+        <div class="nav-controls">
+          <div class="nav-top-actions">
+            <input type="month" id="activeMonthInput" class="month-picker" onchange="onMonthChange()" />
+            <button type="button" class="btn btn-outline btn-sm" onclick="logoutUser()">Logout</button>
+          </div>
+          <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('invoiceTab', this)">New Invoice</button>
+            <button class="tab-btn" onclick="switchTab('costTab', this)">Costs & Purchases</button>
+            <button class="tab-btn" onclick="switchTab('dashboardTab', this)">Sales Dashboard</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- TAB 1: NEW INVOICE + CUSTOMER RECORD WITH SHARE BUTTON BELOW -->
+      <section id="invoiceTab" class="view-section active">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Create Customer Invoice</div>
+            <button type="button" class="btn btn-outline btn-sm" onclick="resetInvoiceForm()">+ New Bill</button>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Invoice Number</label>
+              <input type="text" id="invNumber" oninput="syncTotalsOnly()" />
+            </div>
+            <div class="form-group">
+              <label>Date</label>
+              <input type="date" id="invDate" oninput="syncTotalsOnly()" />
+            </div>
+            <div class="form-group">
+              <label>Customer Name</label>
+              <input type="text" id="custName" placeholder="Name" oninput="syncTotalsOnly()" />
+            </div>
+            <div class="form-group">
+              <label>Customer Phone / WhatsApp</label>
+              <input type="text" id="custPhone" placeholder="e.g. 0300-1234567" oninput="syncTotalsOnly()" />
+            </div>
+          </div>
+
+          <div class="deal-box">
+            <div class="deal-toggle-row">
+              <label class="switch-label">
+                <input type="checkbox" id="isDealToggle" onchange="toggleDealField()" />
+                Deal / Combo Order
+              </label>
+              <span style="font-size:0.78rem; color:var(--text-muted);">Optional</span>
+            </div>
+            <div id="dealNoteContainer" style="display:none; margin-top:10px;">
+              <input type="text" id="dealNoteInput" placeholder="e.g. Family Deal #2 — 2 Zinger Burgers + 1 Large Fries + 1.5L Drink" />
+            </div>
+          </div>
+
+          <div class="items-section">
+            <div class="items-header-row">
+              <label style="color:var(--gold-light); font-size:0.88rem;">Order Items</label>
+              <button type="button" class="btn btn-outline btn-sm" onclick="addItemRow()">+ Add Item</button>
+            </div>
+            <div id="itemsContainer"></div>
+          </div>
+
+          <div class="form-grid" style="margin-top:18px; padding-top:16px; border-top:1px solid var(--border);">
+            <div class="form-group">
+              <label>Discount (PKR)</label>
+              <input type="number" id="discountInput" value="0" min="0" oninput="syncTotalsOnly()" />
+            </div>
+            <div class="form-group">
+              <label>Payment Received (PKR)</label>
+              <input type="number" id="receivedInput" value="0" min="0" oninput="syncTotalsOnly()" />
+            </div>
+            <div class="form-group">
+              <label>Grand Total (PKR)</label>
+              <input type="text" id="grandTotalDisplay" readonly value="Rs. 0" />
+            </div>
+            <div class="form-group">
+              <label>Pending Balance (PKR)</label>
+              <input type="text" id="pendingDisplay" readonly value="Rs. 0" />
+            </div>
+          </div>
+
+          <div class="actions-bar">
+            <button type="button" class="btn btn-outline" onclick="markFullPaid()">Mark Full Paid</button>
+            <button type="button" class="btn btn-share-main" onclick="openCurrentInvoiceShareModal()">Share Invoice</button>
+            <button type="button" class="btn btn-gold" id="saveSaleBtn" onclick="saveSaleToSheet()">Save Invoice</button>
+          </div>
+        </div>
+
+        <!-- Customer Record Below Invoice Builder (Latest on Top + Share Button per Invoice) -->
+        <div class="card section-gap">
+          <div class="card-header">
+            <div class="card-title">Customer Record (Latest on Top)</div>
+            <button type="button" class="btn btn-outline btn-sm" onclick="loadMonthData(true)">Refresh</button>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Customer</th>
+                  <th>Purchased Items / Deal</th>
+                  <th>Total</th>
+                  <th>Received</th>
+                  <th>Pending</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="invoiceSectionRecordBody">
+                <tr><td colspan="8" style="text-align:center; color:var(--text-muted);">No customer invoices for this month yet.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: COSTS & PURCHASES (NEWEST TOP, CREDIT DEDUCTED ONLY WHEN PAID) -->
+      <section id="costTab" class="view-section">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Add Cost / Purchase</div>
+          </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Date</label>
+              <input type="date" id="costDate" />
+            </div>
+            <div class="form-group">
+              <label>Category</label>
+              <select id="costCategory">
+                <option value="Raw Material">Raw Material (Chicken, Oil, Flour, Spices)</option>
+                <option value="Packaging">Packaging (Boxes, Bags, Wrappers)</option>
+                <option value="Utility / Gas">Utility / Gas / Cylinder / Electricity</option>
+                <option value="Staff / Other">Staff / Salary / Other</option>
+              </select>
+            </div>
+            <div class="form-group full">
+              <label>What Was Purchased / Description</label>
+              <input type="text" id="costDesc" placeholder="e.g. 20kg Boneless Chicken & Cooking Oil" />
+            </div>
+            <div class="form-group">
+              <label>Supplier / Vendor</label>
+              <input type="text" id="costSupplier" placeholder="e.g. Al-Madina Poultry" />
+            </div>
+            <div class="form-group">
+              <label>Quantity / Unit</label>
+              <input type="text" id="costQtyUnit" placeholder="e.g. 20 kg / 1 Cylinder" />
+            </div>
+            <div class="form-group">
+              <label>Amount (PKR)</label>
+              <input type="number" id="costAmount" min="0" placeholder="0" />
+            </div>
+            <div class="form-group">
+              <label>Payment Type</label>
+              <select id="costPayStatus">
+                <option value="Paid">Paid (Deduct From Profit Now)</option>
+                <option value="Credit">Credit (Deduct When Paid)</option>
+              </select>
+            </div>
+            <div class="form-group full">
+              <label>Notes</label>
+              <input type="text" id="costNotes" placeholder="Optional bill # or remarks" />
+            </div>
+          </div>
+          <button type="button" class="btn btn-gold" id="saveCostBtn" style="width:100%; margin-top:16px;" onclick="saveCostToSheet()">
+            Save Cost Entry
+          </button>
+        </div>
+
+        <div class="card section-gap">
+          <div class="card-header">
+            <div class="card-title">Cost & Purchase Entries (Latest on Top)</div>
+            <button type="button" class="btn btn-outline btn-sm" onclick="loadMonthData(true)">Refresh</button>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Category</th>
+                  <th>Purchased Item / Description</th>
+                  <th>Supplier</th>
+                  <th>Qty/Unit</th>
+                  <th>Amount</th>
+                  <th>Type</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="costTableBody">
+                <tr><td colspan="8" style="text-align:center; color:var(--text-muted);">No cost entries for this month.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: SALES DASHBOARD (PURE PROFIT & SALES SUMMARY ONLY) -->
+      <section id="dashboardTab" class="view-section">
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Gross Sales</div>
+            <div class="kpi-value" id="kpiGross">Rs. 0</div>
+            <div class="kpi-sub" id="kpiInvoicesCount">0 invoices</div>
+          </div>
+          <div class="kpi-card green-accent">
+            <div class="kpi-label">Cash Received</div>
+            <div class="kpi-value" id="kpiReceived">Rs. 0</div>
+            <div class="kpi-sub">Collected from sales</div>
+          </div>
+          <div class="kpi-card red-accent">
+            <div class="kpi-label">Sales Pending</div>
+            <div class="kpi-value" id="kpiPending">Rs. 0</div>
+            <div class="kpi-sub">Due from customers</div>
+          </div>
+          <div class="kpi-card red-accent">
+            <div class="kpi-label">Paid Cost (Deducted)</div>
+            <div class="kpi-value" id="kpiPaidCost">Rs. 0</div>
+            <div class="kpi-sub" id="kpiCreditCostSub">Credit due: Rs. 0</div>
+          </div>
+          <div class="kpi-card green-accent">
+            <div class="kpi-label">Net Profit</div>
+            <div class="kpi-value" id="kpiProfit">Rs. 0</div>
+            <div class="kpi-sub" id="kpiMargin">Sales − Paid Cost</div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- SHARE INVOICE MODAL -->
+  <div id="shareModal" class="share-modal-backdrop" onclick="handleBackdropClick(event)">
+    <div class="share-modal-box">
+      <div class="modal-top">
+        <h3>Share Invoice</h3>
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeShareModal()">Close ×</button>
+      </div>
+
+      <div id="invoicePreviewCard" class="invoice-paper">
+        <div class="inv-header">
+          <div class="inv-brand">
+            <div id="previewLogoSlot" class="brand-mark-box inv"></div>
+            <div>
+              <div class="inv-shop-name">ZAM ZAM FOOD</div>
+              <div class="inv-shop-meta">
+                New Canal Park Main Taj Bagh,<br />
+                Opposite Gourmet Bakery, Lahore<br />
+                0303-9115889 | 0323-6502324
+              </div>
+            </div>
+          </div>
+          <div class="inv-badge-box">
+            <span class="inv-title-tag">INVOICE</span>
+            <div class="inv-num" id="prevInvNo">#ZZF-1001</div>
+            <div class="inv-date" id="prevInvDate">2026-11-28</div>
+          </div>
+        </div>
+
+        <div class="inv-customer-bar">
+          <div>
+            <div class="inv-cust-label">Billed To</div>
+            <div class="inv-cust-name" id="prevCustName">Walk-in Customer</div>
+            <div class="inv-cust-phone" id="prevCustPhone"></div>
+          </div>
+          <div style="text-align:right;">
+            <span id="prevStatusPill" class="status-pill status-pending">Pending</span>
+          </div>
+        </div>
+
+        <div id="prevDealBanner" class="inv-deal-banner" style="display:none;"></div>
+
+        <table class="inv-table">
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>Qty</th>
+              <th>Rate</th>
+              <th>Total</th>
+            </tr>
+          </thead>
+          <tbody id="prevItemsBody"></tbody>
+        </table>
+
+        <div class="inv-totals">
+          <div class="inv-tot-row">
+            <span>Subtotal</span>
+            <span id="prevSubtotal">Rs. 0</span>
+          </div>
+          <div class="inv-tot-row" id="prevDiscountRow" style="display:none;">
+            <span>Discount</span>
+            <span id="prevDiscount">- Rs. 0</span>
+          </div>
+          <div class="inv-tot-row grand">
+            <span>Grand Total</span>
+            <span id="prevGrandTotal">Rs. 0</span>
+          </div>
+          <div class="inv-tot-row">
+            <span>Received</span>
+            <span id="prevReceived">Rs. 0</span>
+          </div>
+          <div class="inv-tot-row pending" id="prevPendingRow">
+            <span>Pending Balance</span>
+            <span id="prevPending">Rs. 0</span>
+          </div>
+        </div>
+
+        <div class="inv-footer">
+          <div style="font-size:0.72rem; color:#475569;">
+            Thanks for choosing us! For any complaint or feedback, feel free to contact us.
+          </div>
+          <div class="inv-thanks">
+            <strong style="color:#b45309;">Zam Zam Food</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="share-primary-row">
+        <button type="button" class="btn btn-gold" style="width:100%; padding:12px; font-size:0.92rem;" onclick="shareToAllApps()">
+          Share (WhatsApp, Instagram, Facebook & More)
+        </button>
+      </div>
+
+      <div class="share-fallback-grid">
+        <button type="button" class="btn btn-outline" onclick="copyInvoiceText()">Copy Receipt Text</button>
+        <button type="button" class="btn btn-outline" onclick="downloadInvoicePNG()">Download PNG</button>
+      </div>
+      <div style="margin-top:8px;">
+        <button type="button" class="btn btn-red" style="width:100%;" onclick="window.print()">Print / Save PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwUefELTkxJvlFYngLL7xTxM4b8dh7BpHSvhl64bMccLQ6RvQAg5u9NuOATO7cS-Vuu/exec";
+    const AUTH_KEY = "zzf_auth_session";
+    const BRAND_ICON_FILE = "ZamZam logo.png";
+    const SHARE_FOOTER_MSG = "Thanks for choosing us! For any complaint or feedback, feel free to contact us.";
+
+    const BRAND_SVG_MARK = `
+      <svg viewBox="0 0 120 120" width="120" height="120" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="zzGold" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#fde073" />
+            <stop offset="50%" stop-color="#f0c43a" />
+            <stop offset="100%" stop-color="#b47b0e" />
+          </linearGradient>
+        </defs>
+        <rect width="120" height="120" rx="22" fill="#181d26" />
+        <rect x="5" y="5" width="110" height="110" rx="18" fill="none" stroke="url(#zzGold)" stroke-width="2.5" />
+        <circle cx="60" cy="46" r="23" fill="none" stroke="url(#zzGold)" stroke-width="2.5" />
+        <text x="60" y="53" text-anchor="middle" fill="#fde073" font-size="22" font-weight="900" font-family="Plus Jakarta Sans, sans-serif">ZZ</text>
+        <text x="60" y="88" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="800" letter-spacing="1.2" font-family="Plus Jakarta Sans, sans-serif">ZAM ZAM</text>
+        <text x="60" y="103" text-anchor="middle" fill="#f87171" font-size="10" font-weight="800" letter-spacing="2" font-family="Plus Jakarta Sans, sans-serif">FOOD</text>
+      </svg>
+    `;
+
+    let activeSharePayload = null;
+
+    function getBrandImageSource() {
+      const custom = localStorage.getItem("zzf_custom_logo");
+      if (custom) return custom;
+      try {
+        return new URL(BRAND_ICON_FILE, window.location.href).href;
+      } catch (e) {
+        return BRAND_ICON_FILE;
+      }
+    }
+
+    function renderAllBrandLogos() {
+      const slots = ["loginLogoSlot", "headerLogoSlot", "previewLogoSlot"];
+      const src = getBrandImageSource();
+
+      slots.forEach(id => {
+        const slot = document.getElementById(id);
+        if (!slot) return;
+        slot.innerHTML = BRAND_SVG_MARK;
+
+        const img = document.createElement("img");
+        img.alt = "Zam Zam Food";
+        img.style.position = "absolute";
+        img.style.inset = "0";
+        img.style.width = "100%";
+        img.style.height = "100%";
+        img.style.objectFit = "cover";
+        img.onload = () => {
+          slot.innerHTML = "";
+          slot.appendChild(img);
+        };
+        img.src = src;
+      });
+    }
+
+    function setupPWA() {
+      const svgBlob = new Blob([BRAND_SVG_MARK], { type: "image/svg+xml" });
+      const svgUrl = URL.createObjectURL(svgBlob);
+
+      const manifestData = {
+        name: "Zam Zam Food — Billing & Profit Manager",
+        short_name: "Zam Zam Food",
+        start_url: window.location.href,
+        scope: "./",
+        display: "standalone",
+        background_color: "#232833",
+        theme_color: "#232833",
+        orientation: "any",
+        icons: [
+          { src: svgUrl, sizes: "192x192", type: "image/svg+xml", purpose: "any maskable" },
+          { src: svgUrl, sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }
+        ]
+      };
+      const blob = new Blob([JSON.stringify(manifestData)], { type: "application/json" });
+      document.getElementById("dynamicManifestLink").href = URL.createObjectURL(blob);
+
+      if ("serviceWorker" in navigator) {
+        const swCode = `
+          self.addEventListener("install", e => self.skipWaiting());
+          self.addEventListener("activate", e => e.waitUntil(self.clients.claim()));
+          self.addEventListener("fetch", e => {
+            if (e.request.method !== "GET") return;
+            e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
+          });
+        `;
+        const swBlob = new Blob([swCode], { type: "application/javascript" });
+        navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+      }
+    }
+
+    let state = {
+      sales: [],
+      costs: []
+    };
+
+    const MONTHS_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+    // --- AUTHENTICATION ---
+    function togglePasswordVisibility() {
+      const inp = document.getElementById("loginPassword");
+      const btn = document.querySelector(".pass-toggle");
+      if (inp.type === "password") {
+        inp.type = "text";
+        btn.textContent = "Hide";
+      } else {
+        inp.type = "password";
+        btn.textContent = "Show";
+      }
+    }
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById("loginEmail").value.trim();
+      const password = document.getElementById("loginPassword").value.trim();
+      const errBox = document.getElementById("loginErrorMsg");
+      const btn = document.getElementById("loginSubmitBtn");
+
+      errBox.style.display = "none";
+      btn.disabled = true;
+      btn.textContent = "Signing in...";
+
+      try {
+        const res = await fetch(SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "login", email, password })
+        });
+        const json = await res.json();
+
+        if (json.ok) {
+          sessionStorage.setItem(AUTH_KEY, json.email || email);
+          unlockApp();
+        } else {
+          errBox.textContent = json.error || "Invalid Email or Password";
+          errBox.style.display = "block";
+        }
+      } catch (err) {
+        if (email.toLowerCase() === "zamzamfood@gmail.com" && password === "ZamZam@786") {
+          sessionStorage.setItem(AUTH_KEY, email);
+          unlockApp();
+        } else {
+          errBox.textContent = "Invalid Email or Password";
+          errBox.style.display = "block";
+        }
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Sign In";
+      }
+    }
+
+    function unlockApp() {
+      document.getElementById("loginScreen").classList.add("hidden");
+      document.getElementById("appShell").classList.add("unlocked");
+      loadMonthData(false);
+    }
+
+    function logoutUser() {
+      sessionStorage.removeItem(AUTH_KEY);
+      document.getElementById("loginPassword").value = "";
+      document.getElementById("appShell").classList.remove("unlocked");
+      document.getElementById("loginScreen").classList.remove("hidden");
+    }
+
+    // --- UTILITIES ---
+    function getTodayISO() {
+      const now = new Date();
+      const offset = now.getTimezoneOffset();
+      const local = new Date(now.getTime() - offset * 60000);
+      return local.toISOString().slice(0, 10);
+    }
+
+    function getCurrentMonthISO() {
+      return getTodayISO().slice(0, 7);
+    }
+
+    function formatMonthKeyFromISO(ym) {
+      const [y, m] = ym.split("-");
+      return `${MONTHS_SHORT[parseInt(m, 10) - 1]}-${y}`;
+    }
+
+    function cleanDateDisplay(val) {
+      const raw = String(val || "").trim();
+      if (!raw) return "-";
+      if (raw.includes("T")) {
+        const d = new Date(raw);
+        if (!isNaN(d.getTime())) {
+          const offset = d.getTimezoneOffset();
+          const local = new Date(d.getTime() - offset * 60000);
+          return local.toISOString().slice(0, 10);
+        }
+        return raw.slice(0, 10);
+      }
+      return raw.slice(0, 10);
+    }
+
+    function formatPKR(val) {
+      const num = Number(val) || 0;
+      return "Rs. " + num.toLocaleString("en-PK");
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 3200);
+    }
+
+    function generateInvoiceNumber() {
+      const now = new Date();
+      const stamp = String(now.getHours()).padStart(2, "0") + String(now.getMinutes()).padStart(2, "0") + String(now.getSeconds()).padStart(2, "0");
+      return "ZZF-" + stamp;
+    }
+
+    function handleLogoUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        localStorage.setItem("zzf_custom_logo", ev.target.result);
+        renderAllBrandLogos();
+        showToast("Logo updated");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function switchTab(tabId, btn) {
+      document.querySelectorAll(".view-section").forEach(s => s.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById(tabId).classList.add("active");
+      btn.classList.add("active");
+    }
+
+    function toggleDealField() {
+      const checked = document.getElementById("isDealToggle").checked;
+      document.getElementById("dealNoteContainer").style.display = checked ? "block" : "none";
+    }
+
+    function addItemRow(name = "", qty = 1, price = "") {
+      const container = document.getElementById("itemsContainer");
+      const row = document.createElement("div");
+      row.className = "item-row";
+      row.innerHTML = `
+        <input type="text" class="it-name" placeholder="Item name (e.g. Zinger Burger)" value="${name}" oninput="syncTotalsOnly()" />
+        <input type="number" class="it-qty" min="1" value="${qty}" placeholder="Qty" oninput="syncTotalsOnly()" />
+        <input type="number" class="it-price" min="0" value="${price}" placeholder="Rate" oninput="syncTotalsOnly()" />
+        <div class="item-line-total">Rs. 0</div>
+        <button type="button" class="btn-icon-del" title="Remove" onclick="removeItemRow(this)">×</button>
+      `;
+      container.appendChild(row);
+      syncTotalsOnly();
+    }
+
+    function removeItemRow(btn) {
+      const container = document.getElementById("itemsContainer");
+      if (container.children.length > 1) {
+        btn.parentElement.remove();
+      } else {
+        const row = btn.parentElement;
+        row.querySelector(".it-name").value = "";
+        row.querySelector(".it-qty").value = 1;
+        row.querySelector(".it-price").value = "";
+      }
+      syncTotalsOnly();
+    }
+
+    function collectItems() {
+      const rows = document.querySelectorAll("#itemsContainer .item-row");
+      const items = [];
+      rows.forEach(row => {
+        const name = row.querySelector(".it-name").value.trim();
+        const qty = Math.max(0, Number(row.querySelector(".it-qty").value) || 0);
+        const price = Math.max(0, Number(row.querySelector(".it-price").value) || 0);
+        const total = qty * price;
+        row.querySelector(".item-line-total").textContent = formatPKR(total);
+        if (name || price > 0) {
+          items.push({
+            name: name || "Food Item",
+            qty: qty || 1,
+            price: price,
+            total: (qty || 1) * price
+          });
+        }
+      });
+      return items;
+    }
+
+    function calculateInvoiceTotals() {
+      const items = collectItems();
+      const subtotal = items.reduce((sum, it) => sum + it.total, 0);
+      const discount = Math.max(0, Number(document.getElementById("discountInput").value) || 0);
+      const grandTotal = Math.max(0, subtotal - discount);
+      const received = Math.max(0, Number(document.getElementById("receivedInput").value) || 0);
+      const pending = Math.max(0, grandTotal - received);
+
+      let status = "Pending";
+      if (grandTotal > 0 && pending === 0) status = "Paid";
+      else if (received > 0 && pending > 0) status = "Partial";
+
+      return { items, subtotal, discount, grandTotal, received, pending, status };
+    }
+
+    function syncTotalsOnly() {
+      const { grandTotal, pending } = calculateInvoiceTotals();
+      document.getElementById("grandTotalDisplay").value = formatPKR(grandTotal);
+      document.getElementById("pendingDisplay").value = formatPKR(pending);
+    }
+
+    function markFullPaid() {
+      const totals = calculateInvoiceTotals();
+      document.getElementById("receivedInput").value = totals.grandTotal;
+      syncTotalsOnly();
+    }
+
+    // Build payload from current form
+    function getCurrentFormInvoicePayload() {
+      const { items, subtotal, discount, grandTotal, received, pending, status } = calculateInvoiceTotals();
+      return {
+        invNo: document.getElementById("invNumber").value.trim() || "ZZF-1001",
+        invDate: document.getElementById("invDate").value || getTodayISO(),
+        custName: document.getElementById("custName").value.trim() || "Walk-in Customer",
+        custPhone: document.getElementById("custPhone").value.trim(),
+        isDeal: document.getElementById("isDealToggle").checked,
+        dealNote: document.getElementById("dealNoteInput").value.trim(),
+        items,
+        summaryText: "",
+        subtotal,
+        discount,
+        grandTotal,
+        received,
+        pending,
+        status
+      };
+    }
+
+    // Open Share Modal for current draft form
+    function openCurrentInvoiceShareModal() {
+      activeSharePayload = getCurrentFormInvoicePayload();
+      renderModalPreview(activeSharePayload);
+      renderAllBrandLogos();
+      document.getElementById("shareModal").classList.add("open");
+    }
+
+    // Open Share Modal from a saved row in Customer Record
+    function openSavedInvoiceShareModal(index) {
+      const s = state.sales[index];
+      if (!s) return;
+
+      const parsedItems = parseSummaryToItems(s.displayItems, s.totalVal);
+      activeSharePayload = {
+        invNo: s.rawInv || "ZZF-SAVED",
+        invDate: s.displayDate || getTodayISO(),
+        custName: s.displayCustomer || "Walk-in Customer",
+        custPhone: s.displayPhone || "",
+        isDeal: Boolean(s.isDeal),
+        dealNote: s.dealNote || "",
+        items: parsedItems,
+        summaryText: s.displayItems || "",
+        subtotal: s.totalVal,
+        discount: 0,
+        grandTotal: s.totalVal,
+        received: s.recvVal,
+        pending: s.pendVal,
+        status: s.statusText
+      };
+
+      renderModalPreview(activeSharePayload);
+      renderAllBrandLogos();
+      document.getElementById("shareModal").classList.add("open");
+    }
+
+    function parseSummaryToItems(summaryText, totalVal) {
+      const clean = String(summaryText || "").trim();
+      if (!clean || clean === "-") {
+        return [{ name: "Order Items", qty: 1, price: totalVal, total: totalVal }];
+      }
+      const parts = clean.split(",").map(p => p.trim()).filter(Boolean);
+      if (!parts.length) {
+        return [{ name: clean, qty: 1, price: totalVal, total: totalVal }];
+      }
+      return parts.map(part => {
+        const match = part.match(/^(.*?)\s*[x×]\s*(\d+)$/i);
+        if (match) {
+          const name = match[1].trim();
+          const qty = Math.max(1, parseInt(match[2], 10) || 1);
+          const lineTot = parts.length === 1 ? totalVal : 0;
+          const rate = qty > 0 && lineTot > 0 ? Math.round(lineTot / qty) : 0;
+          return { name, qty, price: rate, total: lineTot };
+        }
+        return {
+          name: part,
+          qty: 1,
+          price: parts.length === 1 ? totalVal : 0,
+          total: parts.length === 1 ? totalVal : 0
+        };
+      });
+    }
+
+    function closeShareModal() {
+      document.getElementById("shareModal").classList.remove("open");
+    }
+
+    function handleBackdropClick(e) {
+      if (e.target.id === "shareModal") {
+        closeShareModal();
+      }
+    }
+
+    function renderModalPreview(payload) {
+      const p = payload || getCurrentFormInvoicePayload();
+
+      document.getElementById("prevInvNo").textContent = "#" + String(p.invNo).replace(/^#/, "");
+      document.getElementById("prevInvDate").textContent = p.invDate;
+      document.getElementById("prevCustName").textContent = p.custName;
+      document.getElementById("prevCustPhone").textContent = p.custPhone;
+
+      const dealBanner = document.getElementById("prevDealBanner");
+      if (p.isDeal) {
+        dealBanner.style.display = "block";
+        dealBanner.textContent = p.dealNote ? `DEAL / COMBO: ${p.dealNote}` : "SPECIAL DEAL / COMBO ORDER";
+      } else {
+        dealBanner.style.display = "none";
+      }
+
+      const tbody = document.getElementById("prevItemsBody");
+      if (!p.items || p.items.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; color:#64748b; padding:12px;">${escapeHtml(p.summaryText || "Order Items")}</td></tr>`;
+      } else {
+        tbody.innerHTML = p.items.map(it => `
+          <tr>
+            <td>${escapeHtml(it.name)}</td>
+            <td>${it.qty}</td>
+            <td>${it.price > 0 ? it.price.toLocaleString("en-PK") : "-"}</td>
+            <td><strong>${it.total > 0 ? it.total.toLocaleString("en-PK") : "-"}</strong></td>
+          </tr>
+        `).join("");
+      }
+
+      document.getElementById("prevSubtotal").textContent = formatPKR(p.subtotal);
+      const discRow = document.getElementById("prevDiscountRow");
+      if (p.discount > 0) {
+        discRow.style.display = "flex";
+        document.getElementById("prevDiscount").textContent = "- " + formatPKR(p.discount);
+      } else {
+        discRow.style.display = "none";
+      }
+
+      document.getElementById("prevGrandTotal").textContent = formatPKR(p.grandTotal);
+      document.getElementById("prevReceived").textContent = formatPKR(p.received);
+      document.getElementById("prevPending").textContent = formatPKR(p.pending);
+
+      const pill = document.getElementById("prevStatusPill");
+      pill.textContent = p.status;
+      pill.className = "status-pill " + (
+        p.status === "Paid" ? "status-paid" : p.status === "Partial" ? "status-partial" : "status-pending"
+      );
+    }
+
+    function resetInvoiceForm() {
+      document.getElementById("invNumber").value = generateInvoiceNumber();
+      document.getElementById("invDate").value = getTodayISO();
+      document.getElementById("custName").value = "";
+      document.getElementById("custPhone").value = "";
+      document.getElementById("isDealToggle").checked = false;
+      document.getElementById("dealNoteInput").value = "";
+      document.getElementById("dealNoteContainer").style.display = "none";
+      document.getElementById("discountInput").value = 0;
+      document.getElementById("receivedInput").value = 0;
+      document.getElementById("itemsContainer").innerHTML = "";
+      addItemRow();
+    }
+
+    async function saveSaleToSheet() {
+      const { items, subtotal, discount, grandTotal, received, pending, status } = calculateInvoiceTotals();
+      if (items.length === 0 || grandTotal <= 0) {
+        showToast("Please add at least one item with price.");
+        return;
+      }
+
+      const btn = document.getElementById("saveSaleBtn");
+      btn.disabled = true;
+      btn.textContent = "Saving...";
+
+      const payload = {
+        action: "addSale",
+        data: {
+          invoiceNo: document.getElementById("invNumber").value.trim() || generateInvoiceNumber(),
+          date: document.getElementById("invDate").value || getTodayISO(),
+          customerName: document.getElementById("custName").value.trim() || "Walk-in Customer",
+          phone: document.getElementById("custPhone").value.trim(),
+          isDeal: document.getElementById("isDealToggle").checked,
+          dealNote: document.getElementById("dealNoteInput").value.trim(),
+          items: items,
+          subtotal: subtotal,
+          discount: discount,
+          grandTotal: grandTotal,
+          received: received,
+          pending: pending,
+          status: status
+        }
+      };
+
+      try {
+        const res = await fetch(SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        const json = await res.json();
+        if (json.ok) {
+          showToast(`Invoice #${payload.data.invoiceNo} saved`);
+          resetInvoiceForm();
+          loadMonthData(true);
+        } else {
+          showToast("Error saving invoice: " + (json.error || "Unknown error"));
+        }
+      } catch (err) {
+        showToast("Network error while saving invoice.");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Save Invoice";
+      }
+    }
+
+    async function saveCostToSheet() {
+      const desc = document.getElementById("costDesc").value.trim();
+      const amount = Number(document.getElementById("costAmount").value) || 0;
+      if (!desc || amount <= 0) {
+        showToast("Enter purchased item description and valid amount.");
+        return;
+      }
+
+      const btn = document.getElementById("saveCostBtn");
+      btn.disabled = true;
+      btn.textContent = "Saving...";
+
+      const payload = {
+        action: "addCost",
+        data: {
+          expenseId: "EXP-" + Date.now().toString().slice(-6),
+          date: document.getElementById("costDate").value || getTodayISO(),
+          category: document.getElementById("costCategory").value,
+          description: desc,
+          supplier: document.getElementById("costSupplier").value.trim(),
+          qtyUnit: document.getElementById("costQtyUnit").value.trim(),
+          amount: amount,
+          paymentStatus: document.getElementById("costPayStatus").value,
+          notes: document.getElementById("costNotes").value.trim()
+        }
+      };
+
+      try {
+        const res = await fetch(SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        const json = await res.json();
+        if (json.ok) {
+          showToast("Cost entry saved");
+          document.getElementById("costDesc").value = "";
+          document.getElementById("costSupplier").value = "";
+          document.getElementById("costQtyUnit").value = "";
+          document.getElementById("costAmount").value = "";
+          document.getElementById("costNotes").value = "";
+          loadMonthData(true);
+        } else {
+          showToast("Error saving cost: " + (json.error || "Unknown error"));
+        }
+      } catch (err) {
+        showToast("Network error while saving cost.");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Save Cost Entry";
+      }
+    }
+
+    async function markCostPaid(costItem, index) {
+      const ym = document.getElementById("activeMonthInput").value || getCurrentMonthISO();
+      const monthKey = formatMonthKeyFromISO(ym);
+      const localKey = `zzf_paid_credits_${monthKey}`;
+
+      let paidIds = [];
+      try {
+        paidIds = JSON.parse(sessionStorage.getItem(localKey) || "[]");
+      } catch (e) {}
+
+      const idToken = String(costItem.expenseId || costItem.id || `${costItem.description}_${costItem.amount}_${index}`);
+      if (!paidIds.includes(idToken)) {
+        paidIds.push(idToken);
+        sessionStorage.setItem(localKey, JSON.stringify(paidIds));
+      }
+
+      if (state.costs[index]) {
+        state.costs[index].paymentStatus = "Paid";
+      }
+      refreshAllViews();
+      showToast("Credit marked Paid — deducted from profit");
+
+      try {
+        await fetch(SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "updateCostStatus",
+            expenseId: costItem.expenseId || "",
+            description: costItem.description || "",
+            amount: Number(costItem.amount) || 0,
+            month: monthKey,
+            paymentStatus: "Paid"
+          })
+        });
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    async function settlePendingInvoice(invoiceNo, dateStr, grandTotal) {
+      const monthKey = formatMonthKeyFromISO(cleanDateDisplay(dateStr).slice(0, 7) || getCurrentMonthISO());
+      showToast(`Marking #${invoiceNo} paid...`);
+      try {
+        const res = await fetch(SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "updateSalePayment",
+            invoiceNo: invoiceNo,
+            month: monthKey,
+            received: grandTotal
+          })
+        });
+        const json = await res.json();
+        if (json.ok) {
+          showToast(`#${invoiceNo} marked Paid`);
+          loadMonthData(true);
+        }
+      } catch (err) {
+        showToast("Failed to update payment status.");
+      }
+    }
+
+    function normalizeSalesList(rawSales) {
+      return (rawSales || []).map(s => {
+        const rawInv = String(s.invoiceNo || "");
+        const isDateShifted = rawInv.includes("T") || /^\d{4}-\d{2}-\d{2}$/.test(rawInv);
+
+        const displayDate = isDateShifted
+          ? cleanDateDisplay(rawInv)
+          : cleanDateDisplay(s.date);
+
+        const displayCustomer = isDateShifted && String(s.phone || "").includes("-")
+          ? String(s.phone || "Walk-in Customer")
+          : String(s.customerName || "Walk-in Customer");
+
+        const displayPhone = isDateShifted && String(s.phone || "").includes("-")
+          ? String(s.customerName || "")
+          : String(s.phone || "");
+
+        const displayItems = isDateShifted && /^\d+$/.test(String(s.itemsSummary || "").trim())
+          ? `${Number(s.itemsSummary)} items`
+          : String(s.itemsSummary || "-");
+
+        const totalVal = Number(s.grandTotal) || 0;
+        const recvVal = Number(s.received) || 0;
+        const pendVal = Math.max(0, Number(s.pending) || (totalVal - recvVal));
+        const statusText = s.status || (pendVal === 0 && totalVal > 0 ? "Paid" : recvVal > 0 ? "Partial" : "Pending");
+
+        return {
+          rawInv,
+          displayDate,
+          displayCustomer,
+          displayPhone,
+          displayItems,
+          isDeal: Boolean(s.isDeal),
+          dealNote: s.dealNote || "",
+          totalVal,
+          recvVal,
+          pendVal,
+          statusText
+        };
+      }).reverse();
+    }
+
+    function normalizeCostsList(rawCosts, monthKey) {
+      let paidIds = [];
+      try {
+        paidIds = JSON.parse(sessionStorage.getItem(`zzf_paid_credits_${monthKey}`) || "[]");
+      } catch (e) {}
+
+      return (rawCosts || []).map((c, idx) => {
+        const idToken = String(c.expenseId || c.id || `${c.description}_${c.amount}_${idx}`);
+        const isMarkedPaidLocally = paidIds.includes(idToken);
+        const payType = isMarkedPaidLocally ? "Paid" : (c.paymentStatus || "Paid");
+        return {
+          expenseId: c.expenseId || "",
+          date: cleanDateDisplay(c.date),
+          category: c.category || "General",
+          description: c.description || "",
+          supplier: c.supplier || "-",
+          qtyUnit: c.qtyUnit || "-",
+          amount: Number(c.amount) || 0,
+          paymentStatus: payType,
+          notes: c.notes || ""
+        };
+      }).reverse();
+    }
+
+    function computeFinancials() {
+      const grossSales = state.sales.reduce((sum, s) => sum + s.totalVal, 0);
+      const cashReceived = state.sales.reduce((sum, s) => sum + s.recvVal, 0);
+      const pendingReceivable = state.sales.reduce((sum, s) => sum + s.pendVal, 0);
+
+      const paidCost = state.costs
+        .filter(c => String(c.paymentStatus).toLowerCase() === "paid")
+        .reduce((sum, c) => sum + c.amount, 0);
+
+      const creditCost = state.costs
+        .filter(c => String(c.paymentStatus).toLowerCase() !== "paid")
+        .reduce((sum, c) => sum + c.amount, 0);
+
+      const netProfit = grossSales - paidCost;
+      const margin = grossSales > 0 ? ((netProfit / grossSales) * 100).toFixed(1) + "%" : "0.0%";
+
+      return {
+        invoiceCount: state.sales.length,
+        grossSales,
+        cashReceived,
+        pendingReceivable,
+        paidCost,
+        creditCost,
+        netProfit,
+        margin
+      };
+    }
+
+    function refreshAllViews() {
+      updateKPIs();
+      renderCustomerRecordTable();
+      renderCostTable();
+    }
+
+    function applyMonthPayload(json, monthKey) {
+      state.sales = normalizeSalesList(json.sales || []);
+      state.costs = normalizeCostsList(json.costs || [], monthKey);
+
+      sessionStorage.setItem("zzf_cache_" + monthKey, JSON.stringify({
+        sales: state.sales,
+        costs: state.costs
+      }));
+
+      refreshAllViews();
+    }
+
+    async function loadMonthData(notify = false) {
+      const ym = document.getElementById("activeMonthInput").value || getCurrentMonthISO();
+      const monthKey = formatMonthKeyFromISO(ym);
+
+      const cached = sessionStorage.getItem("zzf_cache_" + monthKey);
+      if (cached) {
+        try {
+          const parsed = JSON.parse(cached);
+          state.sales = parsed.sales || [];
+          state.costs = normalizeCostsList(parsed.costs || [], monthKey);
+          refreshAllViews();
+        } catch (e) {}
+      }
+
+      try {
+        const res = await fetch(`${SCRIPT_URL}?action=getMonthData&month=${encodeURIComponent(monthKey)}`);
+        const json = await res.json();
+        if (!json.ok) return;
+        applyMonthPayload(json, monthKey);
+        if (notify) showToast("Updated");
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    function updateKPIs() {
+      const f = computeFinancials();
+      document.getElementById("kpiGross").textContent = formatPKR(f.grossSales);
+      document.getElementById("kpiInvoicesCount").textContent = `${f.invoiceCount} invoices`;
+      document.getElementById("kpiReceived").textContent = formatPKR(f.cashReceived);
+      document.getElementById("kpiPending").textContent = formatPKR(f.pendingReceivable);
+      document.getElementById("kpiPaidCost").textContent = formatPKR(f.paidCost);
+      document.getElementById("kpiCreditCostSub").textContent = `Credit pending: ${formatPKR(f.creditCost)}`;
+      document.getElementById("kpiProfit").textContent = formatPKR(f.netProfit);
+      document.getElementById("kpiMargin").textContent = `Margin: ${f.margin}`;
+    }
+
+    function renderCustomerRecordTable() {
+      const tbody = document.getElementById("invoiceSectionRecordBody");
+      if (!state.sales.length) {
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; color:var(--text-muted);">No customer invoices recorded for this month yet.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = state.sales.map((s, idx) => {
+        const pillClass = s.statusText === "Paid" ? "status-paid" : s.statusText === "Partial" ? "status-partial" : "status-pending";
+        const dealBadge = s.isDeal ? `<div style="color:var(--gold-light); font-size:0.74rem; font-weight:700;">Deal: ${escapeHtml(s.dealNote || "Combo")}</div>` : "";
+        const shareBtn = `<button type="button" class="btn btn-share-main btn-sm" onclick="openSavedInvoiceShareModal(${idx})">Share</button>`;
+        const payBtn = s.pendVal > 0
+          ? `<button type="button" class="btn btn-outline btn-sm" onclick="settlePendingInvoice('${escapeHtml(s.rawInv)}', '${escapeHtml(s.displayDate)}', ${s.totalVal})">Mark Paid</button>`
+          : "";
+
+        return `
+          <tr>
+            <td>${escapeHtml(s.displayDate)}</td>
+            <td>
+              <div><strong>${escapeHtml(s.displayCustomer)}</strong></div>
+              <div style="font-size:0.74rem; color:var(--text-secondary);">${escapeHtml(s.displayPhone)}</div>
+            </td>
+            <td style="white-space:normal; min-width:190px;">
+              <div>${escapeHtml(s.displayItems)}</div>
+              ${dealBadge}
+            </td>
+            <td><strong>${formatPKR(s.totalVal)}</strong></td>
+            <td style="color:#86efac;">${formatPKR(s.recvVal)}</td>
+            <td style="color:${s.pendVal > 0 ? '#fca5a5' : 'var(--text-secondary)'};">${formatPKR(s.pendVal)}</td>
+            <td><span class="status-pill ${pillClass}">${escapeHtml(s.statusText)}</span></td>
+            <td>
+              <div class="row-actions">
+                ${shareBtn}
+                ${payBtn}
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function renderCostTable() {
+      const tbody = document.getElementById("costTableBody");
+      if (!state.costs.length) {
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; color:var(--text-muted);">No cost entries for this month.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = state.costs.map((c, idx) => {
+        const isPaid = String(c.paymentStatus).toLowerCase() === "paid";
+        const pillClass = isPaid ? "status-paid" : "status-partial";
+        const actionHtml = isPaid
+          ? `<span style="color:#86efac; font-size:0.76rem; font-weight:700;">Deducted</span>`
+          : `<button class="btn btn-gold btn-sm" onclick="markCostPaid(state.costs[${idx}], ${idx})">Mark Paid</button>`;
+
+        return `
+          <tr>
+            <td>${escapeHtml(c.date)}</td>
+            <td><span style="color:var(--gold-light); font-weight:600;">${escapeHtml(c.category)}</span></td>
+            <td style="white-space:normal; min-width:180px;">
+              <div><strong>${escapeHtml(c.description)}</strong></div>
+              ${c.notes ? `<div style="font-size:0.74rem; color:var(--text-muted);">${escapeHtml(c.notes)}</div>` : ""}
+            </td>
+            <td>${escapeHtml(c.supplier)}</td>
+            <td>${escapeHtml(c.qtyUnit)}</td>
+            <td><strong>${formatPKR(c.amount)}</strong></td>
+            <td><span class="status-pill ${pillClass}">${escapeHtml(c.paymentStatus)}</span></td>
+            <td>${actionHtml}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function onMonthChange() {
+      loadMonthData(false);
+    }
+
+    function buildReceiptText() {
+      const p = activeSharePayload || getCurrentFormInvoicePayload();
+
+      let lines = [
+        `ZAM ZAM FOOD`,
+        `New Canal Park Main Taj Bagh, Opp. Gourmet Bakery, Lahore`,
+        `0303-9115889 | 0323-6502324`,
+        `------------------------`,
+        `Invoice: #${String(p.invNo).replace(/^#/, "")}`,
+        `Date: ${p.invDate}`,
+        `Customer: ${p.custName}`
+      ];
+
+      if (p.isDeal) {
+        lines.push(`Deal/Combo: ${p.dealNote || "Special Deal"}`);
+      }
+
+      lines.push(`------------------------`);
+      if (p.items && p.items.length > 0 && p.items.some(it => it.total > 0)) {
+        p.items.forEach(it => {
+          lines.push(`• ${it.name} x${it.qty} = Rs. ${it.total.toLocaleString("en-PK")}`);
+        });
+      } else if (p.summaryText) {
+        lines.push(`• ${p.summaryText}`);
+      }
+      lines.push(`------------------------`);
+      if (p.discount > 0) {
+        lines.push(`Subtotal: Rs. ${p.subtotal.toLocaleString("en-PK")}`);
+        lines.push(`Discount: -Rs. ${p.discount.toLocaleString("en-PK")}`);
+      }
+      lines.push(`Grand Total: Rs. ${p.grandTotal.toLocaleString("en-PK")}`);
+      lines.push(`Received: Rs. ${p.received.toLocaleString("en-PK")}`);
+      lines.push(`Pending: Rs. ${p.pending.toLocaleString("en-PK")}`);
+      lines.push(`Status: ${p.status}`);
+      lines.push(SHARE_FOOTER_MSG);
+
+      return lines.join("\n");
+    }
+
+    async function captureInvoiceBlob() {
+      const card = document.getElementById("invoicePreviewCard");
+      const canvas = await html2canvas(card, {
+        backgroundColor: "#ffffff",
+        scale: 2,
+        useCORS: true,
+        allowTaint: true
+      });
+      return new Promise(resolve => canvas.toBlob(resolve, "image/png"));
+    }
+
+    async function shareToAllApps() {
+      const p = activeSharePayload || getCurrentFormInvoicePayload();
+      const invNo = String(p.invNo || "ZZF-1001").replace(/^#/, "");
+      const receiptText = buildReceiptText();
+
+      try {
+        showToast("Opening share menu...");
+        const blob = await captureInvoiceBlob();
+        const file = new File([blob], `${invNo}.png`, { type: "image/png" });
+
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({
+            files: [file],
+            title: `Zam Zam Food - Invoice #${invNo}`,
+            text: receiptText
+          });
+          return;
+        }
+      } catch (err) {
+        if (err.name === "AbortError") return;
+      }
+
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: `Zam Zam Food - Invoice #${invNo}`,
+            text: receiptText
+          });
+          return;
+        } catch (err) {
+          if (err.name === "AbortError") return;
+        }
+      }
+
+      await copyInvoiceText();
+      await downloadInvoicePNG();
+      showToast("Receipt copied & PNG downloaded — paste/attach in any app.");
+    }
+
+    async function copyInvoiceText() {
+      const text = buildReceiptText();
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast("Receipt text copied");
+      } catch (err) {
+        showToast("Copy failed on this browser.");
+      }
+    }
+
+    async function downloadInvoicePNG() {
+      try {
+        showToast("Generating PNG...");
+        const blob = await captureInvoiceBlob();
+        const p = activeSharePayload || getCurrentFormInvoicePayload();
+        const invNo = String(p.invNo || "ZamZam-Invoice").replace(/^#/, "");
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `${invNo}.png`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast("Invoice PNG downloaded");
+      } catch (err) {
+        showToast("Could not generate image.");
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      renderAllBrandLogos();
+      setupPWA();
+      document.getElementById("activeMonthInput").value = getCurrentMonthISO();
+      document.getElementById("costDate").value = getTodayISO();
+      resetInvoiceForm();
+
+      if (sessionStorage.getItem(AUTH_KEY)) {
+        unlockApp();
+      }
+    });
+  </script>
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <meta name="theme-color" content="#232833" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Zam Zam Food" />
+  <title>Zam Zam Food — Billing & Profit Manager</title>
+  <link id="dynamicManifestLink" rel="manifest" />
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-base: #232833;
+      --bg-surface: #2e3442;
+      --bg-elevated: #394052;
+      --bg-input: #434b60;
+      --border: #4e5870;
+      --border-gold: rgba(240, 196, 58, 0.55);
+      --gold: #f0c43a;
+      --gold-light: #fde073;
+      --gold-dark: #c99b18;
+      --red: #e53935;
+      --red-soft: rgba(229, 57, 53, 0.18);
+      --green: #22c55e;
+      --green-soft: rgba(34, 197, 94, 0.18);
+      --text-primary: #ffffff;
+      --text-secondary: #e2e8f0;
+      --text-muted: #b8c2d4;
+      --radius: 14px;
+      --radius-sm: 9px;
+    }
+
+    @keyframes lightSweep {
+      0% {
+        background-position: -200% 0;
+      }
+      100% {
+        background-position: 200% 0;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    /* Locked Square Logo Frames Across App & Invoice */
+    .brand-mark-box {
+      width: 48px;
+      height: 48px;
+      min-width: 48px;
+      min-height: 48px;
+      border-radius: 12px;
+      background: #1a1f29;
+      border: 1.5px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .brand-mark-box.lg {
+      width: 78px;
+      height: 78px;
+      min-width: 78px;
+      min-height: 78px;
+      border-radius: 16px;
+      margin: 0 auto 10px;
+    }
+
+    .brand-mark-box.inv {
+      width: 52px;
+      height: 52px;
+      min-width: 52px;
+      min-height: 52px;
+      border-radius: 10px;
+      background: #1a1f29;
+      border: 1.5px solid var(--gold);
+    }
+
+    .brand-mark-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    .brand-mark-box svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Login Screen */
+    .login-screen {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(145deg, #323949 0%, #1f242e 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 200;
+    }
+
+    .login-screen.hidden {
+      display: none;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 400px;
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-gold);
+      border-radius: 18px;
+      padding: 28px 22px;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.32);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .login-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold-light), #ffffff, var(--gold-light), var(--gold-dark));
+      background-size: 200% 100%;
+      animation: lightSweep 4.5s linear infinite;
+    }
+
+    .login-brand {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .login-brand h2 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+    }
+
+    .login-brand h2 span {
+      color: var(--gold-light);
+    }
+
+    .login-brand p {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin-top: 3px;
+    }
+
+    .login-form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .pass-wrap {
+      position: relative;
+    }
+
+    .pass-toggle {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .pass-toggle:hover {
+      color: var(--gold-light);
+    }
+
+    .login-error {
+      background: var(--red-soft);
+      border: 1px solid rgba(229, 57, 53, 0.5);
+      color: #fee2e2;
+      font-size: 0.8rem;
+      padding: 9px 12px;
+      border-radius: 8px;
+      text-align: center;
+      display: none;
+    }
+
+    /* Main App Shell */
+    #appShell {
+      display: none;
+      width: 100%;
+    }
+
+    #appShell.unlocked {
+      display: block;
+    }
+
+    /* Header */
+    .topbar {
+      background: linear-gradient(180deg, #353c4d 0%, #2a303d 100%);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .topbar::after {
+      content: "";
+      display: block;
+      height: 2px;
+      width: 100%;
+      background: linear-gradient(90deg, transparent, rgba(253, 224, 115, 0.7), rgba(255, 255, 255, 0.85), rgba(253, 224, 115, 0.7), transparent);
+      background-size: 200% 100%;
+      animation: lightSweep 5s linear infinite;
+    }
+
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .logo-trigger {
+      cursor: pointer;
+    }
+
+    .logo-trigger:hover::after {
+      content: "Logo";
+      position: absolute;
+      inset: 0;
+      background: rgba(25, 29, 38, 0.86);
+      color: var(--gold-light);
+      font-size: 10px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .brand-title {
+      min-width: 0;
+    }
+
+    .brand-title h1 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+
+    .brand-title h1 span {
+      color: var(--gold-light);
+    }
+
+    .brand-title p {
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+      line-height: 1.3;
+      margin-top: 2px;
+    }
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .nav-top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .month-picker {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 0.84rem;
+      font-weight: 600;
+      outline: none;
+      width: auto;
+    }
+
+    .month-picker:focus {
+      border-color: var(--gold);
+    }
+
+    .tabs {
+      display: flex;
+      background: var(--bg-base);
+      padding: 4px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      gap: 4px;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      padding: 8px 14px;
+      border-radius: 7px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .tab-btn:hover {
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+      color: #1a1e26;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 18px 16px 56px;
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
       margin-bottom: 18px;
     }
 
