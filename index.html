@@ -9,6 +9,7 @@
   <meta name="apple-mobile-web-app-title" content="Zam Zam Food" />
   <title>Zam Zam Food — Billing & Profit Manager</title>
   <link id="dynamicManifestLink" rel="manifest" />
+  <link id="appleTouchIconLink" rel="apple-touch-icon" href="ZamZam logo.png" />
   <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -78,19 +79,19 @@
     }
 
     .brand-mark-box.lg {
-      width: 78px;
-      height: 78px;
-      min-width: 78px;
-      min-height: 78px;
+      width: 82px;
+      height: 82px;
+      min-width: 82px;
+      min-height: 82px;
       border-radius: 16px;
       margin: 0 auto 10px;
     }
 
     .brand-mark-box.inv {
-      width: 52px;
-      height: 52px;
-      min-width: 52px;
-      min-height: 52px;
+      width: 54px;
+      height: 54px;
+      min-width: 54px;
+      min-height: 54px;
       border-radius: 10px;
       background: #1a1f29;
       border: 1.5px solid var(--gold);
@@ -1550,7 +1551,7 @@
 
         <div class="inv-footer">
           <div style="font-size:0.72rem; color:#475569;">
-            Thanks for choosing us! For any complaint or feedback, feel free to contact us.
+            Thanks for buying from Zam Zam Food! For any complaint or feedback, feel free to contact us.
           </div>
           <div class="inv-thanks">
             <strong style="color:#b45309;">Zam Zam Food</strong>
@@ -1565,7 +1566,7 @@
       </div>
 
       <div class="share-fallback-grid">
-        <button type="button" class="btn btn-outline" onclick="copyInvoiceText()">Copy Receipt Text</button>
+        <button type="button" class="btn btn-outline" onclick="copyInvoiceText()">Copy Share Text</button>
         <button type="button" class="btn btn-outline" onclick="downloadInvoicePNG()">Download PNG</button>
       </div>
       <div style="margin-top:8px;">
@@ -1580,7 +1581,7 @@
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwUefELTkxJvlFYngLL7xTxM4b8dh7BpHSvhl64bMccLQ6RvQAg5u9NuOATO7cS-Vuu/exec";
     const AUTH_KEY = "zzf_auth_session";
     const BRAND_ICON_FILE = "ZamZam logo.png";
-    const SHARE_FOOTER_MSG = "Thanks for choosing us! For any complaint or feedback, feel free to contact us.";
+    const SHARE_TEXT_MSG = "Thanks for buying from Zam Zam Food! For any complaint or feedback, feel free to contact us.";
 
     const BRAND_SVG_MARK = `
       <svg viewBox="0 0 120 120" width="120" height="120" xmlns="http://www.w3.org/2000/svg">
@@ -1628,6 +1629,7 @@
         img.style.width = "100%";
         img.style.height = "100%";
         img.style.objectFit = "cover";
+        img.style.objectPosition = "center";
         img.onload = () => {
           slot.innerHTML = "";
           slot.appendChild(img);
@@ -1636,9 +1638,57 @@
       });
     }
 
-    function setupPWA() {
-      const svgBlob = new Blob([BRAND_SVG_MARK], { type: "image/svg+xml" });
-      const svgUrl = URL.createObjectURL(svgBlob);
+    function buildSquarePngIcon(imgSrc, size = 512) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.crossOrigin = "anonymous";
+        img.onload = () => {
+          const canvas = document.createElement("canvas");
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext("2d");
+
+          ctx.fillStyle = "#181d26";
+          ctx.fillRect(0, 0, size, size);
+
+          const iw = img.naturalWidth || img.width || size;
+          const ih = img.naturalHeight || img.height || size;
+          const scale = Math.max(size / iw, size / ih);
+          const drawW = iw * scale;
+          const drawH = ih * scale;
+          const dx = (size - drawW) / 2;
+          const dy = (size - drawH) / 2;
+
+          ctx.drawImage(img, dx, dy, drawW, drawH);
+          resolve(canvas.toDataURL("image/png"));
+        };
+        img.onerror = () => {
+          const canvas = document.createElement("canvas");
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext("2d");
+          ctx.fillStyle = "#181d26";
+          ctx.fillRect(0, 0, size, size);
+          ctx.strokeStyle = "#f0c43a";
+          ctx.lineWidth = Math.max(6, size * 0.03);
+          ctx.strokeRect(size * 0.06, size * 0.06, size * 0.88, size * 0.88);
+          ctx.fillStyle = "#fde073";
+          ctx.font = `900 ${Math.round(size * 0.22)}px sans-serif`;
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText("ZZF", size / 2, size / 2);
+          resolve(canvas.toDataURL("image/png"));
+        };
+        img.src = imgSrc;
+      });
+    }
+
+    async function setupPWA() {
+      const src = getBrandImageSource();
+      const icon192 = await buildSquarePngIcon(src, 192);
+      const icon512 = await buildSquarePngIcon(src, 512);
+
+      document.getElementById("appleTouchIconLink").href = icon512;
 
       const manifestData = {
         name: "Zam Zam Food — Billing & Profit Manager",
@@ -1650,8 +1700,8 @@
         theme_color: "#232833",
         orientation: "any",
         icons: [
-          { src: svgUrl, sizes: "192x192", type: "image/svg+xml", purpose: "any maskable" },
-          { src: svgUrl, sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }
+          { src: icon192, sizes: "192x192", type: "image/png", purpose: "any" },
+          { src: icon512, sizes: "512x512", type: "image/png", purpose: "any" }
         ]
       };
       const blob = new Blob([JSON.stringify(manifestData)], { type: "application/json" });
@@ -1813,6 +1863,7 @@
       reader.onload = function (ev) {
         localStorage.setItem("zzf_custom_logo", ev.target.result);
         renderAllBrandLogos();
+        setupPWA();
         showToast("Logo updated");
       };
       reader.readAsDataURL(file);
@@ -1858,18 +1909,26 @@
       syncTotalsOnly();
     }
 
+    function stripItemQtyRateSuffix(label) {
+      return String(label || "")
+        .replace(/\s*\(@[^)]*\)\s*$/i, "")
+        .replace(/\s*[x×]\s*\d+\s*(\(@[^)]*\))?\s*$/i, "")
+        .trim();
+    }
+
     function collectItems() {
       const rows = document.querySelectorAll("#itemsContainer .item-row");
       const items = [];
       rows.forEach(row => {
-        const name = row.querySelector(".it-name").value.trim();
+        const rawName = row.querySelector(".it-name").value.trim();
+        const cleanName = stripItemQtyRateSuffix(rawName) || "Food Item";
         const qty = Math.max(0, Number(row.querySelector(".it-qty").value) || 0);
         const price = Math.max(0, Number(row.querySelector(".it-price").value) || 0);
         const total = qty * price;
         row.querySelector(".item-line-total").textContent = formatPKR(total);
-        if (name || price > 0) {
+        if (rawName || price > 0) {
           items.push({
-            name: name || "Food Item",
+            name: cleanName,
             qty: qty || 1,
             price: price,
             total: (qty || 1) * price
@@ -1906,17 +1965,38 @@
       syncTotalsOnly();
     }
 
+    function buildCleanDisplayItems(items, isDeal, dealNote) {
+      if (isDeal) {
+        return stripItemQtyRateSuffix(dealNote) || "Deal";
+      }
+      const names = (items || []).map(it => stripItemQtyRateSuffix(it.name)).filter(Boolean);
+      return names.length ? names.join(", ") : "-";
+    }
+
     function getCurrentFormInvoicePayload() {
       const { items, subtotal, discount, grandTotal, received, pending, status } = calculateInvoiceTotals();
+      const isDeal = document.getElementById("isDealToggle").checked;
+      const dealNote = document.getElementById("dealNoteInput").value.trim();
+      const cleanDealName = stripItemQtyRateSuffix(dealNote) || "Deal";
+
+      const displayItems = isDeal
+        ? [{ name: cleanDealName, qty: 1, price: grandTotal, total: grandTotal }]
+        : items.map(it => ({
+            name: stripItemQtyRateSuffix(it.name) || "Food Item",
+            qty: it.qty,
+            price: it.price,
+            total: it.total
+          }));
+
       return {
         invNo: document.getElementById("invNumber").value.trim() || "ZZF-1001",
         invDate: document.getElementById("invDate").value || getTodayISO(),
         custName: document.getElementById("custName").value.trim() || "Walk-in Customer",
         custPhone: document.getElementById("custPhone").value.trim(),
-        isDeal: document.getElementById("isDealToggle").checked,
-        dealNote: document.getElementById("dealNoteInput").value.trim(),
-        items,
-        summaryText: "",
+        isDeal,
+        dealNote: cleanDealName,
+        items: displayItems,
+        summaryText: buildCleanDisplayItems(displayItems, isDeal, cleanDealName),
         subtotal,
         discount,
         grandTotal,
@@ -1937,14 +2017,14 @@
       const s = state.sales[index];
       if (!s) return;
 
-      const parsedItems = parseSummaryToItems(s.displayItems, s.totalVal);
+      const parsedItems = parseSummaryToItems(s.displayItems, s.totalVal, s.isDeal, s.dealNote);
       activeSharePayload = {
         invNo: s.rawInv || "ZZF-SAVED",
         invDate: s.displayDate || getTodayISO(),
         custName: s.displayCustomer || "Walk-in Customer",
         custPhone: s.displayPhone || "",
         isDeal: Boolean(s.isDeal),
-        dealNote: s.dealNote || "",
+        dealNote: stripItemQtyRateSuffix(s.dealNote) || "Deal",
         items: parsedItems,
         summaryText: s.displayItems || "",
         subtotal: s.totalVal,
@@ -1960,31 +2040,28 @@
       document.getElementById("shareModal").classList.add("open");
     }
 
-    function parseSummaryToItems(summaryText, totalVal) {
+    function parseSummaryToItems(summaryText, totalVal, isDeal = false, dealNote = "") {
+      if (isDeal) {
+        const dealName = stripItemQtyRateSuffix(dealNote || summaryText) || "Deal";
+        return [{ name: dealName, qty: 1, price: totalVal, total: totalVal }];
+      }
+
       const clean = String(summaryText || "").trim();
       if (!clean || clean === "-") {
-        return [{ name: "Order Items", qty: 1, price: totalVal, total: totalVal }];
+        return [{ name: "Order Item", qty: 1, price: totalVal, total: totalVal }];
       }
-      const parts = clean.split(",").map(p => p.trim()).filter(Boolean);
+
+      const parts = clean.split(",").map(p => stripItemQtyRateSuffix(p)).filter(Boolean);
       if (!parts.length) {
-        return [{ name: clean, qty: 1, price: totalVal, total: totalVal }];
+        return [{ name: stripItemQtyRateSuffix(clean), qty: 1, price: totalVal, total: totalVal }];
       }
-      return parts.map(part => {
-        const match = part.match(/^(.*?)\s*[x×]\s*(\d+)$/i);
-        if (match) {
-          const name = match[1].trim();
-          const qty = Math.max(1, parseInt(match[2], 10) || 1);
-          const lineTot = parts.length === 1 ? totalVal : 0;
-          const rate = qty > 0 && lineTot > 0 ? Math.round(lineTot / qty) : 0;
-          return { name, qty, price: rate, total: lineTot };
-        }
-        return {
-          name: part,
-          qty: 1,
-          price: parts.length === 1 ? totalVal : 0,
-          total: parts.length === 1 ? totalVal : 0
-        };
-      });
+
+      return parts.map(name => ({
+        name,
+        qty: 1,
+        price: parts.length === 1 ? totalVal : 0,
+        total: parts.length === 1 ? totalVal : 0
+      }));
     }
 
     function closeShareModal() {
@@ -2008,18 +2085,18 @@
       const dealBanner = document.getElementById("prevDealBanner");
       if (p.isDeal) {
         dealBanner.style.display = "block";
-        dealBanner.textContent = p.dealNote ? `DEAL / COMBO: ${p.dealNote}` : "SPECIAL DEAL / COMBO ORDER";
+        dealBanner.textContent = p.dealNote ? `DEAL: ${p.dealNote}` : "DEAL";
       } else {
         dealBanner.style.display = "none";
       }
 
       const tbody = document.getElementById("prevItemsBody");
       if (!p.items || p.items.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; color:#64748b; padding:12px;">${escapeHtml(p.summaryText || "Order Items")}</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; color:#64748b; padding:12px;">${escapeHtml(stripItemQtyRateSuffix(p.summaryText) || "Order Item")}</td></tr>`;
       } else {
         tbody.innerHTML = p.items.map(it => `
           <tr>
-            <td>${escapeHtml(it.name)}</td>
+            <td>${escapeHtml(stripItemQtyRateSuffix(it.name))}</td>
             <td>${it.qty}</td>
             <td>${it.price > 0 ? it.price.toLocaleString("en-PK") : "-"}</td>
             <td><strong>${it.total > 0 ? it.total.toLocaleString("en-PK") : "-"}</strong></td>
@@ -2068,6 +2145,9 @@
         return;
       }
 
+      const isDeal = document.getElementById("isDealToggle").checked;
+      const dealNote = stripItemQtyRateSuffix(document.getElementById("dealNoteInput").value.trim());
+
       const btn = document.getElementById("saveSaleBtn");
       btn.disabled = true;
       btn.textContent = "Saving...";
@@ -2079,9 +2159,10 @@
           date: document.getElementById("invDate").value || getTodayISO(),
           customerName: document.getElementById("custName").value.trim() || "Walk-in Customer",
           phone: document.getElementById("custPhone").value.trim(),
-          isDeal: document.getElementById("isDealToggle").checked,
-          dealNote: document.getElementById("dealNoteInput").value.trim(),
+          isDeal: isDeal,
+          dealNote: dealNote,
           items: items,
+          itemsSummary: buildCleanDisplayItems(items, isDeal, dealNote),
           subtotal: subtotal,
           discount: discount,
           grandTotal: grandTotal,
@@ -2261,9 +2342,22 @@
           ? String(s.customerName || "")
           : String(s.phone || "");
 
-        const displayItems = isDateShifted && /^\d+$/.test(String(s.itemsSummary || "").trim())
-          ? `${Number(s.itemsSummary)} items`
-          : String(s.itemsSummary || "-");
+        const isDeal = Boolean(s.isDeal);
+        const cleanDeal = stripItemQtyRateSuffix(s.dealNote) || "Deal";
+
+        let displayItems = "-";
+        if (isDeal) {
+          displayItems = cleanDeal;
+        } else if (isDateShifted && /^\d+$/.test(String(s.itemsSummary || "").trim())) {
+          displayItems = `${Number(s.itemsSummary)} items`;
+        } else {
+          const rawSummary = String(s.itemsSummary || "-");
+          displayItems = rawSummary
+            .split(",")
+            .map(part => stripItemQtyRateSuffix(part))
+            .filter(Boolean)
+            .join(", ") || "-";
+        }
 
         const totalVal = Number(s.grandTotal) || 0;
         const recvVal = Number(s.received) || 0;
@@ -2276,8 +2370,8 @@
           displayCustomer,
           displayPhone,
           displayItems,
-          isDeal: Boolean(s.isDeal),
-          dealNote: s.dealNote || "",
+          isDeal,
+          dealNote: cleanDeal,
           totalVal,
           recvVal,
           pendVal,
@@ -2403,7 +2497,6 @@
 
       tbody.innerHTML = state.sales.map((s, idx) => {
         const pillClass = s.statusText === "Paid" ? "status-paid" : s.statusText === "Partial" ? "status-partial" : "status-pending";
-        const dealBadge = s.isDeal ? `<div style="color:var(--gold-light); font-size:0.74rem; font-weight:700;">Deal: ${escapeHtml(s.dealNote || "Combo")}</div>` : "";
         const shareBtn = `<button type="button" class="btn btn-share-main btn-sm" onclick="openSavedInvoiceShareModal(${idx})">Share</button>`;
         const payBtn = s.pendVal > 0
           ? `<button type="button" class="btn btn-outline btn-sm" onclick="settlePendingInvoice('${escapeHtml(s.rawInv)}', '${escapeHtml(s.displayDate)}', ${s.totalVal})">Mark Paid</button>`
@@ -2418,7 +2511,6 @@
             </td>
             <td style="white-space:normal; min-width:190px;">
               <div>${escapeHtml(s.displayItems)}</div>
-              ${dealBadge}
             </td>
             <td><strong>${formatPKR(s.totalVal)}</strong></td>
             <td style="color:#86efac;">${formatPKR(s.recvVal)}</td>
@@ -2472,42 +2564,7 @@
     }
 
     function buildReceiptText() {
-      const p = activeSharePayload || getCurrentFormInvoicePayload();
-
-      let lines = [
-        `ZAM ZAM FOOD`,
-        `New Canal Park Main Taj Bagh, Opp. Gourmet Bakery, Lahore`,
-        `0303-9115889 | 0323-6502324`,
-        `------------------------`,
-        `Invoice: #${String(p.invNo).replace(/^#/, "")}`,
-        `Date: ${p.invDate}`,
-        `Customer: ${p.custName}`
-      ];
-
-      if (p.isDeal) {
-        lines.push(`Deal/Combo: ${p.dealNote || "Special Deal"}`);
-      }
-
-      lines.push(`------------------------`);
-      if (p.items && p.items.length > 0 && p.items.some(it => it.total > 0)) {
-        p.items.forEach(it => {
-          lines.push(`• ${it.name} x${it.qty} = Rs. ${it.total.toLocaleString("en-PK")}`);
-        });
-      } else if (p.summaryText) {
-        lines.push(`• ${p.summaryText}`);
-      }
-      lines.push(`------------------------`);
-      if (p.discount > 0) {
-        lines.push(`Subtotal: Rs. ${p.subtotal.toLocaleString("en-PK")}`);
-        lines.push(`Discount: -Rs. ${p.discount.toLocaleString("en-PK")}`);
-      }
-      lines.push(`Grand Total: Rs. ${p.grandTotal.toLocaleString("en-PK")}`);
-      lines.push(`Received: Rs. ${p.received.toLocaleString("en-PK")}`);
-      lines.push(`Pending: Rs. ${p.pending.toLocaleString("en-PK")}`);
-      lines.push(`Status: ${p.status}`);
-      lines.push(SHARE_FOOTER_MSG);
-
-      return lines.join("\n");
+      return SHARE_TEXT_MSG;
     }
 
     async function captureInvoiceBlob() {
@@ -2524,7 +2581,7 @@
     async function shareToAllApps() {
       const p = activeSharePayload || getCurrentFormInvoicePayload();
       const invNo = String(p.invNo || "ZZF-1001").replace(/^#/, "");
-      const receiptText = buildReceiptText();
+      const shareText = buildReceiptText();
 
       try {
         showToast("Opening share menu...");
@@ -2534,8 +2591,8 @@
         if (navigator.canShare && navigator.canShare({ files: [file] })) {
           await navigator.share({
             files: [file],
-            title: `Zam Zam Food - Invoice #${invNo}`,
-            text: receiptText
+            title: "Zam Zam Food",
+            text: shareText
           });
           return;
         }
@@ -2546,8 +2603,8 @@
       if (navigator.share) {
         try {
           await navigator.share({
-            title: `Zam Zam Food - Invoice #${invNo}`,
-            text: receiptText
+            title: "Zam Zam Food",
+            text: shareText
           });
           return;
         } catch (err) {
@@ -2557,14 +2614,14 @@
 
       await copyInvoiceText();
       await downloadInvoicePNG();
-      showToast("Receipt copied & PNG downloaded — paste/attach in any app.");
+      showToast("Message copied & PNG downloaded.");
     }
 
     async function copyInvoiceText() {
       const text = buildReceiptText();
       try {
         await navigator.clipboard.writeText(text);
-        showToast("Receipt text copied");
+        showToast("Share message copied");
       } catch (err) {
         showToast("Copy failed on this browser.");
       }
