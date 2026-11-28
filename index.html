@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#2a2f3a" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <meta name="theme-color" content="#232833" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Zam Zam Food" />
@@ -18,11 +18,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-base: #2a2f3a;
-      --bg-surface: #353b49;
-      --bg-elevated: #414859;
-      --bg-input: #4a5266;
-      --border: #555e75;
+      --bg-base: #232833;
+      --bg-surface: #2e3442;
+      --bg-elevated: #394052;
+      --bg-input: #434b60;
+      --border: #4e5870;
       --border-gold: rgba(240, 196, 58, 0.55);
       --gold: #f0c43a;
       --gold-light: #fde073;
@@ -38,6 +38,15 @@
       --radius-sm: 9px;
     }
 
+    @keyframes lightSweep {
+      0% {
+        background-position: -200% 0;
+      }
+      100% {
+        background-position: 200% 0;
+      }
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -45,7 +54,9 @@
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
-    body {
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
       background-color: var(--bg-base);
       color: var(--text-primary);
       min-height: 100vh;
@@ -56,11 +67,11 @@
     .login-screen {
       position: fixed;
       inset: 0;
-      background: linear-gradient(145deg, #394050 0%, #262b35 100%);
+      background: linear-gradient(145deg, #323949 0%, #1f242e 100%);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 16px;
       z-index: 200;
     }
 
@@ -70,12 +81,12 @@
 
     .login-card {
       width: 100%;
-      max-width: 410px;
+      max-width: 400px;
       background: var(--bg-surface);
       border: 1.5px solid var(--border-gold);
       border-radius: 18px;
-      padding: 32px 28px;
-      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.28);
+      padding: 28px 22px;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.32);
       position: relative;
       overflow: hidden;
     }
@@ -86,29 +97,31 @@
       top: 0;
       left: 0;
       right: 0;
-      height: 4px;
-      background: linear-gradient(90deg, var(--red), var(--gold), var(--red));
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold-light), #ffffff, var(--gold-light), var(--gold-dark));
+      background-size: 200% 100%;
+      animation: lightSweep 4.5s linear infinite;
     }
 
     .login-brand {
       text-align: center;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
 
     .login-logo {
-      width: 82px;
-      height: 82px;
+      width: 78px;
+      height: 78px;
       border-radius: 16px;
-      background: #232731;
+      background: #1d222b;
       border: 1.5px solid var(--gold);
       object-fit: contain;
       padding: 5px;
-      margin: 0 auto 12px;
+      margin: 0 auto 10px;
       display: block;
     }
 
     .login-brand h2 {
-      font-size: 1.4rem;
+      font-size: 1.35rem;
       font-weight: 800;
       letter-spacing: 0.4px;
     }
@@ -126,7 +139,7 @@
     .login-form {
       display: flex;
       flex-direction: column;
-      gap: 15px;
+      gap: 14px;
     }
 
     .pass-wrap {
@@ -164,6 +177,7 @@
     /* Main App Shell */
     #appShell {
       display: none;
+      width: 100%;
     }
 
     #appShell.unlocked {
@@ -172,37 +186,48 @@
 
     /* Header */
     .topbar {
-      background: linear-gradient(180deg, #3b4252 0%, #323846 100%);
+      background: linear-gradient(180deg, #353c4d 0%, #2a303d 100%);
       border-bottom: 1px solid var(--border);
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
       position: sticky;
       top: 0;
       z-index: 40;
     }
 
+    .topbar::after {
+      content: "";
+      display: block;
+      height: 2px;
+      width: 100%;
+      background: linear-gradient(90deg, transparent, rgba(253, 224, 115, 0.7), rgba(255, 255, 255, 0.85), rgba(253, 224, 115, 0.7), transparent);
+      background-size: 200% 100%;
+      animation: lightSweep 5s linear infinite;
+    }
+
     .topbar-inner {
-      max-width: 1320px;
+      max-width: 1280px;
       margin: 0 auto;
-      padding: 14px 20px;
+      padding: 12px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
       flex-wrap: wrap;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
+      min-width: 0;
     }
 
     .logo-wrapper {
       position: relative;
-      width: 54px;
-      height: 54px;
+      width: 48px;
+      height: 48px;
       border-radius: 12px;
-      background: #232731;
+      background: #1d222b;
       border: 1.5px solid var(--gold);
       display: flex;
       align-items: center;
@@ -223,7 +248,7 @@
       content: "Change";
       position: absolute;
       inset: 0;
-      background: rgba(30, 34, 43, 0.84);
+      background: rgba(25, 29, 38, 0.85);
       color: var(--gold-light);
       font-size: 10px;
       font-weight: 700;
@@ -234,11 +259,16 @@
       letter-spacing: 0.5px;
     }
 
+    .brand-title {
+      min-width: 0;
+    }
+
     .brand-title h1 {
-      font-size: 1.25rem;
+      font-size: 1.15rem;
       font-weight: 800;
       letter-spacing: 0.3px;
       color: var(--text-primary);
+      line-height: 1.2;
     }
 
     .brand-title h1 span {
@@ -246,8 +276,10 @@
     }
 
     .brand-title p {
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       color: var(--text-secondary);
+      line-height: 1.3;
+      margin-top: 2px;
     }
 
     .nav-controls {
@@ -257,15 +289,22 @@
       flex-wrap: wrap;
     }
 
+    .nav-top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
     .month-picker {
       background: var(--bg-elevated);
       border: 1px solid var(--border);
       color: var(--text-primary);
-      padding: 8px 12px;
+      padding: 8px 10px;
       border-radius: var(--radius-sm);
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 600;
       outline: none;
+      width: auto;
     }
 
     .month-picker:focus {
@@ -285,12 +324,13 @@
       background: transparent;
       border: none;
       color: var(--text-secondary);
-      padding: 8px 16px;
+      padding: 8px 14px;
       border-radius: 7px;
-      font-size: 0.85rem;
+      font-size: 0.83rem;
       font-weight: 700;
       cursor: pointer;
       transition: all 0.2s ease;
+      white-space: nowrap;
     }
 
     .tab-btn:hover {
@@ -300,22 +340,22 @@
 
     .tab-btn.active {
       background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
-      color: #1c2029;
+      color: #1a1e26;
     }
 
     /* Main Container */
     .container {
-      max-width: 1320px;
+      max-width: 1280px;
       margin: 0 auto;
-      padding: 22px 20px 60px;
+      padding: 18px 16px 56px;
     }
 
     /* KPI Strip */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      gap: 14px;
-      margin-bottom: 24px;
+      gap: 12px;
+      margin-bottom: 18px;
     }
 
     @media (max-width: 1100px) {
@@ -327,6 +367,10 @@
     @media (max-width: 640px) {
       .kpi-grid {
         grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+      .kpi-grid .kpi-card:last-child {
+        grid-column: 1 / -1;
       }
     }
 
@@ -334,10 +378,11 @@
       background: var(--bg-surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 16px 18px;
+      padding: 14px 15px;
       position: relative;
       overflow: hidden;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.16);
+      min-width: 0;
     }
 
     .kpi-card::before {
@@ -347,36 +392,43 @@
       left: 0;
       right: 0;
       height: 3px;
-      background: var(--gold);
-    }
-
-    .kpi-card.red-accent::before {
-      background: var(--red);
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold-light), #ffffff, var(--gold-light), var(--gold-dark));
+      background-size: 200% 100%;
+      animation: lightSweep 5s linear infinite;
     }
 
     .kpi-card.green-accent::before {
-      background: var(--green);
+      background: linear-gradient(90deg, #15803d, #4ade80, #ffffff, #4ade80, #15803d);
+      background-size: 200% 100%;
+      animation: lightSweep 5s linear infinite;
+    }
+
+    .kpi-card.red-accent::before {
+      background: linear-gradient(90deg, #991b1b, #f87171, #ffffff, #f87171, #991b1b);
+      background-size: 200% 100%;
+      animation: lightSweep 5s linear infinite;
     }
 
     .kpi-label {
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.6px;
+      letter-spacing: 0.5px;
       color: var(--text-secondary);
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
 
     .kpi-value {
-      font-size: 1.32rem;
+      font-size: 1.2rem;
       font-weight: 800;
       color: var(--text-primary);
+      word-break: break-word;
     }
 
     .kpi-sub {
-      font-size: 0.75rem;
+      font-size: 0.73rem;
       color: var(--text-muted);
-      margin-top: 4px;
+      margin-top: 3px;
     }
 
     /* Views */
@@ -388,19 +440,38 @@
       display: block;
     }
 
+    .section-gap {
+      margin-top: 18px;
+    }
+
     .card {
       background: var(--bg-surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 24px;
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.15);
+      padding: 20px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.16);
+      width: 100%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(253, 224, 115, 0.55), rgba(255, 255, 255, 0.7), rgba(253, 224, 115, 0.55), transparent);
+      background-size: 200% 100%;
+      animation: lightSweep 6s linear infinite;
     }
 
     .card-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       padding-bottom: 12px;
       border-bottom: 1px solid var(--border);
       gap: 10px;
@@ -408,7 +479,7 @@
     }
 
     .card-title {
-      font-size: 1.08rem;
+      font-size: 1.05rem;
       font-weight: 700;
       color: var(--gold-light);
     }
@@ -417,10 +488,10 @@
     .form-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
+      gap: 12px;
     }
 
-    @media (max-width: 600px) {
+    @media (max-width: 640px) {
       .form-grid {
         grid-template-columns: 1fr;
       }
@@ -430,6 +501,7 @@
       display: flex;
       flex-direction: column;
       gap: 6px;
+      min-width: 0;
     }
 
     .form-group.full {
@@ -452,6 +524,7 @@
       outline: none;
       transition: border-color 0.2s, background 0.2s;
       width: 100%;
+      min-width: 0;
     }
 
     input::placeholder {
@@ -460,18 +533,18 @@
 
     input:focus, select:focus, textarea:focus {
       border-color: var(--gold);
-      background: #535c73;
+      background: #4d566e;
     }
 
     input[readonly] {
-      background: #2c313d;
+      background: #252a36;
       color: var(--gold-light);
       font-weight: 700;
     }
 
     /* Deal Toggle Box */
     .deal-box {
-      background: rgba(240, 196, 58, 0.1);
+      background: rgba(240, 196, 58, 0.09);
       border: 1px dashed var(--border-gold);
       border-radius: var(--radius-sm);
       padding: 12px 14px;
@@ -500,11 +573,12 @@
       height: 18px;
       accent-color: var(--gold);
       cursor: pointer;
+      flex-shrink: 0;
     }
 
     /* Line Items */
     .items-section {
-      margin-top: 18px;
+      margin-top: 16px;
     }
 
     .items-header-row {
@@ -512,6 +586,7 @@
       align-items: center;
       justify-content: space-between;
       margin-bottom: 10px;
+      gap: 10px;
     }
 
     .item-row {
@@ -522,31 +597,20 @@
       margin-bottom: 10px;
     }
 
-    @media (max-width: 640px) {
-      .item-row {
-        grid-template-columns: 1fr 1fr;
-        background: var(--bg-elevated);
-        padding: 10px;
-        border-radius: var(--radius-sm);
-      }
-      .item-row input:first-child {
-        grid-column: 1 / -1;
-      }
-    }
-
     .item-line-total {
       text-align: right;
       font-size: 0.9rem;
       font-weight: 700;
       color: var(--gold-light);
       padding-right: 4px;
+      white-space: nowrap;
     }
 
     .btn-icon-del {
       background: var(--red-soft);
       color: #fecaca;
       border: 1px solid rgba(229, 57, 53, 0.4);
-      width: 36px;
+      width: 38px;
       height: 38px;
       border-radius: 8px;
       cursor: pointer;
@@ -554,6 +618,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      flex-shrink: 0;
     }
 
     .btn-icon-del:hover {
@@ -578,7 +643,7 @@
 
     .btn-gold {
       background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
-      color: #1c2029;
+      color: #1a1e26;
     }
 
     .btn-gold:hover {
@@ -615,8 +680,8 @@
     }
 
     .btn-sm {
-      padding: 7px 12px;
-      font-size: 0.8rem;
+      padding: 6px 11px;
+      font-size: 0.78rem;
     }
 
     .actions-bar {
@@ -626,22 +691,97 @@
       margin-top: 20px;
     }
 
-    @media (max-width: 640px) {
+    /* Mobile Specific Layout Fixes */
+    @media (max-width: 768px) {
+      .topbar {
+        position: static;
+      }
+
+      .topbar-inner {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        padding: 12px 14px;
+      }
+
+      .nav-controls {
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+        gap: 8px;
+      }
+
+      .nav-top-actions {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 8px;
+        width: 100%;
+      }
+
+      .month-picker {
+        width: 100%;
+      }
+
+      .tabs {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        width: 100%;
+        gap: 4px;
+      }
+
+      .tab-btn {
+        padding: 8px 6px;
+        font-size: 0.76rem;
+        text-align: center;
+      }
+
+      .container {
+        padding: 14px 12px 48px;
+      }
+
+      .card {
+        padding: 16px 14px;
+      }
+
+      .item-row {
+        grid-template-columns: 1fr 1fr auto auto;
+        gap: 8px;
+        background: var(--bg-elevated);
+        border: 1px solid var(--border);
+        padding: 10px;
+        border-radius: var(--radius-sm);
+      }
+
+      .item-row .it-name {
+        grid-column: 1 / -1;
+      }
+
+      .item-line-total {
+        font-size: 0.85rem;
+        padding: 0 4px;
+      }
+
       .actions-bar {
         grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .actions-bar .btn {
+        width: 100%;
+        padding: 12px;
       }
     }
 
-    /* Share Modal (Opens on Share Invoice click) */
+    /* Share Modal */
     .share-modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(20, 24, 32, 0.72);
+      background: rgba(18, 22, 30, 0.76);
       backdrop-filter: blur(4px);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 18px;
+      padding: 14px;
       z-index: 150;
       overflow-y: auto;
     }
@@ -656,7 +796,7 @@
       background: var(--bg-surface);
       border: 1.5px solid var(--border-gold);
       border-radius: 16px;
-      padding: 20px;
+      padding: 16px;
       box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
       max-height: 92vh;
       overflow-y: auto;
@@ -666,7 +806,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       padding-bottom: 10px;
       border-bottom: 1px solid var(--border);
     }
@@ -678,7 +818,7 @@
     }
 
     .share-primary-row {
-      margin-top: 14px;
+      margin-top: 12px;
     }
 
     .share-fallback-grid {
@@ -699,7 +839,7 @@
       background: #ffffff;
       border: 2px solid var(--gold);
       border-radius: 14px;
-      padding: 20px;
+      padding: 16px;
       color: #1e293b;
       position: relative;
       overflow: hidden;
@@ -717,11 +857,12 @@
 
     .inv-header {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
-      gap: 12px;
-      padding-bottom: 14px;
+      gap: 10px;
+      padding-bottom: 12px;
       border-bottom: 1.5px solid #e2e8f0;
+      flex-wrap: wrap;
     }
 
     .inv-brand {
@@ -731,23 +872,24 @@
     }
 
     .inv-logo {
-      width: 56px;
-      height: 56px;
+      width: 50px;
+      height: 50px;
       border-radius: 10px;
       background: #232731;
       border: 1.5px solid var(--gold);
       object-fit: contain;
       padding: 3px;
+      flex-shrink: 0;
     }
 
     .inv-shop-name {
-      font-size: 1.15rem;
+      font-size: 1.05rem;
       font-weight: 800;
       color: #1e293b;
     }
 
     .inv-shop-meta {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       color: #475569;
       line-height: 1.35;
       margin-top: 2px;
@@ -761,7 +903,7 @@
       display: inline-block;
       background: var(--red);
       color: #fff;
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       font-weight: 800;
       padding: 3px 9px;
       border-radius: 999px;
@@ -769,14 +911,14 @@
     }
 
     .inv-num {
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       font-weight: 800;
       color: #0f172a;
       margin-top: 4px;
     }
 
     .inv-date {
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       color: #64748b;
     }
 
@@ -793,7 +935,7 @@
     }
 
     .inv-cust-label {
-      font-size: 0.66rem;
+      font-size: 0.65rem;
       text-transform: uppercase;
       letter-spacing: 0.6px;
       color: #b45309;
@@ -801,13 +943,13 @@
     }
 
     .inv-cust-name {
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       font-weight: 700;
       color: #0f172a;
     }
 
     .inv-cust-phone {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: #475569;
     }
 
@@ -817,7 +959,7 @@
       padding: 7px 11px;
       border-radius: 6px;
       margin-bottom: 12px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: #713f12;
       font-weight: 700;
     }
@@ -830,7 +972,7 @@
 
     .inv-table th {
       text-align: left;
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       text-transform: uppercase;
       color: #1e293b;
       background: #f1f5f9;
@@ -852,7 +994,7 @@
 
     .inv-table td {
       padding: 8px 6px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       border-bottom: 1px dashed #cbd5e1;
       color: #1e293b;
     }
@@ -860,11 +1002,11 @@
     .inv-totals {
       margin-left: auto;
       width: 100%;
-      max-width: 260px;
+      max-width: 250px;
       display: flex;
       flex-direction: column;
       gap: 5px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
     }
 
     .inv-tot-row {
@@ -877,7 +1019,7 @@
       border-top: 1.5px solid #cbd5e1;
       padding-top: 7px;
       margin-top: 2px;
-      font-size: 1rem;
+      font-size: 0.96rem;
       font-weight: 800;
       color: #0f172a;
     }
@@ -895,16 +1037,18 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
     .status-pill {
       display: inline-block;
       padding: 4px 10px;
       border-radius: 999px;
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.5px;
+      white-space: nowrap;
     }
 
     .data-table .status-paid {
@@ -944,28 +1088,32 @@
     }
 
     .inv-thanks {
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       color: #475569;
       text-align: right;
     }
 
     /* Data Tables */
     .table-wrap {
+      width: 100%;
       overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border-radius: var(--radius-sm);
     }
 
     table.data-table {
       width: 100%;
+      min-width: 680px;
       border-collapse: collapse;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
     }
 
     table.data-table th {
       text-align: left;
-      padding: 11px 12px;
+      padding: 10px 12px;
       background: var(--bg-elevated);
       color: var(--gold-light);
-      font-size: 0.75rem;
+      font-size: 0.73rem;
       text-transform: uppercase;
       letter-spacing: 0.5px;
       border-bottom: 1px solid var(--border);
@@ -973,52 +1121,42 @@
     }
 
     table.data-table td {
-      padding: 11px 12px;
+      padding: 10px 12px;
       border-bottom: 1px solid var(--border);
       color: var(--text-primary);
       vertical-align: middle;
+      white-space: nowrap;
     }
 
     table.data-table tr:hover td {
       background: rgba(255, 255, 255, 0.04);
     }
 
-    .cost-layout {
-      display: grid;
-      grid-template-columns: 380px 1fr;
-      gap: 22px;
-      align-items: start;
-    }
-
-    @media (max-width: 980px) {
-      .cost-layout {
-        grid-template-columns: 1fr;
-      }
-    }
-
     /* Toast */
     .toast {
       position: fixed;
-      bottom: 22px;
-      right: 22px;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(14px);
       background: var(--bg-elevated);
       border: 1px solid var(--gold);
       color: #fff;
-      padding: 12px 18px;
+      padding: 11px 16px;
       border-radius: 10px;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       font-weight: 600;
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
       z-index: 999;
       opacity: 0;
-      transform: translateY(14px);
       pointer-events: none;
       transition: all 0.25s ease;
+      max-width: 92vw;
+      text-align: center;
     }
 
     .toast.show {
       opacity: 1;
-      transform: translateY(0);
+      transform: translateX(-50%) translateY(0);
     }
 
     /* Print Styles */
@@ -1094,52 +1232,25 @@
         </div>
 
         <div class="nav-controls">
-          <input type="month" id="activeMonthInput" class="month-picker" onchange="onMonthChange()" />
-          <div class="tabs">
-            <button class="tab-btn active" onclick="switchTab('invoiceTab', this)">Invoice Builder</button>
-            <button class="tab-btn" onclick="switchTab('costTab', this)">Costs & Purchases</button>
-            <button class="tab-btn" onclick="switchTab('ledgerTab', this)">Sales & Summary</button>
+          <div class="nav-top-actions">
+            <input type="month" id="activeMonthInput" class="month-picker" onchange="onMonthChange()" />
+            <button type="button" class="btn btn-outline btn-sm" onclick="logoutUser()">Logout</button>
           </div>
-          <button type="button" class="btn btn-outline btn-sm" onclick="logoutUser()">Logout</button>
+          <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('invoiceTab', this)">New Invoice</button>
+            <button class="tab-btn" onclick="switchTab('costTab', this)">Costs & Purchases</button>
+            <button class="tab-btn" onclick="switchTab('dashboardTab', this)">Sales Dashboard</button>
+          </div>
         </div>
       </div>
     </header>
 
     <main class="container">
-      <!-- Financial KPIs -->
-      <section class="kpi-grid">
-        <div class="kpi-card">
-          <div class="kpi-label">Gross Sales</div>
-          <div class="kpi-value" id="kpiGross">Rs. 0</div>
-          <div class="kpi-sub" id="kpiInvoicesCount">0 invoices</div>
-        </div>
-        <div class="kpi-card green-accent">
-          <div class="kpi-label">Cash Received</div>
-          <div class="kpi-value" id="kpiReceived">Rs. 0</div>
-          <div class="kpi-sub">Collected revenue</div>
-        </div>
-        <div class="kpi-card red-accent">
-          <div class="kpi-label">Pending Receivable</div>
-          <div class="kpi-value" id="kpiPending">Rs. 0</div>
-          <div class="kpi-sub">Due from customers</div>
-        </div>
-        <div class="kpi-card red-accent">
-          <div class="kpi-label">Total Cost / Purchases</div>
-          <div class="kpi-value" id="kpiCost">Rs. 0</div>
-          <div class="kpi-sub" id="kpiCostCount">0 entries</div>
-        </div>
-        <div class="kpi-card green-accent">
-          <div class="kpi-label">Net Profit</div>
-          <div class="kpi-value" id="kpiProfit">Rs. 0</div>
-          <div class="kpi-sub" id="kpiMargin">Margin: 0.0%</div>
-        </div>
-      </section>
-
-      <!-- TAB 1: INVOICE & SALE BUILDER -->
+      <!-- TAB 1: NEW INVOICE + CUSTOMER RECORD BELOW (NEWEST TOP) -->
       <section id="invoiceTab" class="view-section active">
         <div class="card">
           <div class="card-header">
-            <div class="card-title">New Sale / Invoice</div>
+            <div class="card-title">Create Customer Invoice</div>
             <button type="button" class="btn btn-outline btn-sm" onclick="resetInvoiceForm()">+ New Bill</button>
           </div>
 
@@ -1205,107 +1316,23 @@
           <div class="actions-bar">
             <button type="button" class="btn btn-outline" onclick="markFullPaid()">Mark Full Paid</button>
             <button type="button" class="btn btn-share-main" onclick="openShareModal()">Share Invoice</button>
-            <button type="button" class="btn btn-gold" id="saveSaleBtn" onclick="saveSaleToSheet()">Save Invoice to Sheet</button>
+            <button type="button" class="btn btn-gold" id="saveSaleBtn" onclick="saveSaleToSheet()">Save Invoice</button>
           </div>
         </div>
-      </section>
 
-      <!-- TAB 2: COST / PURCHASES -->
-      <section id="costTab" class="view-section">
-        <div class="cost-layout">
-          <div class="card">
-            <div class="card-header">
-              <div class="card-title">Add Cost / Purchase</div>
-            </div>
-            <div class="form-grid">
-              <div class="form-group">
-                <label>Date</label>
-                <input type="date" id="costDate" />
-              </div>
-              <div class="form-group">
-                <label>Category</label>
-                <select id="costCategory">
-                  <option value="Raw Material">Raw Material (Chicken, Oil, Flour, Spices)</option>
-                  <option value="Packaging">Packaging (Boxes, Bags, Wrappers)</option>
-                  <option value="Utility / Gas">Utility / Gas / Cylinder / Electricity</option>
-                  <option value="Staff / Other">Staff / Salary / Other</option>
-                </select>
-              </div>
-              <div class="form-group full">
-                <label>Item Description</label>
-                <input type="text" id="costDesc" placeholder="e.g. 20kg Boneless Chicken & Cooking Oil" />
-              </div>
-              <div class="form-group">
-                <label>Supplier / Vendor</label>
-                <input type="text" id="costSupplier" placeholder="e.g. Al-Madina Poultry" />
-              </div>
-              <div class="form-group">
-                <label>Quantity / Unit</label>
-                <input type="text" id="costQtyUnit" placeholder="e.g. 20 kg / 1 Cylinder" />
-              </div>
-              <div class="form-group">
-                <label>Amount (PKR)</label>
-                <input type="number" id="costAmount" min="0" placeholder="0" />
-              </div>
-              <div class="form-group">
-                <label>Payment Status</label>
-                <select id="costPayStatus">
-                  <option value="Paid">Paid</option>
-                  <option value="Credit">Credit (Payable)</option>
-                </select>
-              </div>
-              <div class="form-group full">
-                <label>Notes</label>
-                <input type="text" id="costNotes" placeholder="Optional bill # or remarks" />
-              </div>
-            </div>
-            <button type="button" class="btn btn-gold" id="saveCostBtn" style="width:100%; margin-top:16px;" onclick="saveCostToSheet()">
-              Save Cost Entry
-            </button>
-          </div>
-
-          <div class="card">
-            <div class="card-header">
-              <div class="card-title">Monthly Purchases & Expenses</div>
-              <button type="button" class="btn btn-outline btn-sm" onclick="loadMonthData()">Refresh</button>
-            </div>
-            <div class="table-wrap">
-              <table class="data-table">
-                <thead>
-                  <tr>
-                    <th>Date</th>
-                    <th>Category</th>
-                    <th>Description</th>
-                    <th>Supplier</th>
-                    <th>Qty/Unit</th>
-                    <th>Amount</th>
-                    <th>Status</th>
-                  </tr>
-                </thead>
-                <tbody id="costTableBody">
-                  <tr><td colspan="7" style="text-align:center; color:var(--text-muted);">No cost entries loaded.</td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- TAB 3: SALES LOG & MONTHLY PROFIT SUMMARY -->
-      <section id="ledgerTab" class="view-section">
-        <div class="card" style="margin-bottom:24px;">
+        <!-- Customer Record Below Invoice Builder (Newest on Top) -->
+        <div class="card section-gap">
           <div class="card-header">
-            <div class="card-title">Invoices for Selected Month</div>
-            <button type="button" class="btn btn-outline btn-sm" onclick="loadMonthData()">Refresh</button>
+            <div class="card-title">Customer Invoices Record (Latest on Top)</div>
+            <button type="button" class="btn btn-outline btn-sm" onclick="loadMonthData(true)">Refresh</button>
           </div>
           <div class="table-wrap">
             <table class="data-table">
               <thead>
                 <tr>
-                  <th>Invoice #</th>
                   <th>Date</th>
                   <th>Customer</th>
-                  <th>Items / Deal</th>
+                  <th>Purchased Items / Deal</th>
                   <th>Total</th>
                   <th>Received</th>
                   <th>Pending</th>
@@ -1313,35 +1340,145 @@
                   <th>Action</th>
                 </tr>
               </thead>
-              <tbody id="salesTableBody">
-                <tr><td colspan="9" style="text-align:center; color:var(--text-muted);">No sales records found.</td></tr>
+              <tbody id="invoiceSectionRecordBody">
+                <tr><td colspan="8" style="text-align:center; color:var(--text-muted);">No customer invoices for this month yet.</td></tr>
               </tbody>
             </table>
           </div>
         </div>
+      </section>
 
+      <!-- TAB 2: COSTS & PURCHASES (NEWEST TOP, CREDIT DEDUCTED ONLY WHEN PAID) -->
+      <section id="costTab" class="view-section">
         <div class="card">
           <div class="card-header">
-            <div class="card-title">Monthly Profit Summary (All Months)</div>
-            <button type="button" class="btn btn-outline btn-sm" onclick="loadSummaryData()">Reload Summary</button>
+            <div class="card-title">Add Cost / Purchase</div>
+          </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Date</label>
+              <input type="date" id="costDate" />
+            </div>
+            <div class="form-group">
+              <label>Category</label>
+              <select id="costCategory">
+                <option value="Raw Material">Raw Material (Chicken, Oil, Flour, Spices)</option>
+                <option value="Packaging">Packaging (Boxes, Bags, Wrappers)</option>
+                <option value="Utility / Gas">Utility / Gas / Cylinder / Electricity</option>
+                <option value="Staff / Other">Staff / Salary / Other</option>
+              </select>
+            </div>
+            <div class="form-group full">
+              <label>What Was Purchased / Description</label>
+              <input type="text" id="costDesc" placeholder="e.g. 20kg Boneless Chicken & Cooking Oil" />
+            </div>
+            <div class="form-group">
+              <label>Supplier / Vendor</label>
+              <input type="text" id="costSupplier" placeholder="e.g. Al-Madina Poultry" />
+            </div>
+            <div class="form-group">
+              <label>Quantity / Unit</label>
+              <input type="text" id="costQtyUnit" placeholder="e.g. 20 kg / 1 Cylinder" />
+            </div>
+            <div class="form-group">
+              <label>Amount (PKR)</label>
+              <input type="number" id="costAmount" min="0" placeholder="0" />
+            </div>
+            <div class="form-group">
+              <label>Payment Type</label>
+              <select id="costPayStatus">
+                <option value="Paid">Paid (Deduct From Profit Now)</option>
+                <option value="Credit">Credit (Deduct When Paid)</option>
+              </select>
+            </div>
+            <div class="form-group full">
+              <label>Notes</label>
+              <input type="text" id="costNotes" placeholder="Optional bill # or remarks" />
+            </div>
+          </div>
+          <button type="button" class="btn btn-gold" id="saveCostBtn" style="width:100%; margin-top:16px;" onclick="saveCostToSheet()">
+            Save Cost Entry
+          </button>
+        </div>
+
+        <div class="card section-gap">
+          <div class="card-header">
+            <div class="card-title">Cost & Purchase Entries (Latest on Top)</div>
+            <button type="button" class="btn btn-outline btn-sm" onclick="loadMonthData(true)">Refresh</button>
           </div>
           <div class="table-wrap">
             <table class="data-table">
               <thead>
                 <tr>
-                  <th>Month</th>
-                  <th>Invoices</th>
-                  <th>Gross Sales</th>
-                  <th>Cash Received</th>
-                  <th>Pending</th>
-                  <th>Total Cost</th>
-                  <th>Net Profit</th>
-                  <th>Margin</th>
-                  <th>Status</th>
+                  <th>Date</th>
+                  <th>Category</th>
+                  <th>Purchased Item / Description</th>
+                  <th>Supplier</th>
+                  <th>Qty/Unit</th>
+                  <th>Amount</th>
+                  <th>Type</th>
+                  <th>Action</th>
                 </tr>
               </thead>
-              <tbody id="summaryTableBody">
-                <tr><td colspan="9" style="text-align:center; color:var(--text-muted);">Loading summary...</td></tr>
+              <tbody id="costTableBody">
+                <tr><td colspan="8" style="text-align:center; color:var(--text-muted);">No cost entries for this month.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: SALES DASHBOARD (SALES, PAID COSTS DEDUCTED, NET PROFIT & CUSTOMER HISTORY) -->
+      <section id="dashboardTab" class="view-section">
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Gross Sales</div>
+            <div class="kpi-value" id="kpiGross">Rs. 0</div>
+            <div class="kpi-sub" id="kpiInvoicesCount">0 invoices</div>
+          </div>
+          <div class="kpi-card green-accent">
+            <div class="kpi-label">Cash Received</div>
+            <div class="kpi-value" id="kpiReceived">Rs. 0</div>
+            <div class="kpi-sub">Collected from sales</div>
+          </div>
+          <div class="kpi-card red-accent">
+            <div class="kpi-label">Sales Pending</div>
+            <div class="kpi-value" id="kpiPending">Rs. 0</div>
+            <div class="kpi-sub">Due from customers</div>
+          </div>
+          <div class="kpi-card red-accent">
+            <div class="kpi-label">Paid Cost (Deducted)</div>
+            <div class="kpi-value" id="kpiPaidCost">Rs. 0</div>
+            <div class="kpi-sub" id="kpiCreditCostSub">Credit due: Rs. 0</div>
+          </div>
+          <div class="kpi-card green-accent">
+            <div class="kpi-label">Net Profit</div>
+            <div class="kpi-value" id="kpiProfit">Rs. 0</div>
+            <div class="kpi-sub" id="kpiMargin">Sales − Paid Cost</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Customer Purchase History (Selected Month)</div>
+            <button type="button" class="btn btn-outline btn-sm" onclick="loadMonthData(true)">Refresh</button>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Customer</th>
+                  <th>What They Bought</th>
+                  <th>Total</th>
+                  <th>Received</th>
+                  <th>Pending</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="dashboardHistoryBody">
+                <tr><td colspan="8" style="text-align:center; color:var(--text-muted);">No customer purchases recorded for this month yet.</td></tr>
               </tbody>
             </table>
           </div>
@@ -1436,9 +1573,8 @@
         </div>
       </div>
 
-      <!-- Universal Share Sheet Button (Opens WhatsApp, Instagram, Facebook, Messenger, Mail, etc.) -->
       <div class="share-primary-row">
-        <button type="button" class="btn btn-gold" style="width:100%; padding:12px; font-size:0.95rem;" onclick="shareToAllApps()">
+        <button type="button" class="btn btn-gold" style="width:100%; padding:12px; font-size:0.92rem;" onclick="shareToAllApps()">
           Share (WhatsApp, Instagram, Facebook & More)
         </button>
       </div>
@@ -1460,7 +1596,6 @@
     const AUTH_KEY = "zzf_auth_session";
     const BRAND_ICON_FILE = "ZamZam logo.png";
 
-    // --- PWA INSTALL FUNCTION (No UI install button) ---
     let deferredInstallPrompt = null;
 
     function setupPWA() {
@@ -1475,8 +1610,8 @@
         start_url: window.location.href,
         scope: "./",
         display: "standalone",
-        background_color: "#2a2f3a",
-        theme_color: "#2a2f3a",
+        background_color: "#232833",
+        theme_color: "#232833",
         orientation: "any",
         icons: [
           {
@@ -1527,17 +1662,7 @@
 
     let state = {
       sales: [],
-      costs: [],
-      summary: [],
-      stats: {
-        totalInvoices: 0,
-        grossSales: 0,
-        cashReceived: 0,
-        pendingReceivable: 0,
-        totalCost: 0,
-        netProfit: 0,
-        margin: "0.00%"
-      }
+      costs: []
     };
 
     const MONTHS_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -1602,7 +1727,7 @@
     function unlockApp() {
       document.getElementById("loginScreen").classList.add("hidden");
       document.getElementById("appShell").classList.add("unlocked");
-      loadMonthData();
+      loadMonthData(false);
     }
 
     function logoutUser() {
@@ -1627,6 +1752,21 @@
     function formatMonthKeyFromISO(ym) {
       const [y, m] = ym.split("-");
       return `${MONTHS_SHORT[parseInt(m, 10) - 1]}-${y}`;
+    }
+
+    function cleanDateDisplay(val) {
+      const raw = String(val || "").trim();
+      if (!raw) return "-";
+      if (raw.includes("T")) {
+        const d = new Date(raw);
+        if (!isNaN(d.getTime())) {
+          const offset = d.getTimezoneOffset();
+          const local = new Date(d.getTime() - offset * 60000);
+          return local.toISOString().slice(0, 10);
+        }
+        return raw.slice(0, 10);
+      }
+      return raw.slice(0, 10);
     }
 
     function formatPKR(val) {
@@ -1676,9 +1816,6 @@
       document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
       document.getElementById(tabId).classList.add("active");
       btn.classList.add("active");
-      if (tabId === "ledgerTab") {
-        loadSummaryData();
-      }
     }
 
     function toggleDealField() {
@@ -1887,9 +2024,9 @@
         });
         const json = await res.json();
         if (json.ok) {
-          showToast(`Invoice #${payload.data.invoiceNo} saved to ${json.month}`);
+          showToast(`Invoice #${payload.data.invoiceNo} saved`);
           resetInvoiceForm();
-          loadMonthData();
+          loadMonthData(true);
         } else {
           showToast("Error saving invoice: " + (json.error || "Unknown error"));
         }
@@ -1897,7 +2034,7 @@
         showToast("Network error while saving invoice.");
       } finally {
         btn.disabled = false;
-        btn.textContent = "Save Invoice to Sheet";
+        btn.textContent = "Save Invoice";
       }
     }
 
@@ -1905,7 +2042,7 @@
       const desc = document.getElementById("costDesc").value.trim();
       const amount = Number(document.getElementById("costAmount").value) || 0;
       if (!desc || amount <= 0) {
-        showToast("Enter item description and valid amount.");
+        showToast("Enter purchased item description and valid amount.");
         return;
       }
 
@@ -1936,13 +2073,13 @@
         });
         const json = await res.json();
         if (json.ok) {
-          showToast(`Cost saved to ${json.month}_Cost`);
+          showToast("Cost entry saved");
           document.getElementById("costDesc").value = "";
           document.getElementById("costSupplier").value = "";
           document.getElementById("costQtyUnit").value = "";
           document.getElementById("costAmount").value = "";
           document.getElementById("costNotes").value = "";
-          loadMonthData();
+          loadMonthData(true);
         } else {
           showToast("Error saving cost: " + (json.error || "Unknown error"));
         }
@@ -1954,9 +2091,51 @@
       }
     }
 
+    // Mark a Credit cost entry as Paid so it gets deducted from Sales for Net Profit
+    async function markCostPaid(costItem, index) {
+      const ym = document.getElementById("activeMonthInput").value || getCurrentMonthISO();
+      const monthKey = formatMonthKeyFromISO(ym);
+      const localKey = `zzf_paid_credits_${monthKey}`;
+
+      // Optimistic local update so Net Profit updates immediately
+      let paidIds = [];
+      try {
+        paidIds = JSON.parse(sessionStorage.getItem(localKey) || "[]");
+      } catch (e) {}
+
+      const idToken = String(costItem.expenseId || costItem.id || `${costItem.description}_${costItem.amount}_${index}`);
+      if (!paidIds.includes(idToken)) {
+        paidIds.push(idToken);
+        sessionStorage.setItem(localKey, JSON.stringify(paidIds));
+      }
+
+      if (state.costs[index]) {
+        state.costs[index].paymentStatus = "Paid";
+      }
+      refreshAllViews();
+      showToast("Credit marked Paid — deducted from profit");
+
+      try {
+        await fetch(SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "updateCostStatus",
+            expenseId: costItem.expenseId || "",
+            description: costItem.description || "",
+            amount: Number(costItem.amount) || 0,
+            month: monthKey,
+            paymentStatus: "Paid"
+          })
+        });
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
     async function settlePendingInvoice(invoiceNo, dateStr, grandTotal) {
-      const monthKey = formatMonthKeyFromISO((dateStr || getTodayISO()).slice(0, 7));
-      showToast(`Updating #${invoiceNo}...`);
+      const monthKey = formatMonthKeyFromISO(cleanDateDisplay(dateStr).slice(0, 7) || getCurrentMonthISO());
+      showToast(`Marking #${invoiceNo} paid...`);
       try {
         const res = await fetch(SCRIPT_URL, {
           method: "POST",
@@ -1970,141 +2149,237 @@
         });
         const json = await res.json();
         if (json.ok) {
-          showToast(`#${invoiceNo} marked as Paid`);
-          loadMonthData();
+          showToast(`#${invoiceNo} marked Paid`);
+          loadMonthData(true);
         }
       } catch (err) {
         showToast("Failed to update payment status.");
       }
     }
 
-    async function loadMonthData() {
+    function normalizeSalesList(rawSales) {
+      return (rawSales || []).map(s => {
+        const rawInv = String(s.invoiceNo || "");
+        const isDateShifted = rawInv.includes("T") || /^\d{4}-\d{2}-\d{2}$/.test(rawInv);
+
+        const displayDate = isDateShifted
+          ? cleanDateDisplay(rawInv)
+          : cleanDateDisplay(s.date);
+
+        const displayCustomer = isDateShifted && String(s.phone || "").includes("-")
+          ? String(s.phone || "Walk-in Customer")
+          : String(s.customerName || "Walk-in Customer");
+
+        const displayPhone = isDateShifted && String(s.phone || "").includes("-")
+          ? String(s.customerName || "")
+          : String(s.phone || "");
+
+        const displayItems = isDateShifted && /^\d+$/.test(String(s.itemsSummary || "").trim())
+          ? `${Number(s.itemsSummary)} items`
+          : String(s.itemsSummary || "-");
+
+        const totalVal = Number(s.grandTotal) || 0;
+        const recvVal = Number(s.received) || 0;
+        const pendVal = Math.max(0, Number(s.pending) || (totalVal - recvVal));
+        const statusText = s.status || (pendVal === 0 && totalVal > 0 ? "Paid" : recvVal > 0 ? "Partial" : "Pending");
+
+        return {
+          rawInv,
+          displayDate,
+          displayCustomer,
+          displayPhone,
+          displayItems,
+          isDeal: Boolean(s.isDeal),
+          dealNote: s.dealNote || "",
+          totalVal,
+          recvVal,
+          pendVal,
+          statusText
+        };
+      }).reverse(); // Newest entries on top
+    }
+
+    function normalizeCostsList(rawCosts, monthKey) {
+      let paidIds = [];
+      try {
+        paidIds = JSON.parse(sessionStorage.getItem(`zzf_paid_credits_${monthKey}`) || "[]");
+      } catch (e) {}
+
+      return (rawCosts || []).map((c, idx) => {
+        const idToken = String(c.expenseId || c.id || `${c.description}_${c.amount}_${idx}`);
+        const isMarkedPaidLocally = paidIds.includes(idToken);
+        const payType = isMarkedPaidLocally ? "Paid" : (c.paymentStatus || "Paid");
+        return {
+          expenseId: c.expenseId || "",
+          date: cleanDateDisplay(c.date),
+          category: c.category || "General",
+          description: c.description || "",
+          supplier: c.supplier || "-",
+          qtyUnit: c.qtyUnit || "-",
+          amount: Number(c.amount) || 0,
+          paymentStatus: payType,
+          notes: c.notes || ""
+        };
+      }).reverse(); // Newest entries on top
+    }
+
+    function computeFinancials() {
+      const grossSales = state.sales.reduce((sum, s) => sum + s.totalVal, 0);
+      const cashReceived = state.sales.reduce((sum, s) => sum + s.recvVal, 0);
+      const pendingReceivable = state.sales.reduce((sum, s) => sum + s.pendVal, 0);
+
+      // Only Paid costs are deducted from sales to calculate Net Profit; Credit costs wait until Paid
+      const paidCost = state.costs
+        .filter(c => String(c.paymentStatus).toLowerCase() === "paid")
+        .reduce((sum, c) => sum + c.amount, 0);
+
+      const creditCost = state.costs
+        .filter(c => String(c.paymentStatus).toLowerCase() !== "paid")
+        .reduce((sum, c) => sum + c.amount, 0);
+
+      const netProfit = grossSales - paidCost;
+      const margin = grossSales > 0 ? ((netProfit / grossSales) * 100).toFixed(1) + "%" : "0.0%";
+
+      return {
+        invoiceCount: state.sales.length,
+        grossSales,
+        cashReceived,
+        pendingReceivable,
+        paidCost,
+        creditCost,
+        netProfit,
+        margin
+      };
+    }
+
+    function refreshAllViews() {
+      updateKPIs();
+      renderCustomerTables();
+      renderCostTable();
+    }
+
+    function applyMonthPayload(json, monthKey) {
+      state.sales = normalizeSalesList(json.sales || []);
+      state.costs = normalizeCostsList(json.costs || [], monthKey);
+
+      sessionStorage.setItem("zzf_cache_" + monthKey, JSON.stringify({
+        sales: state.sales,
+        costs: state.costs
+      }));
+
+      refreshAllViews();
+    }
+
+    async function loadMonthData(notify = false) {
       const ym = document.getElementById("activeMonthInput").value || getCurrentMonthISO();
       const monthKey = formatMonthKeyFromISO(ym);
+
+      const cached = sessionStorage.getItem("zzf_cache_" + monthKey);
+      if (cached) {
+        try {
+          const parsed = JSON.parse(cached);
+          state.sales = parsed.sales || [];
+          state.costs = normalizeCostsList(parsed.costs || [], monthKey);
+          refreshAllViews();
+        } catch (e) {}
+      }
+
       try {
         const res = await fetch(`${SCRIPT_URL}?action=getMonthData&month=${encodeURIComponent(monthKey)}`);
         const json = await res.json();
         if (!json.ok) return;
-
-        state.sales = json.sales || [];
-        state.costs = json.costs || [];
-        state.stats = json.stats || state.stats;
-
-        updateKPIs();
-        renderSalesTable();
-        renderCostTable();
-      } catch (err) {
-        console.error(err);
-      }
-    }
-
-    async function loadSummaryData() {
-      try {
-        const res = await fetch(`${SCRIPT_URL}?action=getSummary`);
-        const json = await res.json();
-        if (!json.ok) return;
-        state.summary = json.summary || [];
-        renderSummaryTable();
+        applyMonthPayload(json, monthKey);
+        if (notify) showToast("Updated");
       } catch (err) {
         console.error(err);
       }
     }
 
     function updateKPIs() {
-      const s = state.stats;
-      document.getElementById("kpiGross").textContent = formatPKR(s.grossSales);
-      document.getElementById("kpiInvoicesCount").textContent = `${s.totalInvoices || 0} invoices`;
-      document.getElementById("kpiReceived").textContent = formatPKR(s.cashReceived);
-      document.getElementById("kpiPending").textContent = formatPKR(s.pendingReceivable);
-      document.getElementById("kpiCost").textContent = formatPKR(s.totalCost);
-      document.getElementById("kpiCostCount").textContent = `${state.costs.length} entries`;
-      document.getElementById("kpiProfit").textContent = formatPKR(s.netProfit);
-      document.getElementById("kpiMargin").textContent = `Margin: ${s.margin || "0.00%"}`;
+      const f = computeFinancials();
+      document.getElementById("kpiGross").textContent = formatPKR(f.grossSales);
+      document.getElementById("kpiInvoicesCount").textContent = `${f.invoiceCount} invoices`;
+      document.getElementById("kpiReceived").textContent = formatPKR(f.cashReceived);
+      document.getElementById("kpiPending").textContent = formatPKR(f.pendingReceivable);
+      document.getElementById("kpiPaidCost").textContent = formatPKR(f.paidCost);
+      document.getElementById("kpiCreditCostSub").textContent = `Credit pending: ${formatPKR(f.creditCost)}`;
+      document.getElementById("kpiProfit").textContent = formatPKR(f.netProfit);
+      document.getElementById("kpiMargin").textContent = `Margin: ${f.margin}`;
     }
 
-    function renderSalesTable() {
-      const tbody = document.getElementById("salesTableBody");
+    function buildCustomerRowsHTML() {
       if (!state.sales.length) {
-        tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; color:var(--text-muted);">No invoices recorded for this month yet.</td></tr>`;
-        return;
+        return `<tr><td colspan="8" style="text-align:center; color:var(--text-muted);">No customer invoices recorded for this month yet.</td></tr>`;
       }
 
-      tbody.innerHTML = state.sales.map(s => {
-        const pillClass = s.status === "Paid" ? "status-paid" : s.status === "Partial" ? "status-partial" : "status-pending";
+      return state.sales.map(s => {
+        const pillClass = s.statusText === "Paid" ? "status-paid" : s.statusText === "Partial" ? "status-partial" : "status-pending";
         const dealBadge = s.isDeal ? `<div style="color:var(--gold-light); font-size:0.74rem; font-weight:700;">Deal: ${escapeHtml(s.dealNote || "Combo")}</div>` : "";
-        const settleBtn = s.pending > 0
-          ? `<button class="btn btn-outline btn-sm" onclick="settlePendingInvoice('${escapeHtml(s.invoiceNo)}', '${escapeHtml(s.date)}', ${s.grandTotal})">Mark Paid</button>`
+        const settleBtn = s.pendVal > 0
+          ? `<button class="btn btn-outline btn-sm" onclick="settlePendingInvoice('${escapeHtml(s.rawInv)}', '${escapeHtml(s.displayDate)}', ${s.totalVal})">Mark Paid</button>`
           : `<span style="color:var(--text-muted); font-size:0.76rem;">Cleared</span>`;
 
         return `
           <tr>
-            <td><strong>#${escapeHtml(s.invoiceNo)}</strong></td>
-            <td>${escapeHtml(s.date)}</td>
+            <td>${escapeHtml(s.displayDate)}</td>
             <td>
-              <div>${escapeHtml(s.customerName)}</div>
-              <div style="font-size:0.74rem; color:var(--text-secondary);">${escapeHtml(s.phone || "")}</div>
+              <div><strong>${escapeHtml(s.displayCustomer)}</strong></div>
+              <div style="font-size:0.74rem; color:var(--text-secondary);">${escapeHtml(s.displayPhone)}</div>
             </td>
-            <td>
-              <div style="max-width:260px; white-space:normal;">${escapeHtml(s.itemsSummary)}</div>
+            <td style="white-space:normal; min-width:190px;">
+              <div>${escapeHtml(s.displayItems)}</div>
               ${dealBadge}
             </td>
-            <td><strong>${formatPKR(s.grandTotal)}</strong></td>
-            <td style="color:#86efac;">${formatPKR(s.received)}</td>
-            <td style="color:${s.pending > 0 ? '#fca5a5' : 'var(--text-secondary)'};">${formatPKR(s.pending)}</td>
-            <td><span class="status-pill ${pillClass}">${escapeHtml(s.status)}</span></td>
+            <td><strong>${formatPKR(s.totalVal)}</strong></td>
+            <td style="color:#86efac;">${formatPKR(s.recvVal)}</td>
+            <td style="color:${s.pendVal > 0 ? '#fca5a5' : 'var(--text-secondary)'};">${formatPKR(s.pendVal)}</td>
+            <td><span class="status-pill ${pillClass}">${escapeHtml(s.statusText)}</span></td>
             <td>${settleBtn}</td>
           </tr>
         `;
       }).join("");
     }
 
+    function renderCustomerTables() {
+      const html = buildCustomerRowsHTML();
+      document.getElementById("invoiceSectionRecordBody").innerHTML = html;
+      document.getElementById("dashboardHistoryBody").innerHTML = html;
+    }
+
     function renderCostTable() {
       const tbody = document.getElementById("costTableBody");
       if (!state.costs.length) {
-        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:var(--text-muted);">No cost entries recorded for this month yet.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; color:var(--text-muted);">No cost entries for this month.</td></tr>`;
         return;
       }
 
-      tbody.innerHTML = state.costs.map(c => `
-        <tr>
-          <td>${escapeHtml(c.date)}</td>
-          <td><span style="color:var(--gold-light); font-weight:600;">${escapeHtml(c.category)}</span></td>
-          <td>
-            <div>${escapeHtml(c.description)}</div>
-            ${c.notes ? `<div style="font-size:0.74rem; color:var(--text-muted);">${escapeHtml(c.notes)}</div>` : ""}
-          </td>
-          <td>${escapeHtml(c.supplier || "-")}</td>
-          <td>${escapeHtml(c.qtyUnit || "-")}</td>
-          <td><strong>${formatPKR(c.amount)}</strong></td>
-          <td><span class="status-pill ${c.paymentStatus === 'Paid' ? 'status-paid' : 'status-pending'}">${escapeHtml(c.paymentStatus)}</span></td>
-        </tr>
-      `).join("");
-    }
+      tbody.innerHTML = state.costs.map((c, idx) => {
+        const isPaid = String(c.paymentStatus).toLowerCase() === "paid";
+        const pillClass = isPaid ? "status-paid" : "status-partial";
+        const actionHtml = isPaid
+          ? `<span style="color:#86efac; font-size:0.76rem; font-weight:700;">Deducted</span>`
+          : `<button class="btn btn-gold btn-sm" onclick="markCostPaid(state.costs[${idx}], ${idx})">Mark Paid</button>`;
 
-    function renderSummaryTable() {
-      const tbody = document.getElementById("summaryTableBody");
-      if (!state.summary.length) {
-        tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; color:var(--text-muted);">No summary rows available yet.</td></tr>`;
-        return;
-      }
-
-      tbody.innerHTML = state.summary.map(m => `
-        <tr>
-          <td><strong style="color:var(--gold-light);">${escapeHtml(m.month)}</strong></td>
-          <td>${m.totalInvoices}</td>
-          <td>${formatPKR(m.grossSales)}</td>
-          <td style="color:#86efac;">${formatPKR(m.cashReceived)}</td>
-          <td style="color:#fca5a5;">${formatPKR(m.pendingReceivable)}</td>
-          <td>${formatPKR(m.totalCost)}</td>
-          <td style="color:${m.netProfit >= 0 ? '#86efac' : '#fca5a5'}; font-weight:800;">${formatPKR(m.netProfit)}</td>
-          <td>${escapeHtml(String(m.margin))}</td>
-          <td><span class="status-pill ${m.status === 'Archived' ? 'status-partial' : 'status-paid'}">${escapeHtml(m.status)}</span></td>
-        </tr>
-      `).join("");
+        return `
+          <tr>
+            <td>${escapeHtml(c.date)}</td>
+            <td><span style="color:var(--gold-light); font-weight:600;">${escapeHtml(c.category)}</span></td>
+            <td style="white-space:normal; min-width:180px;">
+              <div><strong>${escapeHtml(c.description)}</strong></div>
+              ${c.notes ? `<div style="font-size:0.74rem; color:var(--text-muted);">${escapeHtml(c.notes)}</div>` : ""}
+            </td>
+            <td>${escapeHtml(c.supplier)}</td>
+            <td>${escapeHtml(c.qtyUnit)}</td>
+            <td><strong>${formatPKR(c.amount)}</strong></td>
+            <td><span class="status-pill ${pillClass}">${escapeHtml(c.paymentStatus)}</span></td>
+            <td>${actionHtml}</td>
+          </tr>
+        `;
+      }).join("");
     }
 
     function onMonthChange() {
-      loadMonthData();
+      loadMonthData(false);
     }
 
     function buildReceiptText() {
@@ -2155,7 +2430,6 @@
       return new Promise(resolve => canvas.toBlob(resolve, "image/png"));
     }
 
-    // Opens the device's native share sheet (WhatsApp, Instagram, Facebook, Messenger, Mail, etc.)
     async function shareToAllApps() {
       const invNo = document.getElementById("invNumber").value.trim() || "ZZF-1001";
       const receiptText = buildReceiptText();
@@ -2189,7 +2463,6 @@
         }
       }
 
-      // Desktop fallback when browser has no native share sheet: copy text + download PNG
       await copyInvoiceText();
       await downloadInvoicePNG();
       showToast("Receipt copied & PNG downloaded — paste/attach in any app.");
@@ -2230,7 +2503,6 @@
         .replace(/"/g, "&quot;");
     }
 
-    // Boot
     window.addEventListener("DOMContentLoaded", () => {
       setupPWA();
       restoreSavedLogo();
