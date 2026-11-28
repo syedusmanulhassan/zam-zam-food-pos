@@ -9,9 +9,6 @@
   <meta name="apple-mobile-web-app-title" content="Zam Zam Food" />
   <title>Zam Zam Food — Billing & Profit Manager</title>
   <link id="dynamicManifestLink" rel="manifest" />
-  <link id="faviconLink" rel="icon" type="image/png" href="ZamZam logo.png" />
-  <link id="shortcutIconLink" rel="shortcut icon" type="image/png" href="ZamZam logo.png" />
-  <link id="appleTouchIconLink" rel="apple-touch-icon" href="ZamZam logo.png" />
   <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -63,6 +60,56 @@
       line-height: 1.5;
     }
 
+    /* Locked Square Logo Frames Across App & Invoice */
+    .brand-mark-box {
+      width: 48px;
+      height: 48px;
+      min-width: 48px;
+      min-height: 48px;
+      border-radius: 12px;
+      background: #1a1f29;
+      border: 1.5px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .brand-mark-box.lg {
+      width: 78px;
+      height: 78px;
+      min-width: 78px;
+      min-height: 78px;
+      border-radius: 16px;
+      margin: 0 auto 10px;
+    }
+
+    .brand-mark-box.inv {
+      width: 52px;
+      height: 52px;
+      min-width: 52px;
+      min-height: 52px;
+      border-radius: 10px;
+      background: #1a1f29;
+      border: 1.5px solid var(--gold);
+    }
+
+    .brand-mark-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    .brand-mark-box svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
     /* Login Screen */
     .login-screen {
       position: fixed;
@@ -106,18 +153,6 @@
     .login-brand {
       text-align: center;
       margin-bottom: 22px;
-    }
-
-    .login-logo {
-      width: 78px;
-      height: 78px;
-      border-radius: 16px;
-      background: #1d222b;
-      border: 1.5px solid var(--gold);
-      object-fit: contain;
-      padding: 5px;
-      margin: 0 auto 10px;
-      display: block;
     }
 
     .login-brand h2 {
@@ -222,33 +257,15 @@
       min-width: 0;
     }
 
-    .logo-wrapper {
-      position: relative;
-      width: 48px;
-      height: 48px;
-      border-radius: 12px;
-      background: #1d222b;
-      border: 1.5px solid var(--gold);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
+    .logo-trigger {
       cursor: pointer;
-      flex-shrink: 0;
     }
 
-    .logo-wrapper img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      padding: 3px;
-    }
-
-    .logo-wrapper:hover::after {
-      content: "Change";
+    .logo-trigger:hover::after {
+      content: "Logo";
       position: absolute;
       inset: 0;
-      background: rgba(25, 29, 38, 0.85);
+      background: rgba(25, 29, 38, 0.86);
       color: var(--gold-light);
       font-size: 10px;
       font-weight: 700;
@@ -869,17 +886,7 @@
       display: flex;
       align-items: center;
       gap: 10px;
-    }
-
-    .inv-logo {
-      width: 50px;
-      height: 50px;
-      border-radius: 10px;
-      background: #232731;
-      border: 1.5px solid var(--gold);
-      object-fit: contain;
-      padding: 3px;
-      flex-shrink: 0;
+      min-width: 0;
     }
 
     .inv-shop-name {
@@ -1188,7 +1195,7 @@
   <div id="loginScreen" class="login-screen">
     <div class="login-card">
       <div class="login-brand">
-        <img id="loginLogoImg" class="login-logo" src="ZamZam logo.png" alt="Zam Zam Food" />
+        <div id="loginLogoSlot" class="brand-mark-box lg"></div>
         <h2>ZAM ZAM <span>FOOD</span></h2>
         <p>Billing, Inventory & Profit Portal</p>
       </div>
@@ -1221,9 +1228,7 @@
     <header class="topbar">
       <div class="topbar-inner">
         <div class="brand">
-          <div class="logo-wrapper" title="Click to replace logo" onclick="document.getElementById('logoUploadInput').click()">
-            <img id="headerLogoImg" src="ZamZam logo.png" alt="Zam Zam Food Logo" />
-          </div>
+          <div id="headerLogoSlot" class="brand-mark-box logo-trigger" title="Click to replace logo" onclick="document.getElementById('logoUploadInput').click()"></div>
           <input type="file" id="logoUploadInput" accept="image/*" style="display:none" onchange="handleLogoUpload(event)" />
           <div class="brand-title">
             <h1>ZAM ZAM <span>FOOD</span></h1>
@@ -1323,7 +1328,7 @@
         <!-- Customer Record Below Invoice Builder (Newest on Top) -->
         <div class="card section-gap">
           <div class="card-header">
-            <div class="card-title">Customer Invoices Record (Latest on Top)</div>
+            <div class="card-title">Customer Record (Latest on Top)</div>
             <button type="button" class="btn btn-outline btn-sm" onclick="loadMonthData(true)">Refresh</button>
           </div>
           <div class="table-wrap">
@@ -1428,7 +1433,7 @@
         </div>
       </section>
 
-      <!-- TAB 3: SALES DASHBOARD (SALES, PAID COSTS DEDUCTED, NET PROFIT & CUSTOMER HISTORY) -->
+      <!-- TAB 3: SALES DASHBOARD -->
       <section id="dashboardTab" class="view-section">
         <div class="kpi-grid">
           <div class="kpi-card">
@@ -1498,7 +1503,7 @@
       <div id="invoicePreviewCard" class="invoice-paper">
         <div class="inv-header">
           <div class="inv-brand">
-            <img id="previewLogoImg" class="inv-logo" src="ZamZam logo.png" alt="Zam Zam Food" />
+            <div id="previewLogoSlot" class="brand-mark-box inv"></div>
             <div>
               <div class="inv-shop-name">ZAM ZAM FOOD</div>
               <div class="inv-shop-meta">
@@ -1564,11 +1569,11 @@
         </div>
 
         <div class="inv-footer">
-          <div style="font-size:0.72rem; color:#64748b;">
-            Fresh Taste • Quality Guaranteed
+          <div style="font-size:0.72rem; color:#475569;">
+            Thanks for choosing us! For any complaint or feedback, feel free to contact us.
           </div>
           <div class="inv-thanks">
-            Thank you for ordering from <strong style="color:#b45309;">Zam Zam Food</strong>!
+            <strong style="color:#b45309;">Zam Zam Food</strong>
           </div>
         </div>
       </div>
@@ -1596,13 +1601,66 @@
     const AUTH_KEY = "zzf_auth_session";
     const BRAND_ICON_FILE = "ZamZam logo.png";
 
+    const BRAND_SVG_MARK = `
+      <svg viewBox="0 0 120 120" width="120" height="120" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="zzGold" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#fde073" />
+            <stop offset="50%" stop-color="#f0c43a" />
+            <stop offset="100%" stop-color="#b47b0e" />
+          </linearGradient>
+        </defs>
+        <rect width="120" height="120" rx="22" fill="#181d26" />
+        <rect x="5" y="5" width="110" height="110" rx="18" fill="none" stroke="url(#zzGold)" stroke-width="2.5" />
+        <circle cx="60" cy="46" r="23" fill="none" stroke="url(#zzGold)" stroke-width="2.5" />
+        <text x="60" y="53" text-anchor="middle" fill="#fde073" font-size="22" font-weight="900" font-family="Plus Jakarta Sans, sans-serif">ZZ</text>
+        <text x="60" y="88" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="800" letter-spacing="1.2" font-family="Plus Jakarta Sans, sans-serif">ZAM ZAM</text>
+        <text x="60" y="103" text-anchor="middle" fill="#f87171" font-size="10" font-weight="800" letter-spacing="2" font-family="Plus Jakarta Sans, sans-serif">FOOD</text>
+      </svg>
+    `;
+
     let deferredInstallPrompt = null;
 
+    function getBrandImageSource() {
+      const custom = localStorage.getItem("zzf_custom_logo");
+      if (custom) return custom;
+      try {
+        return new URL(BRAND_ICON_FILE, window.location.href).href;
+      } catch (e) {
+        return BRAND_ICON_FILE;
+      }
+    }
+
+    function renderAllBrandLogos() {
+      const slots = ["loginLogoSlot", "headerLogoSlot", "previewLogoSlot"];
+      const src = getBrandImageSource();
+
+      slots.forEach(id => {
+        const slot = document.getElementById(id);
+        if (!slot) return;
+        slot.innerHTML = BRAND_SVG_MARK;
+
+        const img = document.createElement("img");
+        img.alt = "Zam Zam Food";
+        img.style.position = "absolute";
+        img.style.inset = "0";
+        img.style.width = "100%";
+        img.style.height = "100%";
+        img.style.objectFit = "cover";
+        img.onload = () => {
+          slot.innerHTML = "";
+          slot.appendChild(img);
+        };
+        img.onerror = () => {
+          // Keep clean crisp SVG fallback
+        };
+        img.src = src;
+      });
+    }
+
     function setupPWA() {
-      const iconUrl = new URL(BRAND_ICON_FILE, window.location.href).href;
-      document.getElementById("faviconLink").href = iconUrl;
-      document.getElementById("shortcutIconLink").href = iconUrl;
-      document.getElementById("appleTouchIconLink").href = iconUrl;
+      const svgBlob = new Blob([BRAND_SVG_MARK], { type: "image/svg+xml" });
+      const svgUrl = URL.createObjectURL(svgBlob);
 
       const manifestData = {
         name: "Zam Zam Food — Billing & Profit Manager",
@@ -1615,15 +1673,15 @@
         orientation: "any",
         icons: [
           {
-            src: iconUrl,
+            src: svgUrl,
             sizes: "192x192",
-            type: "image/png",
+            type: "image/svg+xml",
             purpose: "any maskable"
           },
           {
-            src: iconUrl,
+            src: svgUrl,
             sizes: "512x512",
-            type: "image/png",
+            type: "image/svg+xml",
             purpose: "any maskable"
           }
         ]
@@ -1792,23 +1850,11 @@
       if (!file) return;
       const reader = new FileReader();
       reader.onload = function (ev) {
-        const dataUrl = ev.target.result;
-        document.getElementById("headerLogoImg").src = dataUrl;
-        document.getElementById("previewLogoImg").src = dataUrl;
-        document.getElementById("loginLogoImg").src = dataUrl;
-        localStorage.setItem("zzf_custom_logo", dataUrl);
+        localStorage.setItem("zzf_custom_logo", ev.target.result);
+        renderAllBrandLogos();
         showToast("Logo updated");
       };
       reader.readAsDataURL(file);
-    }
-
-    function restoreSavedLogo() {
-      const saved = localStorage.getItem("zzf_custom_logo");
-      if (saved) {
-        document.getElementById("headerLogoImg").src = saved;
-        document.getElementById("previewLogoImg").src = saved;
-        document.getElementById("loginLogoImg").src = saved;
-      }
     }
 
     function switchTab(tabId, btn) {
@@ -1901,6 +1947,7 @@
 
     // Share Modal Control
     function openShareModal() {
+      renderAllBrandLogos();
       renderModalPreview();
       document.getElementById("shareModal").classList.add("open");
     }
@@ -2091,13 +2138,11 @@
       }
     }
 
-    // Mark a Credit cost entry as Paid so it gets deducted from Sales for Net Profit
     async function markCostPaid(costItem, index) {
       const ym = document.getElementById("activeMonthInput").value || getCurrentMonthISO();
       const monthKey = formatMonthKeyFromISO(ym);
       const localKey = `zzf_paid_credits_${monthKey}`;
 
-      // Optimistic local update so Net Profit updates immediately
       let paidIds = [];
       try {
         paidIds = JSON.parse(sessionStorage.getItem(localKey) || "[]");
@@ -2196,7 +2241,7 @@
           pendVal,
           statusText
         };
-      }).reverse(); // Newest entries on top
+      }).reverse();
     }
 
     function normalizeCostsList(rawCosts, monthKey) {
@@ -2220,7 +2265,7 @@
           paymentStatus: payType,
           notes: c.notes || ""
         };
-      }).reverse(); // Newest entries on top
+      }).reverse();
     }
 
     function computeFinancials() {
@@ -2228,7 +2273,6 @@
       const cashReceived = state.sales.reduce((sum, s) => sum + s.recvVal, 0);
       const pendingReceivable = state.sales.reduce((sum, s) => sum + s.pendVal, 0);
 
-      // Only Paid costs are deducted from sales to calculate Net Profit; Credit costs wait until Paid
       const paidCost = state.costs
         .filter(c => String(c.paymentStatus).toLowerCase() === "paid")
         .reduce((sum, c) => sum + c.amount, 0);
@@ -2415,7 +2459,7 @@
       lines.push(`Received: Rs. ${received.toLocaleString("en-PK")}`);
       lines.push(`Pending: Rs. ${pending.toLocaleString("en-PK")}`);
       lines.push(`Status: ${status}`);
-      lines.push(`Thank you for choosing Zam Zam Food!`);
+      lines.push(`Thanks for choosing us! For any complaint or feedback, feel free to contact us.`);
 
       return lines.join("\n");
     }
@@ -2425,7 +2469,8 @@
       const canvas = await html2canvas(card, {
         backgroundColor: "#ffffff",
         scale: 2,
-        useCORS: true
+        useCORS: true,
+        allowTaint: true
       });
       return new Promise(resolve => canvas.toBlob(resolve, "image/png"));
     }
@@ -2504,8 +2549,8 @@
     }
 
     window.addEventListener("DOMContentLoaded", () => {
+      renderAllBrandLogos();
       setupPWA();
-      restoreSavedLogo();
       document.getElementById("activeMonthInput").value = getCurrentMonthISO();
       document.getElementById("costDate").value = getTodayISO();
       resetInvoiceForm();
