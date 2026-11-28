@@ -1,2231 +1,1851 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ZAM ZAM FOOD - POS & Invoice System</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- html2canvas for HD Image Export & Direct Social Sharing -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-    <!-- Google Fonts: Inter & Cinzel for Royal Brand Display -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <!-- Font Awesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zam Zam Food — Billing & Profit Manager</title>
+  <link rel="icon" type="image/png" href="ZamZam logo.png" />
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-base: #0a0a0b;
+      --bg-surface: #121215;
+      --bg-elevated: #19191e;
+      --bg-input: #0e0e11;
+      --border: #27272e;
+      --border-gold: rgba(212, 175, 55, 0.35);
+      --gold: #d4af37;
+      --gold-light: #f3d266;
+      --gold-dark: #a6831e;
+      --red: #dc2626;
+      --red-soft: rgba(220, 38, 38, 0.14);
+      --green: #16a34a;
+      --green-soft: rgba(22, 163, 74, 0.15);
+      --text-primary: #ffffff;
+      --text-secondary: #a1a1aa;
+      --text-muted: #71717a;
+      --radius: 14px;
+      --radius-sm: 9px;
+    }
 
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        brand: ['Cinzel', 'serif'],
-                    }
-                }
-            }
-        }
-    </script>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
 
-    <style>
-        body {
-            background-color: #FFFDF7;
-            color: #1F2937;
-            font-family: 'Inter', sans-serif;
-            overflow-x: hidden;
-        }
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
 
-        /* Clean Custom Scrollbar */
-        ::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #FEF3C7;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #D97706;
-            border-radius: 999px;
-        }
+    /* Header */
+    .topbar {
+      background: linear-gradient(180deg, #111114 0%, #0a0a0b 100%);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
 
-        /* Toast Slide-In Animation */
-        @keyframes slideUp {
-            from { transform: translateY(100%); opacity: 0; }
-            to { transform: translateY(0); opacity: 1; }
-        }
-        .toast-enter {
-            animation: slideUp 0.25s ease-out forwards;
-        }
+    .topbar-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
 
-        /* Print Styles: Only Print Crisp Invoice */
-        @media print {
-            body * {
-                visibility: hidden !important;
-            }
-            #invoice-capture-area, #invoice-capture-area * {
-                visibility: visible !important;
-            }
-            #invoice-capture-area {
-                position: fixed !important;
-                left: 0 !important;
-                top: 0 !important;
-                width: 100% !important;
-                max-width: 100% !important;
-                margin: 0 !important;
-                padding: 16px !important;
-                box-shadow: none !important;
-                border: none !important;
-                background: #FFFFFF !important;
-                color: #111827 !important;
-                -webkit-print-color-adjust: exact !important;
-                print-color-adjust: exact !important;
-            }
-        }
-    </style>
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo-wrapper {
+      position: relative;
+      width: 54px;
+      height: 54px;
+      border-radius: 12px;
+      background: #000;
+      border: 1.5px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .logo-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 3px;
+    }
+
+    .logo-wrapper:hover::after {
+      content: "Change";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      color: var(--gold);
+      font-size: 10px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .brand-title h1 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-title h1 span {
+      color: var(--gold);
+    }
+
+    .brand-title p {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .month-picker {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 600;
+      outline: none;
+    }
+
+    .month-picker:focus {
+      border-color: var(--gold);
+    }
+
+    .tabs {
+      display: flex;
+      background: var(--bg-elevated);
+      padding: 4px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      gap: 4px;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      padding: 8px 16px;
+      border-radius: 7px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+      color: #09090b;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 22px 20px 60px;
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 1100px) {
+      .kpi-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .kpi-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .kpi-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--gold);
+      opacity: 0.6;
+    }
+
+    .kpi-card.red-accent::before {
+      background: var(--red);
+      opacity: 0.85;
+    }
+
+    .kpi-card.green-accent::before {
+      background: var(--green);
+      opacity: 0.85;
+    }
+
+    .kpi-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .kpi-value {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .kpi-sub {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Views */
+    .view-section {
+      display: none;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    /* Two-column Builder Layout */
+    .builder-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 1024px) {
+      .builder-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Forms */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    @media (max-width: 600px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    input, select, textarea {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s;
+      width: 100%;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--gold);
+    }
+
+    input[readonly] {
+      background: #141418;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    /* Deal Toggle Box */
+    .deal-box {
+      background: rgba(212, 175, 55, 0.06);
+      border: 1px dashed var(--border-gold);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      margin: 16px 0;
+    }
+
+    .deal-toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .switch-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--gold-light);
+    }
+
+    .switch-label input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--gold);
+      cursor: pointer;
+    }
+
+    /* Line Items Table */
+    .items-section {
+      margin-top: 18px;
+    }
+
+    .items-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .item-row {
+      display: grid;
+      grid-template-columns: 2.2fr 0.75fr 1fr 0.95fr 36px;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    @media (max-width: 640px) {
+      .item-row {
+        grid-template-columns: 1fr 1fr;
+        background: var(--bg-elevated);
+        padding: 10px;
+        border-radius: var(--radius-sm);
+      }
+      .item-row input:first-child {
+        grid-column: 1 / -1;
+      }
+    }
+
+    .item-line-total {
+      text-align: right;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      padding-right: 4px;
+    }
+
+    .btn-icon-del {
+      background: var(--red-soft);
+      color: #f87171;
+      border: 1px solid rgba(220, 38, 38, 0.3);
+      width: 34px;
+      height: 36px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-icon-del:hover {
+      background: var(--red);
+      color: #fff;
+    }
+
+    /* Buttons */
+    .btn {
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+      color: #09090b;
+    }
+
+    .btn-gold:hover {
+      filter: brightness(1.08);
+    }
+
+    .btn-red {
+      background: var(--red);
+      color: #fff;
+    }
+
+    .btn-red:hover {
+      background: #b91c1c;
+    }
+
+    .btn-outline {
+      background: var(--bg-elevated);
+      border-color: var(--border);
+      color: var(--text-primary);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .btn-whatsapp {
+      background: #16a34a;
+      color: #fff;
+    }
+
+    .btn-whatsapp:hover {
+      background: #15803d;
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 0.8rem;
+    }
+
+    .actions-bar {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .actions-bar .full-btn {
+      grid-column: 1 / -1;
+    }
+
+    /* Invoice Preview Receipt Card */
+    .preview-sticky {
+      position: sticky;
+      top: 86px;
+    }
+
+    .invoice-paper {
+      background: #0d0d10;
+      border: 1.5px solid var(--gold);
+      border-radius: 14px;
+      padding: 24px;
+      color: #ffffff;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .invoice-paper::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--red) 0%, var(--gold) 50%, var(--red) 100%);
+    }
+
+    .inv-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #26262e;
+    }
+
+    .inv-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .inv-logo {
+      width: 62px;
+      height: 62px;
+      border-radius: 12px;
+      background: #000;
+      border: 1.5px solid var(--gold);
+      object-fit: contain;
+      padding: 3px;
+    }
+
+    .inv-shop-name {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--gold);
+      letter-spacing: 0.4px;
+    }
+
+    .inv-shop-meta {
+      font-size: 0.74rem;
+      color: #d4d4d8;
+      line-height: 1.4;
+      margin-top: 2px;
+    }
+
+    .inv-badge-box {
+      text-align: right;
+    }
+
+    .inv-title-tag {
+      display: inline-block;
+      background: var(--red);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+    }
+
+    .inv-num {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #fff;
+      margin-top: 6px;
+    }
+
+    .inv-date {
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+    }
+
+    .inv-customer-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      background: #15151a;
+      border: 1px solid #25252e;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin: 14px 0;
+    }
+
+    .inv-cust-label {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .inv-cust-name {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .inv-cust-phone {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .inv-deal-banner {
+      background: linear-gradient(90deg, rgba(220, 38, 38, 0.2), rgba(212, 175, 55, 0.18));
+      border-left: 3px solid var(--gold);
+      padding: 8px 12px;
+      border-radius: 6px;
+      margin-bottom: 14px;
+      font-size: 0.82rem;
+      color: var(--gold-light);
+      font-weight: 600;
+    }
+
+    .inv-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 14px;
+    }
+
+    .inv-table th {
+      text-align: left;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--gold);
+      padding: 8px 6px;
+      border-bottom: 1px solid #2a2a33;
+    }
+
+    .inv-table th:nth-child(2),
+    .inv-table td:nth-child(2) {
+      text-align: center;
+    }
+
+    .inv-table th:nth-child(3),
+    .inv-table td:nth-child(3),
+    .inv-table th:nth-child(4),
+    .inv-table td:nth-child(4) {
+      text-align: right;
+    }
+
+    .inv-table td {
+      padding: 9px 6px;
+      font-size: 0.84rem;
+      border-bottom: 1px dashed #22222a;
+      color: #f4f4f5;
+    }
+
+    .inv-totals {
+      margin-left: auto;
+      width: 100%;
+      max-width: 270px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.84rem;
+    }
+
+    .inv-tot-row {
+      display: flex;
+      justify-content: space-between;
+      color: var(--text-secondary);
+    }
+
+    .inv-tot-row.grand {
+      border-top: 1px solid #2f2f39;
+      padding-top: 8px;
+      margin-top: 2px;
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .inv-tot-row.pending {
+      color: #f87171;
+      font-weight: 700;
+    }
+
+    .inv-footer {
+      margin-top: 18px;
+      padding-top: 12px;
+      border-top: 1px solid #24242c;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .status-pill {
+      display: inline-block;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .status-paid {
+      background: var(--green-soft);
+      color: #4ade80;
+      border: 1px solid rgba(74, 222, 128, 0.35);
+    }
+
+    .status-partial {
+      background: rgba(212, 175, 55, 0.16);
+      color: var(--gold-light);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+    }
+
+    .status-pending {
+      background: var(--red-soft);
+      color: #f87171;
+      border: 1px solid rgba(248, 113, 113, 0.35);
+    }
+
+    .inv-thanks {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      text-align: right;
+    }
+
+    .share-strip {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    /* Data Tables (History & Costs) */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+
+    table.data-table th {
+      text-align: left;
+      padding: 11px 12px;
+      background: #16161b;
+      color: var(--gold);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    table.data-table td {
+      padding: 11px 12px;
+      border-bottom: 1px solid #1f1f26;
+      color: var(--text-primary);
+      vertical-align: middle;
+    }
+
+    table.data-table tr:hover td {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .cost-layout {
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    @media (max-width: 980px) {
+      .cost-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: #18181d;
+      border: 1px solid var(--gold);
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
+      z-index: 999;
+      opacity: 0;
+      transform: translateY(14px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Print Styles */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #invoicePreviewCard, #invoicePreviewCard * {
+        visibility: visible;
+      }
+      #invoicePreviewCard {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 100%;
+        max-width: 100%;
+        border: 2px solid #000;
+        box-shadow: none;
+        background: #0d0d10 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
 </head>
-<body class="min-h-screen flex flex-col bg-[#FFFDF7] text-gray-800 selection:bg-amber-300 selection:text-gray-900">
+<body>
 
-    <!-- Toast Notification Container -->
-    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full px-4 pointer-events-none"></div>
-
-    <!-- Top Bright Brand Navigation Bar -->
-    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b-2 border-amber-400 shadow-sm">
-        <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
-            <!-- Brand Logo & Name -->
-            <div class="flex items-center gap-3">
-                <div class="relative group cursor-pointer shrink-0" onclick="triggerLogoPicker()" title="Click to upload/change Zam Zam Food Logo">
-                    <div class="w-13 h-13 sm:w-14 sm:h-14 rounded-full border-2 border-amber-500 bg-white flex items-center justify-center overflow-hidden shadow-md">
-                        <!-- Custom Uploaded Logo Image -->
-                        <img id="header-custom-logo" src="" alt="Zam Zam Food Logo" class="hidden w-full h-full object-contain bg-white">
-                        <!-- Default High-Detail Zam Zam Food Chef Emblem SVG (Matches Brochure Badge) -->
-                        <svg class="default-brand-svg w-full h-full" viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
-                            <defs>
-                                <linearGradient id="zzGold" x1="0%" y1="0%" x2="100%" y2="100%">
-                                    <stop offset="0%" stop-color="#FDE047"/>
-                                    <stop offset="50%" stop-color="#F59E0B"/>
-                                    <stop offset="100%" stop-color="#B45309"/>
-                                </linearGradient>
-                            </defs>
-                            <!-- Outer Golden Ring -->
-                            <circle cx="70" cy="66" r="54" fill="#18181B" stroke="url(#zzGold)" stroke-width="6"/>
-                            <circle cx="70" cy="66" r="47" fill="none" stroke="#FBBF24" stroke-width="1.5"/>
-                            <!-- Chef Hat -->
-                            <path d="M51 35 C45 35, 43 26, 50 22 C52 14, 64 12, 70 17 C76 12, 88 14, 90 22 C97 26, 95 35, 89 35 L87 42 L53 42 Z" fill="#27272A" stroke="#FBBF24" stroke-width="1.2"/>
-                            <!-- Chef Face & White Beard -->
-                            <circle cx="70" cy="52" r="12" fill="#FDBA74"/>
-                            <path d="M58 52 C58 63, 82 63, 82 52 C80 57, 60 57, 58 52 Z" fill="#FFFFFF"/>
-                            <path d="M63 54 Q70 51 77 54" stroke="#E5E7EB" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-                            <!-- Chef Coat -->
-                            <path d="M47 76 C47 65, 93 65, 93 76 Z" fill="#27272A"/>
-                            <!-- Ribbon Banner -->
-                            <rect x="14" y="72" width="112" height="25" rx="6" fill="#111827" stroke="url(#zzGold)" stroke-width="2.5"/>
-                            <text x="70" y="89" text-anchor="middle" fill="#FFFFFF" font-family="Cinzel, serif" font-weight="900" font-size="14.5" letter-spacing="0.5">ZAM ZAM</text>
-                            <!-- Bottom Gold Arc -->
-                            <path d="M32 98 Q70 124 108 98" fill="url(#zzGold)" stroke="#111827" stroke-width="1.5"/>
-                            <text x="70" y="108" text-anchor="middle" fill="#111827" font-family="Inter, sans-serif" font-weight="900" font-size="9" letter-spacing="1.5">FOOD</text>
-                        </svg>
-                    </div>
-                    <span class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-amber-500 text-white text-[10px] flex items-center justify-center shadow border border-white">
-                        <i class="fa-solid fa-camera"></i>
-                    </span>
-                </div>
-
-                <div>
-                    <div class="flex items-center gap-2">
-                        <h1 class="font-brand text-lg sm:text-xl font-black tracking-wide text-gray-900 leading-tight">
-                            ZAM ZAM <span class="text-amber-600">FOOD</span>
-                        </h1>
-                        <span class="hidden sm:inline-flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-wider bg-red-600 text-white px-2.5 py-0.5 rounded-full shadow-xs">
-                            100% Halal Food
-                        </span>
-                    </div>
-                    <p class="text-xs text-amber-700 font-bold">• Bhookh Ka Best Mood! • <span class="text-gray-500 font-medium hidden md:inline">POS &amp; Invoice Generator</span></p>
-                </div>
-            </div>
-
-            <!-- Main Navigation Tabs -->
-            <nav class="flex items-center gap-1 sm:gap-1.5 bg-amber-50 p-1.5 rounded-xl border border-amber-200 w-full sm:w-auto justify-between sm:justify-end overflow-x-auto">
-                <button onclick="switchTab('billing')" id="tab-btn-billing" class="nav-tab flex-1 sm:flex-initial px-3 py-2 rounded-lg text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 transition-all bg-gradient-to-r from-amber-500 to-amber-600 text-white shadow-sm whitespace-nowrap">
-                    <i class="fa-solid fa-file-invoice-dollar"></i>
-                    <span>Create Bill</span>
-                </button>
-                <button onclick="switchTab('history')" id="tab-btn-history" class="nav-tab flex-1 sm:flex-initial px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold text-gray-700 hover:text-amber-800 hover:bg-amber-100/70 flex items-center justify-center gap-1.5 transition-all whitespace-nowrap">
-                    <i class="fa-solid fa-chart-pie"></i>
-                    <span>Sales &amp; Pending</span>
-                    <span id="pending-badge-count" class="hidden bg-red-600 text-white text-[10px] font-extrabold px-1.5 py-0.2 rounded-full">0</span>
-                </button>
-                <button onclick="switchTab('costprofit')" id="tab-btn-costprofit" class="nav-tab flex-1 sm:flex-initial px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold text-gray-700 hover:text-amber-800 hover:bg-amber-100/70 flex items-center justify-center gap-1.5 transition-all whitespace-nowrap">
-                    <i class="fa-solid fa-scale-balanced"></i>
-                    <span>Cost &amp; Profit</span>
-                </button>
-                <button onclick="switchTab('sheets')" id="tab-btn-sheets" class="nav-tab flex-1 sm:flex-initial px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold text-gray-700 hover:text-amber-800 hover:bg-amber-100/70 flex items-center justify-center gap-1.5 transition-all whitespace-nowrap">
-                    <i class="fa-solid fa-table"></i>
-                    <span>Sheet &amp; Logo</span>
-                </button>
-            </nav>
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="logo-wrapper" title="Click to replace logo" onclick="document.getElementById('logoUploadInput').click()">
+          <img id="headerLogoImg" src="ZamZam logo.png" alt="Zam Zam Food Logo" />
         </div>
-    </header>
+        <input type="file" id="logoUploadInput" accept="image/*" style="display:none" onchange="handleLogoUpload(event)" />
+        <div class="brand-title">
+          <h1>ZAM ZAM <span>FOOD</span></h1>
+          <p>New Canal Park Main Taj Bagh, Opp. Gourmet Bakery, Lahore</p>
+        </div>
+      </div>
 
-    <!-- Hidden Global Logo File Input -->
-    <input type="file" id="global-logo-input" accept="image/*" onchange="handleLogoUpload(event)" class="hidden">
+      <div class="nav-controls">
+        <input type="month" id="activeMonthInput" class="month-picker" onchange="onMonthChange()" />
+        <div class="tabs">
+          <button class="tab-btn active" onclick="switchTab('invoiceTab', this)">Invoice Builder</button>
+          <button class="tab-btn" onclick="switchTab('costTab', this)">Costs & Purchases</button>
+          <button class="tab-btn" onclick="switchTab('ledgerTab', this)">Sales & Summary</button>
+        </div>
+      </div>
+    </div>
+  </header>
 
-    <!-- Main Workspace -->
-    <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-5">
+  <main class="container">
+    <!-- Financial KPIs -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Gross Sales</div>
+        <div class="kpi-value" id="kpiGross">Rs. 0</div>
+        <div class="kpi-sub" id="kpiInvoicesCount">0 invoices</div>
+      </div>
+      <div class="kpi-card green-accent">
+        <div class="kpi-label">Cash Received</div>
+        <div class="kpi-value" id="kpiReceived">Rs. 0</div>
+        <div class="kpi-sub">Collected revenue</div>
+      </div>
+      <div class="kpi-card red-accent">
+        <div class="kpi-label">Pending Receivable</div>
+        <div class="kpi-value" id="kpiPending">Rs. 0</div>
+        <div class="kpi-sub">Due from customers</div>
+      </div>
+      <div class="kpi-card red-accent">
+        <div class="kpi-label">Total Cost / Purchases</div>
+        <div class="kpi-value" id="kpiCost">Rs. 0</div>
+        <div class="kpi-sub" id="kpiCostCount">0 entries</div>
+      </div>
+      <div class="kpi-card green-accent">
+        <div class="kpi-label">Net Profit</div>
+        <div class="kpi-value" id="kpiProfit">Rs. 0</div>
+        <div class="kpi-sub" id="kpiMargin">Margin: 0.0%</div>
+      </div>
+    </section>
 
-        <!-- ========================================================= -->
-        <!-- TAB 1: BILLING & LIVE INVOICE GENERATOR                   -->
-        <!-- ========================================================= -->
-        <section id="tab-billing" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+    <!-- TAB 1: INVOICE & SALE BUILDER -->
+    <section id="invoiceTab" class="view-section active">
+      <div class="builder-grid">
+        <!-- Left: Form -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">New Sale / Invoice</div>
+            <button type="button" class="btn btn-outline btn-sm" onclick="resetInvoiceForm()">+ New Bill</button>
+          </div>
 
-            <!-- LEFT COLUMN: Order Entry Form (7 cols on lg) -->
-            <div class="lg:col-span-7 space-y-5">
-
-                <!-- Logo Quick Banner if default SVG is active -->
-                <div id="logo-upload-banner" class="bg-gradient-to-r from-amber-50 via-yellow-50 to-orange-50 border border-amber-300 rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-3 shadow-xs">
-                    <div class="flex items-center gap-2.5">
-                        <span class="w-8 h-8 rounded-full bg-amber-500 text-white flex items-center justify-center shrink-0">
-                            <i class="fa-solid fa-image"></i>
-                        </span>
-                        <div class="text-xs">
-                            <span class="font-bold text-gray-900 block">Apna Zam Zam Food Logo Lagayein</span>
-                            <span class="text-gray-600">Apni logo photo select karein taake header aur invoice dono par show ho.</span>
-                        </div>
-                    </div>
-                    <button type="button" onclick="triggerLogoPicker()" class="bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold px-3.5 py-2 rounded-xl shadow-xs transition flex items-center gap-1.5">
-                        <i class="fa-solid fa-upload"></i> Upload Logo
-                    </button>
-                </div>
-
-                <!-- Customer & Order Details Card -->
-                <div class="bg-white border border-amber-200 rounded-2xl p-4 sm:p-5 shadow-sm">
-                    <div class="flex items-center justify-between border-b border-amber-100 pb-3 mb-4">
-                        <h2 class="text-base sm:text-lg font-extrabold text-gray-900 flex items-center gap-2">
-                            <span class="w-7 h-7 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center text-sm">
-                                <i class="fa-solid fa-user-tag"></i>
-                            </span>
-                            Customer &amp; Order Details
-                        </h2>
-                        <button onclick="resetNewInvoice()" type="button" class="text-xs bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 px-3 py-1.5 rounded-lg font-bold transition flex items-center gap-1.5">
-                            <i class="fa-solid fa-rotate-right"></i> New Blank Bill
-                        </button>
-                    </div>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-                        <!-- Invoice Number -->
-                        <div>
-                            <label class="block text-xs font-bold text-gray-600 mb-1">Invoice #</label>
-                            <input type="text" id="inv-number" oninput="updatePreview()" class="w-full bg-amber-50/50 border border-gray-300 focus:border-amber-500 focus:bg-white rounded-xl px-3 py-2 text-sm font-extrabold text-amber-800 outline-none" value="INV-001">
-                        </div>
-
-                        <!-- Date -->
-                        <div>
-                            <label class="block text-xs font-bold text-gray-600 mb-1">Date</label>
-                            <input type="date" id="inv-date" onchange="updatePreview()" class="w-full bg-gray-50 border border-gray-300 focus:border-amber-500 focus:bg-white rounded-xl px-3 py-2 text-sm text-gray-900 outline-none">
-                        </div>
-
-                        <!-- Order Type -->
-                        <div>
-                            <label class="block text-xs font-bold text-gray-600 mb-1">Order Type</label>
-                            <select id="inv-order-type" onchange="updatePreview()" class="w-full bg-gray-50 border border-gray-300 focus:border-amber-500 focus:bg-white rounded-xl px-3 py-2 text-sm font-semibold text-gray-900 outline-none">
-                                <option value="Dine In">Dine In</option>
-                                <option value="Take Away">Take Away</option>
-                                <option value="Home Delivery" selected>Home Delivery</option>
-                            </select>
-                        </div>
-
-                        <!-- Customer Name -->
-                        <div class="sm:col-span-2">
-                            <label class="block text-xs font-bold text-gray-600 mb-1">Customer / School / Office Name *</label>
-                            <input type="text" id="inv-customer" oninput="updatePreview()" placeholder="e.g. British School Center" class="w-full bg-gray-50 border border-gray-300 focus:border-amber-500 focus:bg-white rounded-xl px-3 py-2 text-sm font-semibold text-gray-900 outline-none">
-                        </div>
-
-                        <!-- Customer WhatsApp Phone -->
-                        <div>
-                            <label class="block text-xs font-bold text-gray-600 mb-1">WhatsApp # (Optional)</label>
-                            <input type="tel" id="inv-phone" oninput="updatePreview()" placeholder="e.g. 03001234567" class="w-full bg-gray-50 border border-gray-300 focus:border-amber-500 focus:bg-white rounded-xl px-3 py-2 text-sm text-gray-900 outline-none">
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Manual Item & Optional Deal Entry Card -->
-                <div class="bg-white border border-amber-200 rounded-2xl p-4 sm:p-5 shadow-sm">
-                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-amber-100 pb-3 mb-4">
-                        <h2 class="text-base sm:text-lg font-extrabold text-gray-900 flex items-center gap-2">
-                            <span class="w-7 h-7 rounded-lg bg-red-100 text-red-600 flex items-center justify-center text-sm">
-                                <i class="fa-solid fa-pizza-slice"></i>
-                            </span>
-                            Add Items / Deals Manually
-                        </h2>
-
-                        <!-- Saved Quick Favorites Dropdown -->
-                        <div class="flex items-center gap-1.5">
-                            <select id="quick-saved-select" onchange="loadFromQuickList(this.value)" class="bg-amber-50 border border-amber-300 rounded-lg px-2.5 py-1.5 text-xs font-bold text-amber-900 outline-none max-w-[200px]">
-                                <option value="">⭐ Quick Favorites (0)</option>
-                            </select>
-                            <button type="button" onclick="deleteSelectedFavorite()" id="btn-del-fav" class="hidden text-xs bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 px-2 py-1.5 rounded-lg" title="Manage Favorites">
-                                <i class="fa-solid fa-trash-can"></i>
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Manual Entry Form -->
-                    <div class="bg-amber-50/40 border border-amber-200/80 rounded-xl p-3.5 space-y-3">
-                        <!-- Type Toggle: Regular Item vs Deal / Combo -->
-                        <div class="flex flex-wrap items-center justify-between gap-2">
-                            <span class="text-xs font-bold text-gray-700">Select Entry Type:</span>
-                            <div class="inline-flex rounded-xl bg-white p-1 border border-gray-200 shadow-2xs">
-                                <button type="button" id="type-regular-btn" onclick="setEntryType('regular')" class="px-3.5 py-1.5 rounded-lg text-xs font-extrabold bg-amber-500 text-white transition">
-                                    Regular Item
-                                </button>
-                                <button type="button" id="type-deal-btn" onclick="setEntryType('deal')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-gray-600 hover:text-gray-900 transition flex items-center gap-1">
-                                    <i class="fa-solid fa-fire text-red-600"></i> Deal / Combo (Optional)
-                                </button>
-                            </div>
-                        </div>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
-                            <!-- Item or Deal Name -->
-                            <div class="sm:col-span-6">
-                                <label id="label-item-name" class="block text-xs font-bold text-gray-700 mb-1">Item Name *</label>
-                                <input type="text" id="entry-name" placeholder="e.g. Chicken Tikka Large Pizza" class="w-full bg-white border border-gray-300 focus:border-amber-500 rounded-xl px-3 py-2 text-sm text-gray-900 outline-none">
-                            </div>
-
-                            <!-- Quantity -->
-                            <div class="col-span-6 sm:col-span-3">
-                                <label class="block text-xs font-bold text-gray-700 mb-1">Quantity *</label>
-                                <input type="number" id="entry-qty" min="1" value="1" class="w-full bg-white border border-gray-300 focus:border-amber-500 rounded-xl px-3 py-2 text-sm font-extrabold text-gray-900 outline-none text-center">
-                            </div>
-
-                            <!-- Unit Price -->
-                            <div class="col-span-6 sm:col-span-3">
-                                <label class="block text-xs font-bold text-gray-700 mb-1">Price (Rs.) *</label>
-                                <input type="number" id="entry-price" min="0" placeholder="2000" class="w-full bg-white border border-gray-300 focus:border-amber-500 rounded-xl px-3 py-2 text-sm font-extrabold text-amber-700 outline-none text-right">
-                            </div>
-
-                            <!-- Optional Deal Details / Description -->
-                            <div class="sm:col-span-12">
-                                <label class="block text-xs font-bold text-gray-700 mb-1">
-                                    Deal Details / Description <span class="text-gray-400 font-normal">(Optional — e.g. 3 Large Pizzas + 1.5L Drink)</span>
-                                </label>
-                                <input type="text" id="entry-desc" placeholder="Optional details shown under item name on invoice..." class="w-full bg-white border border-gray-300 focus:border-amber-500 rounded-xl px-3 py-2 text-xs text-gray-800 outline-none">
-                            </div>
-                        </div>
-
-                        <!-- Action Buttons for Item Entry -->
-                        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-                            <button type="button" onclick="saveEntryToQuickList()" class="text-xs text-amber-800 hover:text-amber-950 bg-white hover:bg-amber-100 border border-amber-300 px-3 py-2 rounded-xl font-bold transition flex items-center gap-1.5">
-                                <i class="fa-regular fa-star text-amber-500"></i> Save to Quick Favorites
-                            </button>
-                            <button type="button" onclick="addItemToInvoice()" class="flex-1 sm:flex-initial bg-gradient-to-r from-red-600 to-red-700 hover:from-red-700 hover:to-red-800 text-white font-extrabold text-sm px-5 py-2.5 rounded-xl shadow-sm transition flex items-center justify-center gap-2">
-                                <i class="fa-solid fa-plus"></i> Add to Bill
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Added Items List (Editable Rows) -->
-                    <div class="mt-4">
-                        <div class="flex items-center justify-between mb-2">
-                            <span class="text-xs font-extrabold uppercase tracking-wider text-gray-500">Added Bill Items (<span id="items-count">0</span>)</span>
-                            <button type="button" onclick="clearAllItems()" class="text-xs text-red-600 hover:text-red-700 font-bold">Clear All</button>
-                        </div>
-                        <div id="added-items-container" class="space-y-2 max-h-64 overflow-y-auto pr-1">
-                            <!-- Dynamic rows rendered here -->
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Payment & Balance Calculation Card -->
-                <div class="bg-white border border-amber-200 rounded-2xl p-4 sm:p-5 shadow-sm">
-                    <h2 class="text-base sm:text-lg font-extrabold text-gray-900 flex items-center gap-2 border-b border-amber-100 pb-3 mb-4">
-                        <span class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-sm">
-                            <i class="fa-solid fa-wallet"></i>
-                        </span>
-                        Payment &amp; Pending Balance
-                    </h2>
-
-                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                        <!-- Discount -->
-                        <div>
-                            <label class="block text-xs font-bold text-gray-600 mb-1">Discount (Rs.)</label>
-                            <input type="number" id="inv-discount" min="0" value="0" oninput="updatePreview()" class="w-full bg-gray-50 border border-gray-300 focus:border-amber-500 focus:bg-white rounded-xl px-3 py-2 text-sm text-gray-900 outline-none">
-                        </div>
-
-                        <!-- Delivery / Extra Charges -->
-                        <div>
-                            <label class="block text-xs font-bold text-gray-600 mb-1">Delivery / Extra</label>
-                            <input type="number" id="inv-delivery" min="0" value="0" oninput="updatePreview()" class="w-full bg-gray-50 border border-gray-300 focus:border-amber-500 focus:bg-white rounded-xl px-3 py-2 text-sm text-gray-900 outline-none">
-                        </div>
-
-                        <!-- Received Amount -->
-                        <div>
-                            <label class="block text-xs font-extrabold text-emerald-700 mb-1">Received (Rs.) *</label>
-                            <input type="number" id="inv-received" min="0" value="0" oninput="updatePreview()" class="w-full bg-emerald-50/60 border border-emerald-400 focus:border-emerald-600 focus:bg-white rounded-xl px-3 py-2 text-sm font-black text-emerald-800 outline-none">
-                        </div>
-
-                        <!-- Quick Full Paid Button -->
-                        <div class="flex items-end">
-                            <button type="button" onclick="markCurrentFullPaid()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl py-2 px-2 text-xs font-extrabold transition h-[38px] shadow-2xs">
-                                <i class="fa-solid fa-check-double"></i> Full Paid
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Notes / Remarks -->
-                    <div class="mt-3">
-                        <label class="block text-xs font-bold text-gray-600 mb-1">Invoice Note (Optional)</label>
-                        <input type="text" id="inv-notes" oninput="updatePreview()" placeholder="e.g. Thank you for your order! Remaining balance on delivery." class="w-full bg-gray-50 border border-gray-300 focus:border-amber-500 focus:bg-white rounded-xl px-3 py-2 text-xs text-gray-800 outline-none">
-                    </div>
-
-                    <!-- Primary Save & Sync CTA -->
-                    <div class="mt-5 pt-4 border-t border-gray-100">
-                        <button type="button" id="btn-save-sync" onclick="saveAndSyncInvoice()" class="w-full bg-gradient-to-r from-amber-500 via-amber-500 to-orange-500 hover:brightness-105 text-white font-black text-sm sm:text-base py-3.5 px-5 rounded-xl shadow-md transition flex items-center justify-center gap-2">
-                            <i class="fa-solid fa-cloud-arrow-up"></i>
-                            <span>Save Bill &amp; Sync to Google Sheet</span>
-                        </button>
-                    </div>
-                </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Invoice Number</label>
+              <input type="text" id="invNumber" oninput="renderPreview()" />
             </div>
-
-            <!-- RIGHT COLUMN: Live Bright Invoice Card & Social Sharing Actions (5 cols on lg) -->
-            <div class="lg:col-span-5 space-y-4 lg:sticky lg:top-20">
-
-                <!-- Social Media & Export Action Bar -->
-                <div class="bg-white border border-amber-200 rounded-2xl p-3.5 shadow-sm">
-                    <div class="text-xs font-extrabold uppercase tracking-wider text-amber-800 mb-2.5 flex items-center justify-between">
-                        <span><i class="fa-solid fa-share-nodes text-red-600 mr-1"></i> Share &amp; Export Invoice</span>
-                        <span class="text-[11px] font-medium text-gray-500">WhatsApp • Insta • FB • PDF</span>
-                    </div>
-                    <div class="grid grid-cols-2 gap-2">
-                        <!-- Share Direct Image (Mobile Web Share API) -->
-                        <button type="button" onclick="shareInvoiceImageDirect()" class="bg-gradient-to-r from-amber-500 to-orange-500 hover:brightness-105 text-white font-extrabold text-xs py-2.5 px-3 rounded-xl shadow-xs flex items-center justify-center gap-1.5 transition">
-                            <i class="fa-solid fa-share-from-square text-sm"></i>
-                            <span>Share Image (Social)</span>
-                        </button>
-
-                        <!-- Share WhatsApp Text Receipt -->
-                        <button type="button" onclick="shareWhatsAppText()" class="bg-[#25D366] hover:brightness-95 text-white font-extrabold text-xs py-2.5 px-3 rounded-xl shadow-xs flex items-center justify-center gap-1.5 transition">
-                            <i class="fa-brands fa-whatsapp text-base"></i>
-                            <span>WhatsApp Text</span>
-                        </button>
-
-                        <!-- Download HD PNG Image -->
-                        <button type="button" onclick="downloadInvoiceImage()" class="bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 font-bold text-xs py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 transition">
-                            <i class="fa-solid fa-download text-amber-600"></i>
-                            <span>Download HD PNG</span>
-                        </button>
-
-                        <!-- Print / Save PDF -->
-                        <button type="button" onclick="window.print()" class="bg-gray-100 hover:bg-gray-200 text-gray-800 font-bold text-xs py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 transition">
-                            <i class="fa-solid fa-print text-gray-600"></i>
-                            <span>Print / Save PDF</span>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- LIVE EXPORTABLE BRIGHT INVOICE CARD -->
-                <div class="overflow-x-auto pb-2">
-                    <div id="invoice-capture-area" class="bg-white text-gray-900 rounded-2xl shadow-lg border-2 border-amber-400 overflow-hidden max-w-[460px] mx-auto">
-
-                        <!-- Top Warm Gold & Bright Header with Prominent Logo -->
-                        <div class="bg-gradient-to-br from-amber-50 via-yellow-50 to-amber-100 p-4 border-b-4 border-amber-500 relative">
-                            <div class="flex items-center gap-3.5">
-                                <!-- Prominent Brand Logo on Invoice -->
-                                <div class="w-20 h-20 rounded-full border-3 border-amber-500 bg-white flex items-center justify-center overflow-hidden shrink-0 shadow-md">
-                                    <img id="invoice-custom-logo" src="" alt="Zam Zam Food" class="hidden w-full h-full object-contain bg-white">
-                                    <svg class="default-brand-svg w-full h-full" viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
-                                        <defs>
-                                            <linearGradient id="zzGoldInv" x1="0%" y1="0%" x2="100%" y2="100%">
-                                                <stop offset="0%" stop-color="#FDE047"/>
-                                                <stop offset="50%" stop-color="#F59E0B"/>
-                                                <stop offset="100%" stop-color="#B45309"/>
-                                            </linearGradient>
-                                        </defs>
-                                        <circle cx="70" cy="66" r="54" fill="#18181B" stroke="url(#zzGoldInv)" stroke-width="6"/>
-                                        <circle cx="70" cy="66" r="47" fill="none" stroke="#FBBF24" stroke-width="1.5"/>
-                                        <path d="M51 35 C45 35, 43 26, 50 22 C52 14, 64 12, 70 17 C76 12, 88 14, 90 22 C97 26, 95 35, 89 35 L87 42 L53 42 Z" fill="#27272A" stroke="#FBBF24" stroke-width="1.2"/>
-                                        <circle cx="70" cy="52" r="12" fill="#FDBA74"/>
-                                        <path d="M58 52 C58 63, 82 63, 82 52 C80 57, 60 57, 58 52 Z" fill="#FFFFFF"/>
-                                        <path d="M63 54 Q70 51 77 54" stroke="#E5E7EB" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-                                        <path d="M47 76 C47 65, 93 65, 93 76 Z" fill="#27272A"/>
-                                        <rect x="14" y="72" width="112" height="25" rx="6" fill="#111827" stroke="url(#zzGoldInv)" stroke-width="2.5"/>
-                                        <text x="70" y="89" text-anchor="middle" fill="#FFFFFF" font-family="Cinzel, serif" font-weight="900" font-size="14.5" letter-spacing="0.5">ZAM ZAM</text>
-                                        <path d="M32 98 Q70 124 108 98" fill="url(#zzGoldInv)" stroke="#111827" stroke-width="1.5"/>
-                                        <text x="70" y="108" text-anchor="middle" fill="#111827" font-family="Inter, sans-serif" font-weight="900" font-size="9" letter-spacing="1.5">FOOD</text>
-                                    </svg>
-                                </div>
-
-                                <div class="flex-1 min-w-0">
-                                    <div class="flex items-center justify-between gap-1">
-                                        <h2 class="font-brand text-xl font-black text-gray-900 tracking-wide leading-none">
-                                            ZAM ZAM <span class="text-amber-600">FOOD</span>
-                                        </h2>
-                                        <span class="bg-red-600 text-white text-[9px] font-extrabold uppercase px-2 py-0.5 rounded-full tracking-wider shrink-0">100% Halal</span>
-                                    </div>
-                                    <p class="text-[11px] font-extrabold text-amber-800 mt-0.5">• Bhookh Ka Best Mood! •</p>
-                                    <p class="text-[10px] text-gray-700 mt-1 leading-snug font-medium">
-                                        <i class="fa-solid fa-location-dot text-red-600 mr-1"></i>New Canal Park Main Taj Bagh Opposite Gourmet Bakery Lahore
-                                    </p>
-                                    <p class="text-[10.5px] font-extrabold text-gray-900 mt-0.5">
-                                        <i class="fa-solid fa-phone text-amber-600 mr-1"></i>0303-9115889 | 0323-6502324
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Invoice Meta Bar -->
-                        <div class="bg-amber-500 text-white px-4 py-2 flex items-center justify-between text-xs">
-                            <div>
-                                <span class="text-[9.5px] uppercase font-bold text-amber-100 block">Invoice No.</span>
-                                <span id="prev-inv-number" class="font-black text-white text-sm">INV-001</span>
-                            </div>
-                            <div class="text-center">
-                                <span class="text-[9.5px] uppercase font-bold text-amber-100 block">Order Type</span>
-                                <span id="prev-order-type" class="font-extrabold text-white">Home Delivery</span>
-                            </div>
-                            <div class="text-right">
-                                <span class="text-[9.5px] uppercase font-bold text-amber-100 block">Date</span>
-                                <span id="prev-date" class="font-extrabold text-white">28 Nov 2026</span>
-                            </div>
-                        </div>
-
-                        <!-- Customer & Status Strip -->
-                        <div class="px-4 py-3 border-b border-amber-200 flex items-center justify-between gap-2 bg-white">
-                            <div>
-                                <span class="text-[10px] uppercase tracking-wider font-bold text-gray-400 block">Billed To Customer</span>
-                                <div id="prev-customer" class="font-extrabold text-gray-900 text-sm sm:text-base">British School Center</div>
-                                <div id="prev-phone" class="text-xs text-gray-500 hidden"></div>
-                            </div>
-                            <div class="text-right">
-                                <span id="prev-status-badge" class="inline-block px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-amber-100 text-amber-800 border border-amber-300">
-                                    PARTIAL PAID
-                                </span>
-                            </div>
-                        </div>
-
-                        <!-- Line Items Table -->
-                        <div class="px-4 py-3 bg-white">
-                            <table class="w-full text-left border-collapse">
-                                <thead>
-                                    <tr class="border-b-2 border-amber-400 text-[10px] uppercase tracking-wider text-amber-900 bg-amber-50/70">
-                                        <th class="py-1.5 px-1.5 font-extrabold">Item / Deal</th>
-                                        <th class="py-1.5 text-center font-extrabold w-12">Qty</th>
-                                        <th class="py-1.5 text-right font-extrabold w-16">Rate</th>
-                                        <th class="py-1.5 px-1.5 text-right font-extrabold w-20">Amount</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="prev-items-body" class="divide-y divide-gray-200 text-xs">
-                                    <!-- Dynamic invoice items -->
-                                </tbody>
-                            </table>
-                        </div>
-
-                        <!-- Totals & Balance Box -->
-                        <div class="px-4 pb-4 bg-white">
-                            <div class="bg-amber-50/60 rounded-xl p-3 border border-amber-200 space-y-1.5 text-xs">
-                                <div class="flex justify-between text-gray-700">
-                                    <span>Subtotal</span>
-                                    <span id="prev-subtotal" class="font-bold text-gray-900">Rs. 0</span>
-                                </div>
-                                <div id="prev-discount-row" class="hidden flex justify-between text-emerald-700">
-                                    <span>Discount</span>
-                                    <span id="prev-discount" class="font-bold">- Rs. 0</span>
-                                </div>
-                                <div id="prev-delivery-row" class="hidden flex justify-between text-gray-700">
-                                    <span>Delivery / Extra</span>
-                                    <span id="prev-delivery" class="font-bold text-gray-900">+ Rs. 0</span>
-                                </div>
-
-                                <div class="border-t border-amber-300 pt-1.5 flex justify-between items-center text-sm font-black text-gray-900">
-                                    <span>GRAND TOTAL</span>
-                                    <span id="prev-grand-total" class="text-base text-amber-800">Rs. 0</span>
-                                </div>
-
-                                <div class="flex justify-between items-center text-xs font-extrabold text-emerald-700 pt-0.5">
-                                    <span>Amount Received</span>
-                                    <span id="prev-received">Rs. 0</span>
-                                </div>
-
-                                <div id="prev-pending-box" class="mt-2 bg-red-50 border border-red-300 rounded-lg px-2.5 py-1.5 flex justify-between items-center text-red-700 font-black text-xs">
-                                    <span>PENDING BALANCE DUE</span>
-                                    <span id="prev-pending" class="text-sm">Rs. 0</span>
-                                </div>
-                            </div>
-
-                            <!-- Optional Note -->
-                            <div id="prev-notes-box" class="hidden mt-2.5 text-[11px] text-gray-700 italic bg-amber-50 border-l-3 border-amber-500 px-2.5 py-1.5 rounded-r">
-                            </div>
-                        </div>
-
-                        <!-- Bright Appetizing Invoice Footer -->
-                        <div class="bg-gradient-to-r from-red-600 via-red-700 to-red-600 text-white px-4 py-2.5 text-center border-t-2 border-amber-400">
-                            <p class="text-[11px] font-extrabold text-amber-200">Thank You For Ordering From Zam Zam Food!</p>
-                            <p class="text-[9.5px] text-white/90 mt-0.5 font-medium">Dine In • Take Away • Home Delivery | Freshly Made, Always Tasty</p>
-                        </div>
-                    </div>
-                </div>
+            <div class="form-group">
+              <label>Date</label>
+              <input type="date" id="invDate" oninput="renderPreview()" />
             </div>
-        </section>
-
-        <!-- ========================================================= -->
-        <!-- TAB 2: SALES DASHBOARD & PENDING TRACKER                  -->
-        <!-- ========================================================= -->
-        <section id="tab-history" class="hidden space-y-6">
-            <!-- Summary KPI Cards -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                <div class="bg-white border border-amber-200 rounded-2xl p-4 shadow-xs">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs font-bold uppercase text-gray-500">Today's Sales</span>
-                        <span class="w-8 h-8 rounded-lg bg-amber-100 text-amber-600 flex items-center justify-center"><i class="fa-solid fa-calendar-day"></i></span>
-                    </div>
-                    <div id="kpi-today-sales" class="text-2xl font-black text-gray-900 mt-2">Rs. 0</div>
-                    <div id="kpi-today-count" class="text-xs text-gray-500 mt-1">0 orders today</div>
-                </div>
-
-                <div class="bg-white border border-amber-200 rounded-2xl p-4 shadow-xs">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs font-bold uppercase text-gray-500">Total All-Time Sales</span>
-                        <span class="w-8 h-8 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center"><i class="fa-solid fa-coins"></i></span>
-                    </div>
-                    <div id="kpi-total-sales" class="text-2xl font-black text-gray-900 mt-2">Rs. 0</div>
-                    <div id="kpi-total-count" class="text-xs text-gray-500 mt-1">0 total invoices</div>
-                </div>
-
-                <div class="bg-white border border-emerald-200 rounded-2xl p-4 shadow-xs">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs font-bold uppercase text-gray-500">Total Cash Received</span>
-                        <span class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-600 flex items-center justify-center"><i class="fa-solid fa-hand-holding-dollar"></i></span>
-                    </div>
-                    <div id="kpi-total-received" class="text-2xl font-black text-emerald-700 mt-2">Rs. 0</div>
-                    <div class="text-xs text-gray-500 mt-1">Collected amount</div>
-                </div>
-
-                <div class="bg-white border border-red-200 rounded-2xl p-4 shadow-xs">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs font-bold uppercase text-gray-500">Total Pending Udhaar</span>
-                        <span class="w-8 h-8 rounded-lg bg-red-100 text-red-600 flex items-center justify-center"><i class="fa-solid fa-clock-rotate-left"></i></span>
-                    </div>
-                    <div id="kpi-total-pending" class="text-2xl font-black text-red-600 mt-2">Rs. 0</div>
-                    <div id="kpi-pending-orders" class="text-xs text-gray-500 mt-1">0 pending invoices</div>
-                </div>
+            <div class="form-group">
+              <label>Customer Name</label>
+              <input type="text" id="custName" placeholder="e.g. British School Center" oninput="renderPreview()" />
             </div>
-
-            <!-- Search & Filter Bar -->
-            <div class="bg-white border border-amber-200 rounded-2xl p-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 shadow-xs">
-                <div class="relative flex-1">
-                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
-                    <input type="text" id="history-search" oninput="renderHistoryTable()" placeholder="Search by Customer Name, Invoice #, or Item..." class="w-full bg-gray-50 border border-gray-300 focus:border-amber-500 focus:bg-white rounded-xl pl-10 pr-4 py-2.5 text-sm text-gray-900 outline-none">
-                </div>
-                <div class="flex items-center gap-2">
-                    <select id="history-filter" onchange="renderHistoryTable()" class="bg-gray-50 border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-gray-800 outline-none">
-                        <option value="all">All Invoices</option>
-                        <option value="pending">Pending Balance Only</option>
-                        <option value="paid">Fully Paid Only</option>
-                    </select>
-                    <button onclick="exportCSVBackup()" class="bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 text-xs font-extrabold px-3.5 py-2.5 rounded-xl transition flex items-center gap-1.5">
-                        <i class="fa-solid fa-file-csv text-amber-700"></i> CSV Backup
-                    </button>
-                </div>
+            <div class="form-group">
+              <label>Customer Phone / WhatsApp</label>
+              <input type="text" id="custPhone" placeholder="e.g. 0300-1234567" oninput="renderPreview()" />
             </div>
+          </div>
 
-            <!-- Invoices List Table -->
-            <div class="bg-white border border-amber-200 rounded-2xl overflow-hidden shadow-xs">
-                <div class="overflow-x-auto">
-                    <table class="w-full text-left border-collapse">
-                        <thead>
-                            <tr class="bg-amber-50 border-b border-amber-200 text-[11px] uppercase tracking-wider text-amber-900 font-extrabold">
-                                <th class="py-3.5 px-4">Invoice &amp; Date</th>
-                                <th class="py-3.5 px-4">Customer</th>
-                                <th class="py-3.5 px-4">Items / Deals</th>
-                                <th class="py-3.5 px-4 text-right">Total</th>
-                                <th class="py-3.5 px-4 text-right">Received</th>
-                                <th class="py-3.5 px-4 text-right">Pending</th>
-                                <th class="py-3.5 px-4 text-center">Actions</th>
-                            </tr>
-                        </thead>
-                        <tbody id="history-table-body" class="divide-y divide-gray-200 text-sm">
-                            <!-- Dynamic History Rows -->
-                        </tbody>
-                    </table>
-                </div>
+          <!-- Optional Deal / Combo -->
+          <div class="deal-box">
+            <div class="deal-toggle-row">
+              <label class="switch-label">
+                <input type="checkbox" id="isDealToggle" onchange="toggleDealField()" />
+                Deal / Combo Order
+              </label>
+              <span style="font-size:0.75rem; color:var(--text-muted);">Optional</span>
             </div>
-        </section>
+            <div id="dealNoteContainer" style="display:none; margin-top:10px;">
+              <input type="text" id="dealNoteInput" placeholder="e.g. Family Deal #2 — 2 Zinger Burgers + 1 Large Fries + 1.5L Drink" oninput="renderPreview()" />
+            </div>
+          </div>
 
-        <!-- ========================================================= -->
-        <!-- TAB 2B: COST & PROFIT TRACKER                            -->
-        <!-- ========================================================= -->
-        <section id="tab-costprofit" class="hidden space-y-6">
-            <!-- Month Selector & Profit Overview Cards -->
-            <div class="flex flex-wrap items-center justify-between gap-3 bg-white border border-amber-200 rounded-2xl p-4 shadow-xs">
+          <!-- Manual Line Items -->
+          <div class="items-section">
+            <div class="items-header-row">
+              <label style="color:var(--gold); font-size:0.85rem;">Order Items</label>
+              <button type="button" class="btn btn-outline btn-sm" onclick="addItemRow()">+ Add Item</button>
+            </div>
+            <div id="itemsContainer"></div>
+          </div>
+
+          <!-- Payment & Totals -->
+          <div class="form-grid" style="margin-top:18px; padding-top:16px; border-top:1px solid var(--border);">
+            <div class="form-group">
+              <label>Discount (PKR)</label>
+              <input type="number" id="discountInput" value="0" min="0" oninput="renderPreview()" />
+            </div>
+            <div class="form-group">
+              <label>Payment Received (PKR)</label>
+              <input type="number" id="receivedInput" value="0" min="0" oninput="renderPreview()" />
+            </div>
+            <div class="form-group">
+              <label>Grand Total (PKR)</label>
+              <input type="text" id="grandTotalDisplay" readonly value="Rs. 0" />
+            </div>
+            <div class="form-group">
+              <label>Pending Balance (PKR)</label>
+              <input type="text" id="pendingDisplay" readonly value="Rs. 0" />
+            </div>
+          </div>
+
+          <div class="actions-bar">
+            <button type="button" class="btn btn-outline" onclick="markFullPaid()">Mark Full Paid</button>
+            <button type="button" class="btn btn-gold" id="saveSaleBtn" onclick="saveSaleToSheet()">Save Invoice to Sheet</button>
+          </div>
+        </div>
+
+        <!-- Right: Live Shareable Invoice Preview -->
+        <div class="preview-sticky">
+          <div id="invoicePreviewCard" class="invoice-paper">
+            <div class="inv-header">
+              <div class="inv-brand">
+                <img id="previewLogoImg" class="inv-logo" src="ZamZam logo.png" alt="Zam Zam Food" />
                 <div>
-                    <h2 class="text-base sm:text-lg font-extrabold text-gray-900">
-                        <i class="fa-solid fa-calculator text-amber-600 mr-1.5"></i>Monthly Sale vs. Cost vs. Net Profit
-                    </h2>
-                    <p class="text-xs text-gray-500">Track shop purchases (cheese, chicken, dough, packaging, gas) &amp; calculate real profit.</p>
+                  <div class="inv-shop-name">ZAM ZAM FOOD</div>
+                  <div class="inv-shop-meta">
+                    New Canal Park Main Taj Bagh,<br />
+                    Opposite Gourmet Bakery, Lahore<br />
+                    0303-9115889 | 0323-6502324
+                  </div>
                 </div>
-                <div class="flex items-center gap-2">
-                    <label for="profit-month-select" class="text-xs font-bold text-gray-700">Month:</label>
-                    <select id="profit-month-select" onchange="renderCostProfitTab()" class="bg-amber-50 border border-amber-300 rounded-xl px-3 py-2 text-xs sm:text-sm font-extrabold text-amber-950 outline-none">
-                        <!-- Populated dynamically -->
-                    </select>
-                </div>
+              </div>
+              <div class="inv-badge-box">
+                <span class="inv-title-tag">INVOICE</span>
+                <div class="inv-num" id="prevInvNo">#ZZF-1001</div>
+                <div class="inv-date" id="prevInvDate">2026-11-28</div>
+              </div>
             </div>
 
-            <!-- 3 Key Profit Cards -->
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <div class="bg-white border border-amber-200 rounded-2xl p-4 shadow-xs">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs font-bold uppercase text-gray-500">Monthly Gross Sale</span>
-                        <span class="w-8 h-8 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center"><i class="fa-solid fa-receipt"></i></span>
-                    </div>
-                    <div id="cp-month-sale" class="text-2xl font-black text-gray-900 mt-2">Rs. 0</div>
-                    <div id="cp-month-sale-meta" class="text-xs text-gray-500 mt-1">0 invoices</div>
-                </div>
-
-                <div class="bg-white border border-red-200 rounded-2xl p-4 shadow-xs">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs font-bold uppercase text-gray-500">Monthly Cost / Purchases</span>
-                        <span class="w-8 h-8 rounded-lg bg-red-100 text-red-600 flex items-center justify-center"><i class="fa-solid fa-cart-shopping"></i></span>
-                    </div>
-                    <div id="cp-month-cost" class="text-2xl font-black text-red-600 mt-2">Rs. 0</div>
-                    <div id="cp-month-cost-meta" class="text-xs text-gray-500 mt-1">0 purchase entries</div>
-                </div>
-
-                <div class="bg-white border-2 border-emerald-300 rounded-2xl p-4 shadow-xs">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs font-bold uppercase text-emerald-800">Net Profit (Sale − Cost)</span>
-                        <span class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center"><i class="fa-solid fa-sack-dollar"></i></span>
-                    </div>
-                    <div id="cp-month-profit" class="text-2xl font-black text-emerald-700 mt-2">Rs. 0</div>
-                    <div id="cp-month-margin" class="text-xs font-bold text-gray-600 mt-1">Margin: 0%</div>
-                </div>
+            <div class="inv-customer-bar">
+              <div>
+                <div class="inv-cust-label">Billed To</div>
+                <div class="inv-cust-name" id="prevCustName">Walk-in Customer</div>
+                <div class="inv-cust-phone" id="prevCustPhone"></div>
+              </div>
+              <div style="text-align:right;">
+                <span id="prevStatusPill" class="status-pill status-pending">Pending</span>
+              </div>
             </div>
 
-            <!-- Add Cost / Purchase Entry Form -->
-            <div class="bg-white border border-amber-200 rounded-2xl p-4 sm:p-5 shadow-sm space-y-4">
-                <h3 class="text-base font-extrabold text-gray-900 border-b border-amber-100 pb-2.5 flex items-center gap-2">
-                    <span class="w-7 h-7 rounded-lg bg-red-100 text-red-600 flex items-center justify-center text-sm"><i class="fa-solid fa-plus-circle"></i></span>
-                    Add Shop Purchase / Cost Item
-                </h3>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
-                    <div>
-                        <label class="block text-xs font-bold text-gray-700 mb-1">Date *</label>
-                        <input type="date" id="cost-date" class="w-full bg-gray-50 border border-gray-300 focus:border-amber-500 rounded-xl px-3 py-2 text-xs sm:text-sm text-gray-900 outline-none">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-gray-700 mb-1">Category *</label>
-                        <select id="cost-category" class="w-full bg-gray-50 border border-gray-300 focus:border-amber-500 rounded-xl px-3 py-2 text-xs sm:text-sm font-semibold text-gray-900 outline-none">
-                            <option value="Raw Material">Raw Material</option>
-                            <option value="Packaging">Packaging</option>
-                            <option value="Utility / Gas">Utility / Gas</option>
-                            <option value="Other Expense">Other Expense</option>
-                        </select>
-                    </div>
-                    <div class="sm:col-span-2">
-                        <label class="block text-xs font-bold text-gray-700 mb-1">Item / Description *</label>
-                        <input type="text" id="cost-item" placeholder="e.g. Mozzarella Cheese 5kg / Pizza Boxes" class="w-full bg-gray-50 border border-gray-300 focus:border-amber-500 rounded-xl px-3 py-2 text-xs sm:text-sm text-gray-900 outline-none">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-gray-700 mb-1">Supplier</label>
-                        <input type="text" id="cost-supplier" placeholder="e.g. Metro / Local" class="w-full bg-gray-50 border border-gray-300 focus:border-amber-500 rounded-xl px-3 py-2 text-xs sm:text-sm text-gray-900 outline-none">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-gray-700 mb-1">Qty &amp; Unit</label>
-                        <input type="text" id="cost-qty" placeholder="e.g. 5 kg / 100 pcs" class="w-full bg-gray-50 border border-gray-300 focus:border-amber-500 rounded-xl px-3 py-2 text-xs sm:text-sm text-gray-900 outline-none">
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
-                    <div>
-                        <label class="block text-xs font-bold text-gray-700 mb-1">Cost Amount (Rs.) *</label>
-                        <input type="number" id="cost-amount" min="0" placeholder="e.g. 4500" class="w-full bg-red-50/40 border border-red-300 focus:border-red-500 rounded-xl px-3 py-2 text-sm font-black text-red-700 outline-none">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-gray-700 mb-1">Paid Status</label>
-                        <select id="cost-status" class="w-full bg-gray-50 border border-gray-300 focus:border-amber-500 rounded-xl px-3 py-2 text-xs sm:text-sm font-semibold text-gray-900 outline-none">
-                            <option value="Paid">Paid</option>
-                            <option value="Udhar / Credit">Udhar / Credit</option>
-                        </select>
-                    </div>
-                    <div>
-                        <button type="button" id="btn-save-cost" onclick="saveCostEntry()" class="w-full bg-gradient-to-r from-red-600 to-red-700 hover:from-red-700 hover:to-red-800 text-white font-extrabold text-sm py-2.5 px-4 rounded-xl shadow-sm transition flex items-center justify-center gap-2">
-                            <i class="fa-solid fa-plus"></i> <span>Save Cost &amp; Sync Sheet</span>
-                        </button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Cost Entries Table -->
-            <div class="bg-white border border-amber-200 rounded-2xl overflow-hidden shadow-xs">
-                <div class="px-4 py-3 bg-amber-50/70 border-b border-amber-200 flex items-center justify-between">
-                    <span class="text-xs font-extrabold uppercase tracking-wider text-amber-950">Purchase / Cost Log</span>
-                    <span id="cost-rows-count" class="text-xs font-bold text-gray-600">0 entries</span>
-                </div>
-                <div class="overflow-x-auto">
-                    <table class="w-full text-left border-collapse">
-                        <thead>
-                            <tr class="bg-gray-50 border-b border-gray-200 text-[11px] uppercase tracking-wider text-gray-700 font-extrabold">
-                                <th class="py-3 px-4">ID &amp; Date</th>
-                                <th class="py-3 px-4">Category</th>
-                                <th class="py-3 px-4">Item / Description</th>
-                                <th class="py-3 px-4">Supplier &amp; Qty</th>
-                                <th class="py-3 px-4 text-right">Amount</th>
-                                <th class="py-3 px-4 text-center">Status</th>
-                                <th class="py-3 px-4 text-center">Action</th>
-                            </tr>
-                        </thead>
-                        <tbody id="cost-table-body" class="divide-y divide-gray-200 text-sm">
-                            <!-- Dynamic Cost Rows -->
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </section>
-
-        <!-- ========================================================= -->
-        <!-- TAB 3: GOOGLE SHEETS AUTO-MONTHLY SETUP & BRAND LOGO      -->
-        <!-- ========================================================= -->
-        <section id="tab-sheets" class="hidden space-y-6">
-
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                <!-- Left: Google Sheets Connection & Brand Logo Uploader (5 cols) -->
-                <div class="lg:col-span-5 space-y-6">
-
-                    <!-- Custom Shop Logo Uploader -->
-                    <div class="bg-white border-2 border-amber-400 rounded-2xl p-5 shadow-sm space-y-4">
-                        <div class="flex items-center gap-3 border-b border-amber-100 pb-3">
-                            <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-lg">
-                                <i class="fa-solid fa-image"></i>
-                            </div>
-                            <div>
-                                <h2 class="text-base font-extrabold text-gray-900">Zam Zam Food Logo Setup</h2>
-                                <p class="text-xs text-gray-500">Apni logo image upload karein (Header + Invoice dono par)</p>
-                            </div>
-                        </div>
-
-                        <div class="flex items-center gap-4 bg-amber-50/60 p-3 rounded-xl border border-amber-200">
-                            <div class="w-16 h-16 rounded-full border-2 border-amber-500 bg-white overflow-hidden flex items-center justify-center shrink-0">
-                                <img id="settings-logo-preview" src="" alt="Logo Preview" class="hidden w-full h-full object-contain">
-                                <span id="settings-logo-placeholder" class="text-[10px] font-bold text-amber-800 text-center px-1">Default Badge</span>
-                            </div>
-                            <div class="text-xs text-gray-700">
-                                Jo logo aap ne bheja hai (<strong>ZAM ZAM FOOD</strong> chef logo), usay yahan select karein. Yeh browser mein save ho jayega aur har bill par show hoga.
-                            </div>
-                        </div>
-
-                        <div class="flex flex-wrap items-center gap-2">
-                            <button type="button" onclick="triggerLogoPicker()" class="flex-1 bg-gradient-to-r from-amber-500 to-orange-500 hover:brightness-105 text-white text-xs font-extrabold px-4 py-2.5 rounded-xl shadow-xs transition inline-flex items-center justify-center gap-2">
-                                <i class="fa-solid fa-upload"></i>
-                                <span>Select Zam Zam Food Logo</span>
-                            </button>
-                            <button type="button" onclick="resetDefaultLogo()" class="text-xs bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold px-3 py-2.5 rounded-xl">
-                                Reset
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Google Web App URL Box -->
-                    <div class="bg-white border border-amber-200 rounded-2xl p-5 shadow-sm space-y-4">
-                        <div class="flex items-center gap-3 border-b border-amber-100 pb-3">
-                            <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg">
-                                <i class="fa-solid fa-link"></i>
-                            </div>
-                            <div>
-                                <h2 class="text-base font-extrabold text-gray-900">Connect Google Sheet</h2>
-                                <p class="text-xs text-gray-500">Paste Apps Script Web App URL below</p>
-                            </div>
-                        </div>
-
-                        <div>
-                            <label class="block text-xs font-bold text-gray-700 mb-1.5">Google Apps Script Web App URL</label>
-                            <input type="url" id="gsheet-url-input" placeholder="https://script.google.com/macros/s/..../exec" class="w-full bg-gray-50 border border-gray-300 focus:border-amber-500 focus:bg-white rounded-xl px-3.5 py-2.5 text-xs text-gray-900 outline-none">
-                        </div>
-
-                        <div class="flex flex-wrap gap-2">
-                            <button type="button" onclick="saveGoogleSheetUrl()" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs py-2.5 px-4 rounded-xl transition">
-                                <i class="fa-solid fa-floppy-disk mr-1"></i> Save URL
-                            </button>
-                            <button type="button" onclick="testGoogleSheetConnection()" class="bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 font-bold text-xs py-2.5 px-4 rounded-xl transition">
-                                <i class="fa-solid fa-vial mr-1"></i> Send Test Entry
-                            </button>
-                        </div>
-
-                        <div id="gsheet-status-indicator" class="text-xs bg-amber-50 border border-amber-200 rounded-xl p-3 text-gray-700">
-                            Status: <span class="font-extrabold text-amber-800">Not Connected Yet</span> (Bills still save safely in your browser).
-                        </div>
-                    </div>
-
-                    <!-- Google Sheet Tabs & Columns Structure Guide -->
-                    <div class="bg-white border border-amber-200 rounded-2xl p-5 shadow-sm space-y-3">
-                        <h3 class="text-sm font-extrabold text-gray-900 flex items-center gap-2">
-                            <i class="fa-solid fa-table-columns text-amber-600"></i>
-                            Google Sheet Tabs &amp; Columns (Auto-Created!)
-                        </h3>
-                        <p class="text-xs text-gray-600 leading-relaxed">
-                            Har mahine ke hisaab se yeh tabs aur columns automatically banenge:
-                        </p>
-                        <div class="space-y-2 text-xs">
-                            <div class="bg-amber-50 border border-amber-200 rounded-xl p-2.5">
-                                <div class="font-extrabold text-amber-900">1. Monthly Sales Tab (e.g. <code class="bg-white px-1.5 py-0.5 rounded border">Nov-2026</code>)</div>
-                                <div class="text-[11px] text-gray-700 mt-1">
-                                    <strong>12 Columns:</strong> Invoice ID • Date • Customer Name • Phone • Order Type • Items &amp; Deals • Subtotal (Rs.) • Discount (Rs.) • Grand Total (Rs.) • Received (Rs.) • Pending (Rs.) • Payment Status
-                                </div>
-                            </div>
-                            <div class="bg-red-50 border border-red-200 rounded-xl p-2.5">
-                                <div class="font-extrabold text-red-900">2. Monthly Cost Tab (e.g. <code class="bg-white px-1.5 py-0.5 rounded border">Nov-2026_Cost</code>)</div>
-                                <div class="text-[11px] text-gray-700 mt-1">
-                                    <strong>9 Columns:</strong> Cost ID • Date • Category • Item / Description • Supplier • Qty &amp; Unit • Amount (Rs.) • Paid Status • Notes
-                                </div>
-                            </div>
-                            <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-2.5">
-                                <div class="font-extrabold text-emerald-900">3. <code class="bg-white px-1.5 py-0.5 rounded border">Monthly_Profit_Summary</code> Tab</div>
-                                <div class="text-[11px] text-gray-700 mt-1">
-                                    <strong>8 Columns:</strong> Month • Total Orders • Gross Sale (Rs.) • Cash Received (Rs.) • Pending Receivable (Rs.) • Total Cost (Rs.) • Net Profit (Rs.) • Profit Margin %
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Right: Step-by-Step Guide & Auto-Monthly Trigger Apps Script Code (7 cols) -->
-                <div class="lg:col-span-7 bg-white border border-amber-200 rounded-2xl p-5 shadow-sm space-y-4">
-                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-amber-100 pb-3">
-                        <div>
-                            <h2 class="text-base sm:text-lg font-extrabold text-gray-900">
-                                <i class="fa-solid fa-wand-magic-sparkles text-amber-500 mr-1.5"></i>Google Sheet + Auto-Monthly Trigger Setup
-                            </h2>
-                            <p class="text-xs text-gray-500">1st of every month: archives Sale, Cost &amp; Net Profit and opens fresh month tabs!</p>
-                        </div>
-                        <button type="button" onclick="copyAppsScriptCode()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold px-4 py-2.5 rounded-xl shadow-xs transition flex items-center gap-1.5">
-                            <i class="fa-regular fa-copy"></i> Copy Google Apps Script
-                        </button>
-                    </div>
-
-                    <!-- Easy Steps -->
-                    <ol class="space-y-2.5 text-xs sm:text-sm text-gray-800 list-decimal list-inside bg-amber-50/70 p-4 rounded-xl border border-amber-200">
-                        <li>Apne Google Drive mein ek nayi <strong>Google Sheet</strong> banayein (naam rakhein: <span class="text-amber-800 font-bold">Zam Zam Food POS</span>).</li>
-                        <li>Top menu mein <strong>Extensions &rarr; Apps Script</strong> par click karein.</li>
-                        <li>Purana code delete karein aur neeche wala <strong>Google Apps Script</strong> copy karke paste karein aur <strong>Save</strong> dabayein.</li>
-                        <li><strong>Auto-Monthly Trigger Lagane Ke Liye:</strong> Left side par <strong>Triggers</strong> (clock icon) &rarr; <strong>+ Add Trigger</strong>:
-                            <ul class="list-disc list-inside pl-4 mt-1 text-xs text-gray-700 space-y-0.5">
-                                <li>Function: <code class="bg-white px-1.5 py-0.5 rounded border border-gray-300 font-bold text-red-600">autoMonthlyRollover</code></li>
-                                <li>Event source: <code class="bg-white px-1.5 py-0.5 rounded border border-gray-300 font-bold">Time-driven</code></li>
-                                <li>Type: <code class="bg-white px-1.5 py-0.5 rounded border border-gray-300 font-bold">Month timer</code> &rarr; <code class="bg-white px-1.5 py-0.5 rounded border border-gray-300 font-bold">1st day of month (Midnight to 1am)</code> &rarr; Save!</li>
-                            </ul>
-                        </li>
-                        <li>Upar <strong>Deploy &rarr; New deployment</strong> &rarr; Type: <strong>Web app</strong> &rarr; Who has access: <strong>Anyone</strong> &rarr; Deploy karein aur jo <strong>Web App URL</strong> mile usay left side wale box mein paste kar dein!</li>
-                    </ol>
-
-                    <!-- Apps Script Code Viewer -->
-                    <div class="relative">
-                        <div class="text-[11px] font-bold text-gray-600 mb-1 flex justify-between">
-                            <span>Google Apps Script (Code.gs)</span>
-                            <span class="text-emerald-700 font-extrabold">Sales + Cost (_Cost) + Monthly_Profit_Summary + Auto Trigger</span>
-                        </div>
-                        <pre id="apps-script-code" class="bg-gray-900 border border-gray-300 rounded-xl p-3.5 text-[11px] text-amber-200 overflow-x-auto max-h-80 leading-relaxed font-mono select-all">// =====================================================================
-// ZAM ZAM FOOD - SALES, COST & PROFIT GOOGLE SHEETS + AUTO TRIGGER
-// =====================================================================
-
-var PROFIT_SUMMARY_TAB = "Monthly_Profit_Summary";
-
-var SALES_HEADERS = [
-  "Invoice ID", "Date", "Customer Name", "Phone", "Order Type",
-  "Items & Deals", "Subtotal (Rs.)", "Discount (Rs.)",
-  "Grand Total (Rs.)", "Received (Rs.)", "Pending (Rs.)", "Payment Status"
-];
-
-var COST_HEADERS = [
-  "Cost ID", "Date", "Category", "Item / Description",
-  "Supplier", "Qty & Unit", "Amount (Rs.)", "Paid Status", "Notes"
-];
-
-var SUMMARY_HEADERS = [
-  "Month", "Total Orders", "Gross Sale (Rs.)", "Cash Received (Rs.)",
-  "Pending Receivable (Rs.)", "Total Cost (Rs.)", "Net Profit (Rs.)", "Profit Margin %"
-];
-
-function getMonthTabName(dateObj) {
-  var months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-  return months[dateObj.getMonth()] + "-" + dateObj.getFullYear();
-}
-
-function getOrCreateSalesSheet(ss, monthTab) {
-  var sheet = ss.getSheetByName(monthTab);
-  if (!sheet) {
-    sheet = ss.insertSheet(monthTab, 0);
-    sheet.appendRow(SALES_HEADERS);
-    var r = sheet.getRange(1, 1, 1, SALES_HEADERS.length);
-    r.setBackground("#D97706");
-    r.setFontColor("#FFFFFF");
-    r.setFontWeight("bold");
-    sheet.setFrozenRows(1);
-  }
-  return sheet;
-}
-
-function getOrCreateCostSheet(ss, monthTab) {
-  var costTabName = monthTab + "_Cost";
-  var sheet = ss.getSheetByName(costTabName);
-  if (!sheet) {
-    sheet = ss.insertSheet(costTabName);
-    sheet.appendRow(COST_HEADERS);
-    var r = sheet.getRange(1, 1, 1, COST_HEADERS.length);
-    r.setBackground("#DC2626");
-    r.setFontColor("#FFFFFF");
-    r.setFontWeight("bold");
-    sheet.setFrozenRows(1);
-  }
-  return sheet;
-}
-
-function getOrCreateProfitSummarySheet(ss) {
-  var sheet = ss.getSheetByName(PROFIT_SUMMARY_TAB);
-  if (!sheet) {
-    sheet = ss.insertSheet(PROFIT_SUMMARY_TAB);
-    sheet.appendRow(SUMMARY_HEADERS);
-    var r = sheet.getRange(1, 1, 1, SUMMARY_HEADERS.length);
-    r.setBackground("#059669");
-    r.setFontColor("#FFFFFF");
-    r.setFontWeight("bold");
-    sheet.setFrozenRows(1);
-  }
-  return sheet;
-}
-
-function doPost(e) {
-  try {
-    var ss = SpreadsheetApp.getActiveSpreadsheet();
-    var data = JSON.parse(e.postData.contents);
-    var entryDate = data.date ? new Date(data.date + "T12:00:00") : new Date();
-    if (isNaN(entryDate.getTime())) entryDate = new Date();
-    var monthTab = getMonthTabName(entryDate);
-
-    // Handle Cost / Purchase Entry
-    if (data.recordType === "cost") {
-      var costSheet = getOrCreateCostSheet(ss, monthTab);
-      costSheet.appendRow([
-        data.costId || "",
-        data.date || "",
-        data.category || "Raw Material",
-        data.item || "",
-        data.supplier || "",
-        data.qty || "",
-        Number(data.amount || 0),
-        data.paidStatus || "Paid",
-        data.notes || ""
-      ]);
-      return ContentService
-        .createTextOutput(JSON.stringify({ status: "success", type: "cost", tab: monthTab + "_Cost" }))
-        .setMimeType(ContentService.MimeType.JSON);
-    }
-
-    // Handle Sale / Invoice Entry
-    var salesSheet = getOrCreateSalesSheet(ss, monthTab);
-    var rows = salesSheet.getDataRange().getValues();
-    var updated = false;
-
-    for (var i = 1; i < rows.length; i++) {
-      if (rows[i][0] === data.invoiceNumber) {
-        salesSheet.getRange(i + 1, 10).setValue(Number(data.received || 0));
-        salesSheet.getRange(i + 1, 11).setValue(Number(data.pending || 0));
-        salesSheet.getRange(i + 1, 12).setValue(data.status || "PAID");
-        updated = true;
-        break;
-      }
-    }
-
-    if (!updated) {
-      salesSheet.appendRow([
-        data.invoiceNumber || "",
-        data.date || "",
-        data.customer || "",
-        data.phone || "-",
-        data.orderType || "Home Delivery",
-        data.itemsSummary || "",
-        Number(data.subtotal || 0),
-        Number(data.discount || 0),
-        Number(data.grandTotal || 0),
-        Number(data.received || 0),
-        Number(data.pending || 0),
-        data.status || "PAID"
-      ]);
-    }
-
-    return ContentService
-      .createTextOutput(JSON.stringify({ status: "success", type: "sale", tab: monthTab }))
-      .setMimeType(ContentService.MimeType.JSON);
-
-  } catch (err) {
-    return ContentService
-      .createTextOutput(JSON.stringify({ status: "error", message: err.toString() }))
-      .setMimeType(ContentService.MimeType.JSON);
-  }
-}
-
-// AUTO-MONTHLY TRIGGER FUNCTION (Schedule on 1st day of month)
-function autoMonthlyRollover() {
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
-  var now = new Date();
-  var newMonthTab = getMonthTabName(now);
-
-  // Create new month Sales & Cost tabs
-  getOrCreateSalesSheet(ss, newMonthTab);
-  getOrCreateCostSheet(ss, newMonthTab);
-
-  // Summarize & archive previous month Sale, Cost & Net Profit
-  var prevDate = new Date(now.getFullYear(), now.getMonth() - 1, 15);
-  var prevMonthTab = getMonthTabName(prevDate);
-  var prevSalesSheet = ss.getSheetByName(prevMonthTab);
-  var prevCostSheet = ss.getSheetByName(prevMonthTab + "_Cost");
-  var summarySheet = getOrCreateProfitSummarySheet(ss);
-
-  var ordersCount = 0;
-  var grossSale = 0;
-  var cashReceived = 0;
-  var pendingReceivable = 0;
-
-  if (prevSalesSheet && prevSalesSheet.getLastRow() > 1) {
-    var sLast = prevSalesSheet.getLastRow();
-    var sRows = prevSalesSheet.getRange(2, 1, sLast - 1, 12).getValues();
-    for (var i = 0; i < sRows.length; i++) {
-      if (sRows[i][0] && sRows[i][0] !== "MONTHLY TOTAL") {
-        ordersCount++;
-        grossSale += Number(sRows[i][8] || 0);
-        cashReceived += Number(sRows[i][9] || 0);
-        pendingReceivable += Number(sRows[i][10] || 0);
-      }
-    }
-    if (ordersCount > 0 && sRows[sRows.length - 1][0] !== "MONTHLY TOTAL") {
-      prevSalesSheet.appendRow([
-        "MONTHLY TOTAL", "", "", "", "", ordersCount + " Orders",
-        "", "", grossSale, cashReceived, pendingReceivable, ""
-      ]);
-      prevSalesSheet.getRange(prevSalesSheet.getLastRow(), 1, 1, 12).setFontWeight("bold");
-    }
-  }
-
-  var totalCost = 0;
-  var costCount = 0;
-  if (prevCostSheet && prevCostSheet.getLastRow() > 1) {
-    var cLast = prevCostSheet.getLastRow();
-    var cRows = prevCostSheet.getRange(2, 1, cLast - 1, 9).getValues();
-    for (var j = 0; j < cRows.length; j++) {
-      if (cRows[j][0] && cRows[j][0] !== "MONTHLY COST TOTAL") {
-        costCount++;
-        totalCost += Number(cRows[j][6] || 0);
-      }
-    }
-    if (costCount > 0 && cRows[cRows.length - 1][0] !== "MONTHLY COST TOTAL") {
-      prevCostSheet.appendRow([
-        "MONTHLY COST TOTAL", "", "", costCount + " Items", "", "", totalCost, "", ""
-      ]);
-      prevCostSheet.getRange(prevCostSheet.getLastRow(), 1, 1, 9).setFontWeight("bold");
-    }
-  }
-
-  var netProfit = grossSale - totalCost;
-  var marginPct = grossSale > 0 ? ((netProfit / grossSale) * 100).toFixed(1) + "%" : "0.0%";
-
-  var alreadyLogged = summarySheet.getDataRange().getValues().some(function(r) {
-    return r[0] === prevMonthTab;
-  });
-
-  if (!alreadyLogged && (ordersCount > 0 || totalCost > 0)) {
-    summarySheet.appendRow([
-      prevMonthTab,
-      ordersCount,
-      grossSale,
-      cashReceived,
-      pendingReceivable,
-      totalCost,
-      netProfit,
-      marginPct
-    ]);
-  }
-}</pre>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- Bright App Footer -->
-    <footer class="bg-white border-t border-amber-200 py-3.5 px-4 text-center text-xs text-gray-600">
-        <span class="text-amber-700 font-black">ZAM ZAM FOOD</span> • New Canal Park Main Taj Bagh Opposite Gourmet Bakery Lahore • <span class="font-bold text-gray-800">0303-9115889 | 0323-6502324</span>
-    </footer>
-
-    <!-- ========================================================= -->
-    <!-- APPLICATION LOGIC (VANILLA JS + LOCALSTORAGE + SHARE)     -->
-    <!-- ========================================================= -->
-    <script>
-        // State Management
-        let currentEntryType = 'regular'; // 'regular' | 'deal'
-        let currentItems = [];
-        let savedQuickItems = JSON.parse(localStorage.getItem('zzf_quick_items') || '[]');
-        let salesHistory = JSON.parse(localStorage.getItem('zzf_sales_history') || '[]');
-        let costHistory = JSON.parse(localStorage.getItem('zzf_cost_history') || '[]');
-        let gsheetUrl = localStorage.getItem('zzf_gsheet_url') || '';
-        let customLogoData = localStorage.getItem('zzf_custom_logo') || '';
-
-        // Initialize App on Load
-        window.addEventListener('DOMContentLoaded', () => {
-            const todayISO = new Date().toISOString().split('T')[0];
-            document.getElementById('inv-date').value = todayISO;
-            document.getElementById('cost-date').value = todayISO;
-
-            // Load custom logo if saved
-            if (customLogoData) {
-                applyCustomLogo(customLogoData);
-            }
-
-            // Load saved Google Sheet URL
-            if (gsheetUrl) {
-                document.getElementById('gsheet-url-input').value = gsheetUrl;
-                updateSheetStatusUI(true);
-            }
-
-            // Set next invoice number
-            document.getElementById('inv-number').value = getNextInvoiceNumber();
-
-            // Pre-populate sample British School Center invoice on first ever visit
-            if (!localStorage.getItem('zzf_initialized')) {
-                document.getElementById('inv-customer').value = 'British School Center';
-                document.getElementById('inv-order-type').value = 'Home Delivery';
-                currentItems = [
-                    {
-                        id: Date.now(),
-                        type: 'deal',
-                        name: '3 Large Pizzas Deal',
-                        desc: 'Pizza Special Offer — 3 Large Pizzas per deal',
-                        qty: 4,
-                        price: 2000
-                    }
-                ];
-                document.getElementById('inv-received').value = 5000;
-                localStorage.setItem('zzf_initialized', 'true');
-            }
-
-            renderQuickItemsDropdown();
-            renderAddedItems();
-            updatePreview();
-            updateDashboardKPIs();
-        });
-
-        // Navigation Tabs
-        function switchTab(tabName) {
-            ['billing', 'history', 'costprofit', 'sheets'].forEach(t => {
-                document.getElementById(`tab-${t}`).classList.add('hidden');
-                const btn = document.getElementById(`tab-btn-${t}`);
-                btn.className = 'nav-tab flex-1 sm:flex-initial px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold text-gray-700 hover:text-amber-800 hover:bg-amber-100/70 flex items-center justify-center gap-1.5 transition-all whitespace-nowrap';
-            });
-
-            document.getElementById(`tab-${tabName}`).classList.remove('hidden');
-            const activeBtn = document.getElementById(`tab-btn-${tabName}`);
-            activeBtn.className = 'nav-tab flex-1 sm:flex-initial px-3 py-2 rounded-lg text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 transition-all bg-gradient-to-r from-amber-500 to-amber-600 text-white shadow-sm whitespace-nowrap';
-
-            if (tabName === 'history') {
-                updateDashboardKPIs();
-                renderHistoryTable();
-            } else if (tabName === 'costprofit') {
-                populateMonthOptions();
-                renderCostProfitTab();
-            }
-        }
-
-        // Trigger Logo Picker
-        function triggerLogoPicker() {
-            document.getElementById('global-logo-input').click();
-        }
-
-        // Custom Shop Logo Uploader (Works Offline & With html2canvas Without CORS Issues)
-        function handleLogoUpload(event) {
-            const file = event.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                const dataUrl = e.target.result;
-                localStorage.setItem('zzf_custom_logo', dataUrl);
-                applyCustomLogo(dataUrl);
-                showToast('Zam Zam Food Logo updated on Header & Invoice!', 'success');
-            };
-            reader.readAsDataURL(file);
-        }
-
-        function applyCustomLogo(dataUrl) {
-            document.querySelectorAll('.default-brand-svg').forEach(el => el.classList.add('hidden'));
-            const hImg = document.getElementById('header-custom-logo');
-            const iImg = document.getElementById('invoice-custom-logo');
-            const sImg = document.getElementById('settings-logo-preview');
-            const sPlaceholder = document.getElementById('settings-logo-placeholder');
-            const banner = document.getElementById('logo-upload-banner');
-
-            hImg.src = dataUrl;
-            iImg.src = dataUrl;
-            if (sImg) sImg.src = dataUrl;
-
-            hImg.classList.remove('hidden');
-            iImg.classList.remove('hidden');
-            if (sImg) sImg.classList.remove('hidden');
-            if (sPlaceholder) sPlaceholder.classList.add('hidden');
-            if (banner) banner.classList.add('hidden');
-        }
-
-        function resetDefaultLogo() {
-            localStorage.removeItem('zzf_custom_logo');
-            document.querySelectorAll('.default-brand-svg').forEach(el => el.classList.remove('hidden'));
-            document.getElementById('header-custom-logo').classList.add('hidden');
-            document.getElementById('invoice-custom-logo').classList.add('hidden');
-            document.getElementById('settings-logo-preview').classList.add('hidden');
-            document.getElementById('settings-logo-placeholder').classList.remove('hidden');
-            document.getElementById('logo-upload-banner').classList.remove('hidden');
-            showToast('Restored default royal badge.', 'info');
-        }
-
-        // Toggle Entry Type (Regular Item vs Deal / Combo)
-        function setEntryType(type) {
-            currentEntryType = type;
-            const regBtn = document.getElementById('type-regular-btn');
-            const dealBtn = document.getElementById('type-deal-btn');
-            const nameLabel = document.getElementById('label-item-name');
-            const nameInput = document.getElementById('entry-name');
-
-            if (type === 'deal') {
-                dealBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-extrabold bg-red-600 text-white transition flex items-center gap-1';
-                regBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-gray-600 hover:text-gray-900 transition';
-                nameLabel.innerHTML = 'Deal / Combo Name * <span class="text-red-600 font-extrabold">(Deal Badge ON)</span>';
-                nameInput.placeholder = 'e.g. 3 Large Pizzas Deal / Family Deal';
-            } else {
-                regBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-extrabold bg-amber-500 text-white transition';
-                dealBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-gray-600 hover:text-gray-900 transition flex items-center gap-1';
-                nameLabel.textContent = 'Item Name *';
-                nameInput.placeholder = 'e.g. Chicken Tikka Large Pizza / Zinger Piece';
-            }
-        }
-
-        // Add Manual Item / Deal to Current Invoice
-        function addItemToInvoice() {
-            const name = document.getElementById('entry-name').value.trim();
-            const qty = parseInt(document.getElementById('entry-qty').value, 10) || 0;
-            const price = parseFloat(document.getElementById('entry-price').value) || 0;
-            const desc = document.getElementById('entry-desc').value.trim();
-
-            if (!name) {
-                showToast('Please enter Item or Deal name!', 'error');
-                document.getElementById('entry-name').focus();
-                return;
-            }
-            if (qty <= 0) {
-                showToast('Quantity must be at least 1.', 'error');
-                return;
-            }
-
-            currentItems.push({
-                id: Date.now() + Math.random(),
-                type: currentEntryType,
-                name,
-                desc,
-                qty,
-                price
-            });
-
-            document.getElementById('entry-name').value = '';
-            document.getElementById('entry-qty').value = 1;
-            document.getElementById('entry-price').value = '';
-            document.getElementById('entry-desc').value = '';
-            document.getElementById('entry-name').focus();
-
-            renderAddedItems();
-            updatePreview();
-            showToast(`Added "${name}" to bill`, 'success');
-        }
-
-        // Save Item/Deal to Reusable Quick Favorites
-        function saveEntryToQuickList() {
-            const name = document.getElementById('entry-name').value.trim();
-            const price = parseFloat(document.getElementById('entry-price').value) || 0;
-            const desc = document.getElementById('entry-desc').value.trim();
-
-            if (!name) {
-                showToast('Enter Item/Deal name first to save in Quick Favorites.', 'error');
-                return;
-            }
-
-            savedQuickItems = savedQuickItems.filter(i => i.name.toLowerCase() !== name.toLowerCase());
-            savedQuickItems.unshift({
-                type: currentEntryType,
-                name,
-                price,
-                desc
-            });
-            localStorage.setItem('zzf_quick_items', JSON.stringify(savedQuickItems));
-            renderQuickItemsDropdown();
-            showToast(`Saved "${name}" to Quick Favorites!`, 'success');
-        }
-
-        function renderQuickItemsDropdown() {
-            const sel = document.getElementById('quick-saved-select');
-            const delBtn = document.getElementById('btn-del-fav');
-            sel.innerHTML = `<option value="">⭐ Quick Favorites (${savedQuickItems.length})</option>`;
-            savedQuickItems.forEach((item, idx) => {
-                const tag = item.type === 'deal' ? '[DEAL] ' : '';
-                const opt = document.createElement('option');
-                opt.value = idx;
-                opt.textContent = `${tag}${item.name} — Rs. ${item.price}`;
-                sel.appendChild(opt);
-            });
-            if (savedQuickItems.length > 0) {
-                delBtn.classList.remove('hidden');
-            } else {
-                delBtn.classList.add('hidden');
-            }
-        }
-
-        function loadFromQuickList(indexStr) {
-            if (indexStr === '') return;
-            const item = savedQuickItems[parseInt(indexStr, 10)];
-            if (!item) return;
-            setEntryType(item.type || 'regular');
-            document.getElementById('entry-name').value = item.name;
-            document.getElementById('entry-price').value = item.price;
-            document.getElementById('entry-desc').value = item.desc || '';
-            document.getElementById('entry-qty').value = 1;
-            document.getElementById('quick-saved-select').value = '';
-        }
-
-        function deleteSelectedFavorite() {
-            if (savedQuickItems.length === 0) return;
-            const removed = savedQuickItems.shift();
-            localStorage.setItem('zzf_quick_items', JSON.stringify(savedQuickItems));
-            renderQuickItemsDropdown();
-            showToast(`Removed "${removed.name}" from Quick Favorites`, 'info');
-        }
-
-        // Render Editable Added Items List
-        function renderAddedItems() {
-            const container = document.getElementById('added-items-container');
-            document.getElementById('items-count').textContent = currentItems.length;
-
-            if (currentItems.length === 0) {
-                container.innerHTML = `
-                    <div class="text-center py-6 border border-dashed border-amber-300 bg-amber-50/30 rounded-xl text-xs text-gray-500">
-                        No items added yet. Enter an item or deal above and click <strong>Add to Bill</strong>.
-                    </div>
-                `;
-                return;
-            }
-
-            container.innerHTML = currentItems.map((item, idx) => `
-                <div class="bg-gray-50 border ${item.type === 'deal' ? 'border-amber-400 bg-amber-50/40' : 'border-gray-200'} rounded-xl p-2.5 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2">
-                    <div class="flex-1 min-w-[160px]">
-                        <div class="flex items-center gap-1.5">
-                            ${item.type === 'deal' ? '<span class="bg-red-600 text-white text-[9px] font-black uppercase px-1.5 py-0.5 rounded">DEAL</span>' : ''}
-                            <span class="font-extrabold text-sm text-gray-900">${escapeHtml(item.name)}</span>
-                        </div>
-                        ${item.desc ? `<p class="text-[11px] text-gray-500 mt-0.5">${escapeHtml(item.desc)}</p>` : ''}
-                    </div>
-                    <div class="flex items-center gap-1.5">
-                        <input type="number" min="1" value="${item.qty}" onchange="updateItemRow(${idx}, 'qty', this.value)" title="Quantity" class="w-14 bg-white border border-gray-300 rounded-lg px-2 py-1 text-xs font-extrabold text-center text-gray-900">
-                        <span class="text-gray-400 text-xs font-bold">×</span>
-                        <input type="number" min="0" value="${item.price}" onchange="updateItemRow(${idx}, 'price', this.value)" title="Unit Price" class="w-20 bg-white border border-gray-300 rounded-lg px-2 py-1 text-xs font-extrabold text-right text-amber-700">
-                        <button type="button" onclick="removeItemRow(${idx})" class="w-7 h-7 rounded-lg bg-red-100 hover:bg-red-200 text-red-600 flex items-center justify-center transition" title="Remove">
-                            <i class="fa-solid fa-trash-can text-xs"></i>
-                        </button>
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        function updateItemRow(idx, field, val) {
-            const num = parseFloat(val) || 0;
-            if (field === 'qty') currentItems[idx].qty = Math.max(1, Math.round(num));
-            if (field === 'price') currentItems[idx].price = Math.max(0, num);
-            updatePreview();
-        }
-
-        function removeItemRow(idx) {
-            currentItems.splice(idx, 1);
-            renderAddedItems();
-            updatePreview();
-        }
-
-        function clearAllItems() {
-            currentItems = [];
-            renderAddedItems();
-            updatePreview();
-        }
-
-        // Calculate Totals Helper
-        function calculateTotals() {
-            const subtotal = currentItems.reduce((sum, item) => sum + (item.qty * item.price), 0);
-            const discount = Math.max(0, parseFloat(document.getElementById('inv-discount').value) || 0);
-            const delivery = Math.max(0, parseFloat(document.getElementById('inv-delivery').value) || 0);
-            const grandTotal = Math.max(0, subtotal - discount + delivery);
-            const received = Math.max(0, parseFloat(document.getElementById('inv-received').value) || 0);
-            const pending = Math.max(0, grandTotal - received);
-
-            let status = 'UNPAID';
-            if (grandTotal === 0 || received >= grandTotal) {
-                status = 'PAID';
-            } else if (received > 0 && received < grandTotal) {
-                status = 'PARTIAL PAID';
-            }
-
-            return { subtotal, discount, delivery, grandTotal, received, pending, status };
-        }
-
-        function markCurrentFullPaid() {
-            const { grandTotal } = calculateTotals();
-            document.getElementById('inv-received').value = grandTotal;
-            updatePreview();
-        }
-
-        // Update Live Invoice Preview Card
-        function updatePreview() {
-            const invNum = document.getElementById('inv-number').value.trim() || 'INV-001';
-            const rawDate = document.getElementById('inv-date').value;
-            const orderType = document.getElementById('inv-order-type').value;
-            const customer = document.getElementById('inv-customer').value.trim() || 'Walk-in Customer';
-            const phone = document.getElementById('inv-phone').value.trim();
-            const notes = document.getElementById('inv-notes').value.trim();
-
-            document.getElementById('prev-inv-number').textContent = invNum;
-            document.getElementById('prev-order-type').textContent = orderType;
-            document.getElementById('prev-customer').textContent = customer;
-
-            if (rawDate) {
-                const d = new Date(rawDate + 'T00:00:00');
-                const formatted = d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
-                document.getElementById('prev-date').textContent = formatted;
-            }
-
-            const phoneEl = document.getElementById('prev-phone');
-            if (phone) {
-                phoneEl.textContent = `Phone: ${phone}`;
-                phoneEl.classList.remove('hidden');
-            } else {
-                phoneEl.classList.add('hidden');
-            }
-
-            // Render Items
-            const tbody = document.getElementById('prev-items-body');
-            if (currentItems.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="4" class="py-4 text-center text-gray-400 italic">No items added</td></tr>`;
-            } else {
-                tbody.innerHTML = currentItems.map(item => {
-                    const lineTotal = item.qty * item.price;
-                    return `
-                        <tr class="${item.type === 'deal' ? 'bg-amber-50/70' : ''}">
-                            <td class="py-2 px-1.5">
-                                <div class="font-bold text-gray-900 leading-snug">
-                                    ${item.type === 'deal' ? '<span class="inline-block bg-red-600 text-white text-[8.5px] font-black uppercase px-1.5 py-0.2 rounded mr-1 align-middle">DEAL</span>' : ''}
-                                    ${escapeHtml(item.name)}
-                                </div>
-                                ${item.desc ? `<div class="text-[10px] text-gray-600 mt-0.5 leading-tight">${escapeHtml(item.desc)}</div>` : ''}
-                            </td>
-                            <td class="py-2 text-center font-bold text-gray-800 align-top">${item.qty}</td>
-                            <td class="py-2 text-right text-gray-700 align-top">${formatNum(item.price)}</td>
-                            <td class="py-2 px-1.5 text-right font-extrabold text-gray-900 align-top">${formatNum(lineTotal)}</td>
-                        </tr>
-                    `;
-                }).join('');
-            }
-
-            // Totals & Status
-            const { subtotal, discount, delivery, grandTotal, received, pending, status } = calculateTotals();
-
-            document.getElementById('prev-subtotal').textContent = `Rs. ${formatNum(subtotal)}`;
-            document.getElementById('prev-grand-total').textContent = `Rs. ${formatNum(grandTotal)}`;
-            document.getElementById('prev-received').textContent = `Rs. ${formatNum(received)}`;
-            document.getElementById('prev-pending').textContent = `Rs. ${formatNum(pending)}`;
-
-            const discRow = document.getElementById('prev-discount-row');
-            if (discount > 0) {
-                discRow.classList.remove('hidden');
-                document.getElementById('prev-discount').textContent = `- Rs. ${formatNum(discount)}`;
-            } else {
-                discRow.classList.add('hidden');
-            }
-
-            const delRow = document.getElementById('prev-delivery-row');
-            if (delivery > 0) {
-                delRow.classList.remove('hidden');
-                document.getElementById('prev-delivery').textContent = `+ Rs. ${formatNum(delivery)}`;
-            } else {
-                delRow.classList.add('hidden');
-            }
-
-            const badge = document.getElementById('prev-status-badge');
-            const pendingBox = document.getElementById('prev-pending-box');
-
-            if (status === 'PAID') {
-                badge.textContent = 'PAID IN FULL';
-                badge.className = 'inline-block px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-emerald-100 text-emerald-800 border border-emerald-300';
-                pendingBox.className = 'mt-2 bg-emerald-50 border border-emerald-300 rounded-lg px-2.5 py-1.5 flex justify-between items-center text-emerald-800 font-bold text-xs';
-            } else if (status === 'PARTIAL PAID') {
-                badge.textContent = 'PARTIAL PAID';
-                badge.className = 'inline-block px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-amber-100 text-amber-800 border border-amber-300';
-                pendingBox.className = 'mt-2 bg-red-50 border border-red-300 rounded-lg px-2.5 py-1.5 flex justify-between items-center text-red-700 font-black text-xs';
-            } else {
-                badge.textContent = 'UNPAID / PENDING';
-                badge.className = 'inline-block px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-red-100 text-red-800 border border-red-300';
-                pendingBox.className = 'mt-2 bg-red-50 border border-red-300 rounded-lg px-2.5 py-1.5 flex justify-between items-center text-red-700 font-black text-xs';
-            }
-
-            const notesBox = document.getElementById('prev-notes-box');
-            if (notes) {
-                notesBox.textContent = `Note: ${notes}`;
-                notesBox.classList.remove('hidden');
-            } else {
-                notesBox.classList.add('hidden');
-            }
-        }
-
-        // Save Bill to LocalStorage & Sync to Google Sheets
-        async function saveAndSyncInvoice() {
-            if (currentItems.length === 0) {
-                showToast('Please add at least one item or deal before saving!', 'error');
-                return;
-            }
-
-            const invNum = document.getElementById('inv-number').value.trim() || getNextInvoiceNumber();
-            const date = document.getElementById('inv-date').value || new Date().toISOString().split('T')[0];
-            const orderType = document.getElementById('inv-order-type').value;
-            const customer = document.getElementById('inv-customer').value.trim() || 'Walk-in Customer';
-            const phone = document.getElementById('inv-phone').value.trim();
-            const notes = document.getElementById('inv-notes').value.trim();
-            const totals = calculateTotals();
-
-            const itemsSummary = currentItems
-                .map(i => `${i.qty}x ${i.name}${i.type === 'deal' ? ' [Deal]' : ''} (Rs.${i.qty * i.price})`)
-                .join(', ');
-
-            const invoiceRecord = {
-                invoiceNumber: invNum,
-                date,
-                orderType,
-                customer,
-                phone,
-                notes,
-                items: JSON.parse(JSON.stringify(currentItems)),
-                itemsSummary,
-                ...totals,
-                updatedAt: new Date().toISOString()
-            };
-
-            const existingIdx = salesHistory.findIndex(r => r.invoiceNumber === invNum);
-            if (existingIdx >= 0) {
-                salesHistory[existingIdx] = invoiceRecord;
-            } else {
-                salesHistory.unshift(invoiceRecord);
-            }
-            localStorage.setItem('zzf_sales_history', JSON.stringify(salesHistory));
-            updateDashboardKPIs();
-
-            if (gsheetUrl) {
-                const btn = document.getElementById('btn-save-sync');
-                const originalHTML = btn.innerHTML;
-                btn.disabled = true;
-                btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> <span>Syncing to Google Sheet...</span>`;
-
-                try {
-                    await fetch(gsheetUrl, {
-                        method: 'POST',
-                        mode: 'no-cors',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(invoiceRecord)
-                    });
-                    showToast(`Invoice ${invNum} saved & synced to Google Sheet!`, 'success');
-                } catch (err) {
-                    console.error(err);
-                    showToast(`Saved locally, but Google Sheet sync failed. Check URL.`, 'error');
-                } finally {
-                    btn.disabled = false;
-                    btn.innerHTML = originalHTML;
-                }
-            } else {
-                showToast(`Invoice ${invNum} saved! Connect Google Sheet in Tab 3 for cloud backup.`, 'success');
-            }
-        }
-
-        function resetNewInvoice() {
-            document.getElementById('inv-number').value = getNextInvoiceNumber();
-            document.getElementById('inv-date').value = new Date().toISOString().split('T')[0];
-            document.getElementById('inv-customer').value = '';
-            document.getElementById('inv-phone').value = '';
-            document.getElementById('inv-discount').value = 0;
-            document.getElementById('inv-delivery').value = 0;
-            document.getElementById('inv-received').value = 0;
-            document.getElementById('inv-notes').value = '';
-            currentItems = [];
-            renderAddedItems();
-            updatePreview();
-            showToast('Ready for new bill!', 'info');
-        }
-
-        function getNextInvoiceNumber() {
-            if (salesHistory.length === 0) return 'INV-001';
-            let maxNum = 0;
-            salesHistory.forEach(inv => {
-                const match = String(inv.invoiceNumber).match(/(\d+)$/);
-                if (match) {
-                    const n = parseInt(match[1], 10);
-                    if (n > maxNum) maxNum = n;
-                }
-            });
-            return `INV-${String(maxNum + 1).padStart(3, '0')}`;
-        }
-
-        // =========================================================
-        // SOCIAL MEDIA SHARING & HD IMAGE EXPORT
-        // =========================================================
-        function shareWhatsAppText() {
-            const invNum = document.getElementById('inv-number').value.trim() || 'INV-001';
-            const customer = document.getElementById('inv-customer').value.trim() || 'Valued Customer';
-            const dateStr = document.getElementById('prev-date').textContent;
-            const rawPhone = document.getElementById('inv-phone').value.replace(/[^0-9]/g, '');
-            const { grandTotal, received, pending, status } = calculateTotals();
-
-            const itemLines = currentItems.map(i =>
-                `• ${i.qty}x *${i.name}*${i.type === 'deal' ? ' (Deal)' : ''} — Rs. ${formatNum(i.qty * i.price)}`
-            ).join('\n');
-
-            const message =
-`*ZAM ZAM FOOD* 🍕🔥
-_Bhookh Ka Best Mood!_
---------------------------------
-*Invoice #:* ${invNum}
-*Date:* ${dateStr}
-*Customer:* ${customer}
---------------------------------
-*Order Details:*
-${itemLines || '• No items'}
---------------------------------
-*Total Bill:* Rs. ${formatNum(grandTotal)}
-*Received:* Rs. ${formatNum(received)}
-*Pending Balance:* Rs. ${formatNum(pending)}
-*Status:* ${status}
---------------------------------
-📍 New Canal Park Main Taj Bagh Opposite Gourmet Bakery Lahore
-📞 0303-9115889 | 0323-6502324`;
-
-            let waPhone = '';
-            if (rawPhone) {
-                waPhone = rawPhone.startsWith('0') ? '92' + rawPhone.slice(1) : rawPhone;
-            }
-
-            const url = waPhone
-                ? `https://wa.me/${waPhone}?text=${encodeURIComponent(message)}`
-                : `https://api.whatsapp.com/send?text=${encodeURIComponent(message)}`;
-
-            window.open(url, '_blank');
-        }
-
-        async function captureInvoiceCanvas() {
-            const el = document.getElementById('invoice-capture-area');
-            return await html2canvas(el, {
-                scale: 2.5,
-                backgroundColor: '#FFFFFF',
-                useCORS: true,
-                logging: false
-            });
-        }
-
-        async function downloadInvoiceImage() {
-            try {
-                showToast('Generating HD Invoice Image...', 'info');
-                const canvas = await captureInvoiceCanvas();
-                const invNum = document.getElementById('inv-number').value.trim() || 'INV-001';
-                const link = document.createElement('a');
-                link.download = `ZamZamFood-${invNum}.png`;
-                link.href = canvas.toDataURL('image/png');
-                link.click();
-                showToast('HD Invoice PNG downloaded!', 'success');
-            } catch (err) {
-                console.error(err);
-                showToast('Could not generate image. Try Print / Save PDF.', 'error');
-            }
-        }
-
-        async function shareInvoiceImageDirect() {
-            try {
-                showToast('Preparing invoice image for sharing...', 'info');
-                const canvas = await captureInvoiceCanvas();
-                const invNum = document.getElementById('inv-number').value.trim() || 'INV-001';
-                const customer = document.getElementById('inv-customer').value.trim() || 'Customer';
-
-                canvas.toBlob(async (blob) => {
-                    if (!blob) return;
-                    const file = new File([blob], `ZamZamFood-${invNum}.png`, { type: 'image/png' });
-
-                    if (navigator.canShare && navigator.canShare({ files: [file] })) {
-                        await navigator.share({
-                            title: `Zam Zam Food Invoice ${invNum}`,
-                            text: `Invoice ${invNum} for ${customer} — Zam Zam Food`,
-                            files: [file]
-                        });
-                        showToast('Shared successfully!', 'success');
-                    } else {
-                        const link = document.createElement('a');
-                        link.download = `ZamZamFood-${invNum}.png`;
-                        link.href = URL.createObjectURL(blob);
-                        link.click();
-                        showToast('Image downloaded! Attach it directly on WhatsApp, Instagram, or Facebook.', 'info');
-                    }
-                }, 'image/png');
-            } catch (err) {
-                if (err.name !== 'AbortError') {
-                    console.error(err);
-                    downloadInvoiceImage();
-                }
-            }
-        }
-
-        // =========================================================
-        // SALES DASHBOARD & HISTORY MANAGEMENT
-        // =========================================================
-        function updateDashboardKPIs() {
-            const todayStr = new Date().toISOString().split('T')[0];
-            let todaySales = 0, todayCount = 0;
-            let totalSales = 0, totalReceived = 0, totalPending = 0, pendingCount = 0;
-
-            salesHistory.forEach(inv => {
-                totalSales += Number(inv.grandTotal || 0);
-                totalReceived += Number(inv.received || 0);
-                totalPending += Number(inv.pending || 0);
-                if (Number(inv.pending || 0) > 0) pendingCount++;
-                if (inv.date === todayStr) {
-                    todaySales += Number(inv.grandTotal || 0);
-                    todayCount++;
-                }
-            });
-
-            document.getElementById('kpi-today-sales').textContent = `Rs. ${formatNum(todaySales)}`;
-            document.getElementById('kpi-today-count').textContent = `${todayCount} order(s) today`;
-            document.getElementById('kpi-total-sales').textContent = `Rs. ${formatNum(totalSales)}`;
-            document.getElementById('kpi-total-count').textContent = `${salesHistory.length} total invoice(s)`;
-            document.getElementById('kpi-total-received').textContent = `Rs. ${formatNum(totalReceived)}`;
-            document.getElementById('kpi-total-pending').textContent = `Rs. ${formatNum(totalPending)}`;
-            document.getElementById('kpi-pending-orders').textContent = `${pendingCount} invoice(s) with pending balance`;
-
-            const badge = document.getElementById('pending-badge-count');
-            if (pendingCount > 0) {
-                badge.textContent = pendingCount;
-                badge.classList.remove('hidden');
-            } else {
-                badge.classList.add('hidden');
-            }
-        }
-
-        function renderHistoryTable() {
-            const tbody = document.getElementById('history-table-body');
-            const query = document.getElementById('history-search').value.toLowerCase().trim();
-            const filter = document.getElementById('history-filter').value;
-
-            const filtered = salesHistory.filter(inv => {
-                const matchesQuery =
-                    inv.customer.toLowerCase().includes(query) ||
-                    inv.invoiceNumber.toLowerCase().includes(query) ||
-                    (inv.itemsSummary || '').toLowerCase().includes(query);
-
-                if (!matchesQuery) return false;
-                if (filter === 'pending') return Number(inv.pending) > 0;
-                if (filter === 'paid') return Number(inv.pending) === 0;
-                return true;
-            });
-
-            if (filtered.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-gray-500 text-xs">No matching invoices found.</td></tr>`;
-                return;
-            }
-
-            tbody.innerHTML = filtered.map(inv => {
-                const isPending = Number(inv.pending) > 0;
-                return `
-                    <tr class="hover:bg-amber-50/40 transition">
-                        <td class="py-3 px-4">
-                            <div class="font-extrabold text-amber-800">${escapeHtml(inv.invoiceNumber)}</div>
-                            <div class="text-xs text-gray-500">${escapeHtml(inv.date)}</div>
-                        </td>
-                        <td class="py-3 px-4">
-                            <div class="font-bold text-gray-900">${escapeHtml(inv.customer)}</div>
-                            <div class="text-xs text-gray-500">${escapeHtml(inv.orderType || '')}</div>
-                        </td>
-                        <td class="py-3 px-4 text-xs text-gray-700 max-w-xs truncate" title="${escapeHtml(inv.itemsSummary || '')}">
-                            ${escapeHtml(inv.itemsSummary || '')}
-                        </td>
-                        <td class="py-3 px-4 text-right font-extrabold text-gray-900">Rs. ${formatNum(inv.grandTotal)}</td>
-                        <td class="py-3 px-4 text-right font-bold text-emerald-700">Rs. ${formatNum(inv.received)}</td>
-                        <td class="py-3 px-4 text-right">
-                            ${isPending
-                                ? `<span class="bg-red-100 text-red-700 border border-red-300 px-2 py-0.5 rounded-full text-xs font-extrabold">Rs. ${formatNum(inv.pending)}</span>`
-                                : `<span class="bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full text-xs font-bold">PAID</span>`
-                            }
-                        </td>
-                        <td class="py-3 px-4 text-center">
-                            <div class="flex items-center justify-center gap-1.5">
-                                <button onclick="loadInvoiceToEditor('${escapeHtml(inv.invoiceNumber)}')" class="bg-amber-100 hover:bg-amber-200 text-amber-900 px-2.5 py-1.5 rounded-lg text-xs font-bold transition" title="Open & Share">
-                                    <i class="fa-solid fa-eye"></i> Open
-                                </button>
-                                ${isPending ? `
-                                    <button onclick="settlePendingBalance('${escapeHtml(inv.invoiceNumber)}')" class="bg-emerald-600 hover:bg-emerald-700 text-white px-2.5 py-1.5 rounded-lg text-xs font-bold transition" title="Mark Full Paid">
-                                        <i class="fa-solid fa-check"></i> Mark Paid
-                                    </button>
-                                ` : ''}
-                                <button onclick="deleteHistoryRecord('${escapeHtml(inv.invoiceNumber)}')" class="bg-red-50 hover:bg-red-100 text-red-600 px-2 py-1.5 rounded-lg text-xs transition" title="Delete">
-                                    <i class="fa-solid fa-trash"></i>
-                                </button>
-                            </div>
-                        </td>
-                    </tr>
-                `;
-            }).join('');
-        }
-
-        function loadInvoiceToEditor(invNum) {
-            const inv = salesHistory.find(r => r.invoiceNumber === invNum);
-            if (!inv) return;
-
-            document.getElementById('inv-number').value = inv.invoiceNumber;
-            document.getElementById('inv-date').value = inv.date;
-            document.getElementById('inv-order-type').value = inv.orderType || 'Home Delivery';
-            document.getElementById('inv-customer').value = inv.customer;
-            document.getElementById('inv-phone').value = inv.phone || '';
-            document.getElementById('inv-discount').value = inv.discount || 0;
-            document.getElementById('inv-delivery').value = inv.delivery || 0;
-            document.getElementById('inv-received').value = inv.received || 0;
-            document.getElementById('inv-notes').value = inv.notes || '';
-            currentItems = JSON.parse(JSON.stringify(inv.items || []));
-
-            renderAddedItems();
-            updatePreview();
-            switchTab('billing');
-            showToast(`Loaded ${invNum} into editor`, 'info');
-        }
-
-        async function settlePendingBalance(invNum) {
-            const idx = salesHistory.findIndex(r => r.invoiceNumber === invNum);
-            if (idx < 0) return;
-
-            salesHistory[idx].received = salesHistory[idx].grandTotal;
-            salesHistory[idx].pending = 0;
-            salesHistory[idx].status = 'PAID';
-            localStorage.setItem('zzf_sales_history', JSON.stringify(salesHistory));
-
-            updateDashboardKPIs();
-            renderHistoryTable();
-            showToast(`Pending balance cleared for ${invNum}!`, 'success');
-
-            if (gsheetUrl) {
-                try {
-                    await fetch(gsheetUrl, {
-                        method: 'POST',
-                        mode: 'no-cors',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(salesHistory[idx])
-                    });
-                } catch (e) {}
-            }
-        }
-
-        function deleteHistoryRecord(invNum) {
-            salesHistory = salesHistory.filter(r => r.invoiceNumber !== invNum);
-            localStorage.setItem('zzf_sales_history', JSON.stringify(salesHistory));
-            updateDashboardKPIs();
-            renderHistoryTable();
-            showToast(`Deleted ${invNum}`, 'info');
-        }
-
-        // =========================================================
-        // COST & PROFIT TRACKER LOGIC
-        // =========================================================
-        function getMonthKeyFromDateStr(dateStr) {
-            if (!dateStr) return 'Nov-2026';
-            const d = new Date(dateStr + 'T12:00:00');
-            if (isNaN(d.getTime())) return 'Nov-2026';
-            const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-            return `${months[d.getMonth()]}-${d.getFullYear()}`;
-        }
-
-        function populateMonthOptions() {
-            const sel = document.getElementById('profit-month-select');
-            const currentVal = sel.value;
-            const monthSet = new Set();
-
-            const nowKey = getMonthKeyFromDateStr(new Date().toISOString().split('T')[0]);
-            monthSet.add(nowKey);
-            salesHistory.forEach(s => monthSet.add(getMonthKeyFromDateStr(s.date)));
-            costHistory.forEach(c => monthSet.add(getMonthKeyFromDateStr(c.date)));
-
-            const sortedMonths = Array.from(monthSet).sort().reverse();
-            sel.innerHTML = sortedMonths.map(m => `<option value="${m}">${m}</option>`).join('');
-
-            if (currentVal && sortedMonths.includes(currentVal)) {
-                sel.value = currentVal;
-            } else {
-                sel.value = nowKey;
-            }
-        }
-
-        async function saveCostEntry() {
-            const date = document.getElementById('cost-date').value || new Date().toISOString().split('T')[0];
-            const category = document.getElementById('cost-category').value;
-            const item = document.getElementById('cost-item').value.trim();
-            const supplier = document.getElementById('cost-supplier').value.trim();
-            const qty = document.getElementById('cost-qty').value.trim();
-            const amount = parseFloat(document.getElementById('cost-amount').value) || 0;
-            const paidStatus = document.getElementById('cost-status').value;
-
-            if (!item) {
-                showToast('Please enter the purchased item or description!', 'error');
-                document.getElementById('cost-item').focus();
-                return;
-            }
-            if (amount <= 0) {
-                showToast('Please enter a valid cost amount!', 'error');
-                document.getElementById('cost-amount').focus();
-                return;
-            }
-
-            const costId = `COST-${String(costHistory.length + 1).padStart(3, '0')}`;
-            const costRecord = {
-                recordType: 'cost',
-                costId,
-                date,
-                category,
-                item,
-                supplier,
-                qty,
-                amount,
-                paidStatus,
-                notes: ''
-            };
-
-            costHistory.unshift(costRecord);
-            localStorage.setItem('zzf_cost_history', JSON.stringify(costHistory));
-
-            document.getElementById('cost-item').value = '';
-            document.getElementById('cost-supplier').value = '';
-            document.getElementById('cost-qty').value = '';
-            document.getElementById('cost-amount').value = '';
-
-            populateMonthOptions();
-            document.getElementById('profit-month-select').value = getMonthKeyFromDateStr(date);
-            renderCostProfitTab();
-
-            if (gsheetUrl) {
-                const btn = document.getElementById('btn-save-cost');
-                const orig = btn.innerHTML;
-                btn.disabled = true;
-                btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> <span>Syncing Cost...</span>`;
-                try {
-                    await fetch(gsheetUrl, {
-                        method: 'POST',
-                        mode: 'no-cors',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(costRecord)
-                    });
-                    showToast(`Cost "${item}" saved & synced to ${getMonthKeyFromDateStr(date)}_Cost!`, 'success');
-                } catch (e) {
-                    showToast(`Saved locally; Google Sheet sync failed.`, 'error');
-                } finally {
-                    btn.disabled = false;
-                    btn.innerHTML = orig;
-                }
-            } else {
-                showToast(`Cost "${item}" saved!`, 'success');
-            }
-        }
-
-        function renderCostProfitTab() {
-            const selectedMonth = document.getElementById('profit-month-select').value || getMonthKeyFromDateStr(new Date().toISOString().split('T')[0]);
-
-            const monthSales = salesHistory.filter(s => getMonthKeyFromDateStr(s.date) === selectedMonth);
-            const monthCosts = costHistory.filter(c => getMonthKeyFromDateStr(c.date) === selectedMonth);
-
-            const grossSale = monthSales.reduce((sum, s) => sum + Number(s.grandTotal || 0), 0);
-            const totalCost = monthCosts.reduce((sum, c) => sum + Number(c.amount || 0), 0);
-            const netProfit = grossSale - totalCost;
-            const margin = grossSale > 0 ? ((netProfit / grossSale) * 100).toFixed(1) : '0.0';
-
-            document.getElementById('cp-month-sale').textContent = `Rs. ${formatNum(grossSale)}`;
-            document.getElementById('cp-month-sale-meta').textContent = `${monthSales.length} invoice(s) in ${selectedMonth}`;
-
-            document.getElementById('cp-month-cost').textContent = `Rs. ${formatNum(totalCost)}`;
-            document.getElementById('cp-month-cost-meta').textContent = `${monthCosts.length} purchase(s) in ${selectedMonth}`;
-
-            const profitEl = document.getElementById('cp-month-profit');
-            profitEl.textContent = `Rs. ${formatNum(netProfit)}`;
-            profitEl.className = `text-2xl font-black mt-2 ${netProfit >= 0 ? 'text-emerald-700' : 'text-red-600'}`;
-            document.getElementById('cp-month-margin').textContent = `Profit Margin: ${margin}%`;
-
-            document.getElementById('cost-rows-count').textContent = `${monthCosts.length} entry(s)`;
-            const tbody = document.getElementById('cost-table-body');
-
-            if (monthCosts.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-gray-400 text-xs">No cost entries recorded for ${escapeHtml(selectedMonth)}.</td></tr>`;
-                return;
-            }
-
-            tbody.innerHTML = monthCosts.map((c, idx) => `
-                <tr class="hover:bg-amber-50/40 transition">
-                    <td class="py-3 px-4">
-                        <div class="font-extrabold text-gray-900 text-xs">${escapeHtml(c.costId || 'COST')}</div>
-                        <div class="text-xs text-gray-500">${escapeHtml(c.date)}</div>
-                    </td>
-                    <td class="py-3 px-4">
-                        <span class="bg-amber-100 text-amber-900 px-2.5 py-1 rounded-lg text-xs font-bold">${escapeHtml(c.category)}</span>
-                    </td>
-                    <td class="py-3 px-4 font-bold text-gray-900">${escapeHtml(c.item)}</td>
-                    <td class="py-3 px-4 text-xs text-gray-600">
-                        ${c.supplier ? `<div>${escapeHtml(c.supplier)}</div>` : ''}
-                        ${c.qty ? `<div class="text-gray-500">${escapeHtml(c.qty)}</div>` : ''}
-                    </td>
-                    <td class="py-3 px-4 text-right font-black text-red-600">Rs. ${formatNum(c.amount)}</td>
-                    <td class="py-3 px-4 text-center">
-                        <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${c.paidStatus === 'Paid' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
-                            ${escapeHtml(c.paidStatus || 'Paid')}
-                        </span>
-                    </td>
-                    <td class="py-3 px-4 text-center">
-                        <button onclick="deleteCostEntry('${escapeHtml(c.costId)}', ${idx})" class="bg-red-50 hover:bg-red-100 text-red-600 px-2.5 py-1.5 rounded-lg text-xs transition" title="Delete Cost">
-                            <i class="fa-solid fa-trash"></i>
-                        </button>
-                    </td>
+            <div id="prevDealBanner" class="inv-deal-banner" style="display:none;"></div>
+
+            <table class="inv-table">
+              <thead>
+                <tr>
+                  <th>Item</th>
+                  <th>Qty</th>
+                  <th>Rate</th>
+                  <th>Total</th>
                 </tr>
-            `).join('');
-        }
+              </thead>
+              <tbody id="prevItemsBody"></tbody>
+            </table>
 
-        function deleteCostEntry(costId) {
-            costHistory = costHistory.filter(c => c.costId !== costId);
-            localStorage.setItem('zzf_cost_history', JSON.stringify(costHistory));
-            renderCostProfitTab();
-            showToast(`Removed ${costId}`, 'info');
-        }
+            <div class="inv-totals">
+              <div class="inv-tot-row">
+                <span>Subtotal</span>
+                <span id="prevSubtotal">Rs. 0</span>
+              </div>
+              <div class="inv-tot-row" id="prevDiscountRow" style="display:none;">
+                <span>Discount</span>
+                <span id="prevDiscount">- Rs. 0</span>
+              </div>
+              <div class="inv-tot-row grand">
+                <span>Grand Total</span>
+                <span id="prevGrandTotal">Rs. 0</span>
+              </div>
+              <div class="inv-tot-row">
+                <span>Received</span>
+                <span id="prevReceived">Rs. 0</span>
+              </div>
+              <div class="inv-tot-row pending" id="prevPendingRow">
+                <span>Pending Balance</span>
+                <span id="prevPending">Rs. 0</span>
+              </div>
+            </div>
 
-        function exportCSVBackup() {
-            if (salesHistory.length === 0) {
-                showToast('No records to export.', 'error');
-                return;
-            }
-            const headers = ['Invoice #', 'Date', 'Customer', 'Phone', 'Order Type', 'Items', 'Subtotal', 'Discount', 'Delivery', 'Grand Total', 'Received', 'Pending', 'Status'];
-            const rows = salesHistory.map(r => [
-                r.invoiceNumber, r.date, `"${r.customer}"`, r.phone, r.orderType,
-                `"${(r.itemsSummary || '').replace(/"/g, '""')}"`,
-                r.subtotal, r.discount, r.delivery, r.grandTotal, r.received, r.pending, r.status
-            ]);
-            const csv = [headers.join(','), ...rows.map(e => e.join(','))].join('\n');
-            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-            const link = document.createElement('a');
-            link.href = URL.createObjectURL(blob);
-            link.download = `ZamZamFood-Sales-${new Date().toISOString().split('T')[0]}.csv`;
-            link.click();
-        }
+            <div class="inv-footer">
+              <div style="font-size:0.72rem; color:#a1a1aa;">
+                Fresh Taste • Quality Guaranteed
+              </div>
+              <div class="inv-thanks">
+                Thank you for ordering from <strong style="color:var(--gold);">Zam Zam Food</strong>!
+              </div>
+            </div>
+          </div>
 
-        // =========================================================
-        // GOOGLE SHEETS CONNECTION & SCRIPT COPY
-        // =========================================================
-        function saveGoogleSheetUrl() {
-            const url = document.getElementById('gsheet-url-input').value.trim();
-            if (!url || !url.startsWith('https://script.google.com/')) {
-                showToast('Please paste a valid Google Apps Script Web App URL.', 'error');
-                return;
-            }
-            gsheetUrl = url;
-            localStorage.setItem('zzf_gsheet_url', url);
-            updateSheetStatusUI(true);
-            showToast('Google Sheet URL saved!', 'success');
-        }
+          <!-- Share & Export Controls -->
+          <div class="share-strip">
+            <button type="button" class="btn btn-whatsapp" onclick="shareInvoiceImage()">Share Image (WhatsApp)</button>
+            <button type="button" class="btn btn-outline" onclick="shareWhatsAppText()">Share Receipt Text</button>
+            <button type="button" class="btn btn-gold" onclick="downloadInvoicePNG()">Download PNG</button>
+            <button type="button" class="btn btn-red" onclick="window.print()">Print / Save PDF</button>
+          </div>
+        </div>
+      </div>
+    </section>
 
-        function updateSheetStatusUI(connected) {
-            const el = document.getElementById('gsheet-status-indicator');
-            if (connected) {
-                el.innerHTML = `Status: <span class="font-extrabold text-emerald-700"><i class="fa-solid fa-circle-check"></i> Connected</span> — New bills will auto-sync to your monthly sheet tab.`;
-            }
-        }
+    <!-- TAB 2: COST / PURCHASES -->
+    <section id="costTab" class="view-section">
+      <div class="cost-layout">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Add Cost / Purchase</div>
+          </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Date</label>
+              <input type="date" id="costDate" />
+            </div>
+            <div class="form-group">
+              <label>Category</label>
+              <select id="costCategory">
+                <option value="Raw Material">Raw Material (Chicken, Oil, Flour, Spices)</option>
+                <option value="Packaging">Packaging (Boxes, Bags, Wrappers)</option>
+                <option value="Utility / Gas">Utility / Gas / Cylinder / Electricity</option>
+                <option value="Staff / Other">Staff / Salary / Other</option>
+              </select>
+            </div>
+            <div class="form-group full">
+              <label>Item Description</label>
+              <input type="text" id="costDesc" placeholder="e.g. 20kg Boneless Chicken & Cooking Oil" />
+            </div>
+            <div class="form-group">
+              <label>Supplier / Vendor</label>
+              <input type="text" id="costSupplier" placeholder="e.g. Al-Madina Poultry" />
+            </div>
+            <div class="form-group">
+              <label>Quantity / Unit</label>
+              <input type="text" id="costQtyUnit" placeholder="e.g. 20 kg / 1 Cylinder" />
+            </div>
+            <div class="form-group">
+              <label>Amount (PKR)</label>
+              <input type="number" id="costAmount" min="0" placeholder="0" />
+            </div>
+            <div class="form-group">
+              <label>Payment Status</label>
+              <select id="costPayStatus">
+                <option value="Paid">Paid</option>
+                <option value="Credit">Credit (Payable)</option>
+              </select>
+            </div>
+            <div class="form-group full">
+              <label>Notes</label>
+              <input type="text" id="costNotes" placeholder="Optional bill # or remarks" />
+            </div>
+          </div>
+          <button type="button" class="btn btn-gold" id="saveCostBtn" style="width:100%; margin-top:16px;" onclick="saveCostToSheet()">
+            Save Cost Entry
+          </button>
+        </div>
 
-        async function testGoogleSheetConnection() {
-            const url = document.getElementById('gsheet-url-input').value.trim();
-            if (!url) {
-                showToast('Paste your Web App URL first!', 'error');
-                return;
-            }
-            saveGoogleSheetUrl();
-            showToast('Sending test row to Google Sheet...', 'info');
-            try {
-                await fetch(url, {
-                    method: 'POST',
-                    mode: 'no-cors',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        invoiceNumber: 'TEST-001',
-                        date: new Date().toISOString().split('T')[0],
-                        customer: 'Zam Zam Food Test Connection',
-                        phone: '0303-9115889',
-                        orderType: 'Test',
-                        itemsSummary: '1x Connection Test Item',
-                        subtotal: 100,
-                        discount: 0,
-                        delivery: 0,
-                        grandTotal: 100,
-                        received: 100,
-                        pending: 0,
-                        status: 'PAID'
-                    })
-                });
-                showToast('Test sent! Check your Google Sheet for the new monthly tab.', 'success');
-            } catch (e) {
-                showToast('Failed to reach Google Sheet URL.', 'error');
-            }
-        }
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Monthly Purchases & Expenses</div>
+            <button type="button" class="btn btn-outline btn-sm" onclick="loadMonthData()">Refresh</button>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Category</th>
+                  <th>Description</th>
+                  <th>Supplier</th>
+                  <th>Qty/Unit</th>
+                  <th>Amount</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="costTableBody">
+                <tr><td colspan="7" style="text-align:center; color:var(--text-muted);">No cost entries loaded.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
 
-        function copyAppsScriptCode() {
-            const codeText = document.getElementById('apps-script-code').textContent;
-            const textarea = document.createElement('textarea');
-            textarea.value = codeText;
-            document.body.appendChild(textarea);
-            textarea.select();
-            document.execCommand('copy');
-            document.body.removeChild(textarea);
-            showToast('Google Apps Script code copied to clipboard!', 'success');
-        }
+    <!-- TAB 3: SALES LOG & MONTHLY PROFIT SUMMARY -->
+    <section id="ledgerTab" class="view-section">
+      <div class="card" style="margin-bottom:24px;">
+        <div class="card-header">
+          <div class="card-title">Invoices for Selected Month</div>
+          <button type="button" class="btn btn-outline btn-sm" onclick="loadMonthData()">Refresh</button>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Invoice #</th>
+                <th>Date</th>
+                <th>Customer</th>
+                <th>Items / Deal</th>
+                <th>Total</th>
+                <th>Received</th>
+                <th>Pending</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="salesTableBody">
+              <tr><td colspan="9" style="text-align:center; color:var(--text-muted);">No sales records found.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
 
-        // Utilities
-        function formatNum(n) {
-            return Number(n || 0).toLocaleString('en-PK');
-        }
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Monthly Profit Summary (All Months)</div>
+          <button type="button" class="btn btn-outline btn-sm" onclick="loadSummaryData()">Reload Summary</button>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Month</th>
+                <th>Invoices</th>
+                <th>Gross Sales</th>
+                <th>Cash Received</th>
+                <th>Pending</th>
+                <th>Total Cost</th>
+                <th>Net Profit</th>
+                <th>Margin</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="summaryTableBody">
+              <tr><td colspan="9" style="text-align:center; color:var(--text-muted);">Loading summary...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
 
-        function escapeHtml(str) {
-            return String(str || '')
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;');
-        }
+  <div id="toast" class="toast"></div>
 
-        function showToast(msg, type = 'info') {
-            const container = document.getElementById('toast-container');
-            const toast = document.createElement('div');
-            const colors = {
-                success: 'bg-emerald-50 border-emerald-500 text-emerald-900',
-                error: 'bg-red-50 border-red-500 text-red-900',
-                info: 'bg-amber-50 border-amber-500 text-amber-950'
-            };
-            const icons = {
-                success: 'fa-circle-check text-emerald-600',
-                error: 'fa-circle-exclamation text-red-600',
-                info: 'fa-bell text-amber-600'
-            };
-            toast.className = `toast-enter pointer-events-auto border-2 ${colors[type]} px-4 py-3 rounded-xl shadow-lg text-xs font-bold flex items-center gap-2.5`;
-            toast.innerHTML = `<i class="fa-solid ${icons[type]} text-sm"></i><span>${escapeHtml(msg)}</span>`;
-            container.appendChild(toast);
-            setTimeout(() => {
-                toast.style.opacity = '0';
-                toast.style.transition = 'opacity 0.3s';
-                setTimeout(() => toast.remove(), 300);
-            }, 3200);
+  <script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwUefELTkxJvlFYngLL7xTxM4b8dh7BpHSvhl64bMccLQ6RvQAg5u9NuOATO7cS-Vuu/exec";
+
+    let state = {
+      sales: [],
+      costs: [],
+      summary: [],
+      stats: {
+        totalInvoices: 0,
+        grossSales: 0,
+        cashReceived: 0,
+        pendingReceivable: 0,
+        totalCost: 0,
+        netProfit: 0,
+        margin: "0.00%"
+      }
+    };
+
+    const MONTHS_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+    function getTodayISO() {
+      const now = new Date();
+      const offset = now.getTimezoneOffset();
+      const local = new Date(now.getTime() - offset * 60000);
+      return local.toISOString().slice(0, 10);
+    }
+
+    function getCurrentMonthISO() {
+      return getTodayISO().slice(0, 7); // YYYY-MM
+    }
+
+    function formatMonthKeyFromISO(ym) {
+      const [y, m] = ym.split("-");
+      return `${MONTHS_SHORT[parseInt(m, 10) - 1]}-${y}`;
+    }
+
+    function formatPKR(val) {
+      const num = Number(val) || 0;
+      return "Rs. " + num.toLocaleString("en-PK");
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 3200);
+    }
+
+    function generateInvoiceNumber() {
+      const now = new Date();
+      const stamp = String(now.getHours()).padStart(2, "0") + String(now.getMinutes()).padStart(2, "0") + String(now.getSeconds()).padStart(2, "0");
+      return "ZZF-" + stamp;
+    }
+
+    // Logo Upload / Override
+    function handleLogoUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        const dataUrl = ev.target.result;
+        document.getElementById("headerLogoImg").src = dataUrl;
+        document.getElementById("previewLogoImg").src = dataUrl;
+        localStorage.setItem("zzf_custom_logo", dataUrl);
+        showToast("Logo updated");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function restoreSavedLogo() {
+      const saved = localStorage.getItem("zzf_custom_logo");
+      if (saved) {
+        document.getElementById("headerLogoImg").src = saved;
+        document.getElementById("previewLogoImg").src = saved;
+      }
+    }
+
+    // Navigation Tabs
+    function switchTab(tabId, btn) {
+      document.querySelectorAll(".view-section").forEach(s => s.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById(tabId).classList.add("active");
+      btn.classList.add("active");
+      if (tabId === "ledgerTab") {
+        loadSummaryData();
+      }
+    }
+
+    // Deal Toggle
+    function toggleDealField() {
+      const checked = document.getElementById("isDealToggle").checked;
+      document.getElementById("dealNoteContainer").style.display = checked ? "block" : "none";
+      renderPreview();
+    }
+
+    // Dynamic Item Rows
+    function addItemRow(name = "", qty = 1, price = "") {
+      const container = document.getElementById("itemsContainer");
+      const row = document.createElement("div");
+      row.className = "item-row";
+      row.innerHTML = `
+        <input type="text" class="it-name" placeholder="Item name (e.g. Zinger Burger)" value="${name}" oninput="renderPreview()" />
+        <input type="number" class="it-qty" min="1" value="${qty}" placeholder="Qty" oninput="renderPreview()" />
+        <input type="number" class="it-price" min="0" value="${price}" placeholder="Rate" oninput="renderPreview()" />
+        <div class="item-line-total">Rs. 0</div>
+        <button type="button" class="btn-icon-del" title="Remove" onclick="removeItemRow(this)">×</button>
+      `;
+      container.appendChild(row);
+      renderPreview();
+    }
+
+    function removeItemRow(btn) {
+      const container = document.getElementById("itemsContainer");
+      if (container.children.length > 1) {
+        btn.parentElement.remove();
+      } else {
+        const row = btn.parentElement;
+        row.querySelector(".it-name").value = "";
+        row.querySelector(".it-qty").value = 1;
+        row.querySelector(".it-price").value = "";
+      }
+      renderPreview();
+    }
+
+    function collectItems() {
+      const rows = document.querySelectorAll("#itemsContainer .item-row");
+      const items = [];
+      rows.forEach(row => {
+        const name = row.querySelector(".it-name").value.trim();
+        const qty = Math.max(0, Number(row.querySelector(".it-qty").value) || 0);
+        const price = Math.max(0, Number(row.querySelector(".it-price").value) || 0);
+        const total = qty * price;
+        row.querySelector(".item-line-total").textContent = formatPKR(total);
+        if (name || price > 0) {
+          items.push({
+            name: name || "Food Item",
+            qty: qty || 1,
+            price: price,
+            total: (qty || 1) * price
+          });
         }
-    </script>
+      });
+      return items;
+    }
+
+    function calculateInvoiceTotals() {
+      const items = collectItems();
+      const subtotal = items.reduce((sum, it) => sum + it.total, 0);
+      const discount = Math.max(0, Number(document.getElementById("discountInput").value) || 0);
+      const grandTotal = Math.max(0, subtotal - discount);
+      const received = Math.max(0, Number(document.getElementById("receivedInput").value) || 0);
+      const pending = Math.max(0, grandTotal - received);
+
+      let status = "Pending";
+      if (grandTotal > 0 && pending === 0) status = "Paid";
+      else if (received > 0 && pending > 0) status = "Partial";
+
+      return { items, subtotal, discount, grandTotal, received, pending, status };
+    }
+
+    function markFullPaid() {
+      const totals = calculateInvoiceTotals();
+      document.getElementById("receivedInput").value = totals.grandTotal;
+      renderPreview();
+    }
+
+    function renderPreview() {
+      const invNo = document.getElementById("invNumber").value.trim() || "ZZF-1001";
+      const invDate = document.getElementById("invDate").value || getTodayISO();
+      const custName = document.getElementById("custName").value.trim() || "Walk-in Customer";
+      const custPhone = document.getElementById("custPhone").value.trim();
+      const isDeal = document.getElementById("isDealToggle").checked;
+      const dealNote = document.getElementById("dealNoteInput").value.trim();
+
+      const { items, subtotal, discount, grandTotal, received, pending, status } = calculateInvoiceTotals();
+
+      document.getElementById("grandTotalDisplay").value = formatPKR(grandTotal);
+      document.getElementById("pendingDisplay").value = formatPKR(pending);
+
+      document.getElementById("prevInvNo").textContent = "#" + invNo;
+      document.getElementById("prevInvDate").textContent = invDate;
+      document.getElementById("prevCustName").textContent = custName;
+      document.getElementById("prevCustPhone").textContent = custPhone;
+
+      const dealBanner = document.getElementById("prevDealBanner");
+      if (isDeal) {
+        dealBanner.style.display = "block";
+        dealBanner.textContent = dealNote ? `DEAL / COMBO: ${dealNote}` : "SPECIAL DEAL / COMBO ORDER";
+      } else {
+        dealBanner.style.display = "none";
+      }
+
+      const tbody = document.getElementById("prevItemsBody");
+      if (items.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; color:#71717a; padding:14px;">Enter items on the left to preview bill</td></tr>`;
+      } else {
+        tbody.innerHTML = items.map(it => `
+          <tr>
+            <td>${escapeHtml(it.name)}</td>
+            <td>${it.qty}</td>
+            <td>${it.price.toLocaleString("en-PK")}</td>
+            <td><strong>${it.total.toLocaleString("en-PK")}</strong></td>
+          </tr>
+        `).join("");
+      }
+
+      document.getElementById("prevSubtotal").textContent = formatPKR(subtotal);
+      const discRow = document.getElementById("prevDiscountRow");
+      if (discount > 0) {
+        discRow.style.display = "flex";
+        document.getElementById("prevDiscount").textContent = "- " + formatPKR(discount);
+      } else {
+        discRow.style.display = "none";
+      }
+
+      document.getElementById("prevGrandTotal").textContent = formatPKR(grandTotal);
+      document.getElementById("prevReceived").textContent = formatPKR(received);
+      document.getElementById("prevPending").textContent = formatPKR(pending);
+
+      const pill = document.getElementById("prevStatusPill");
+      pill.textContent = status;
+      pill.className = "status-pill " + (
+        status === "Paid" ? "status-paid" : status === "Partial" ? "status-partial" : "status-pending"
+      );
+    }
+
+    function resetInvoiceForm() {
+      document.getElementById("invNumber").value = generateInvoiceNumber();
+      document.getElementById("invDate").value = getTodayISO();
+      document.getElementById("custName").value = "";
+      document.getElementById("custPhone").value = "";
+      document.getElementById("isDealToggle").checked = false;
+      document.getElementById("dealNoteInput").value = "";
+      document.getElementById("dealNoteContainer").style.display = "none";
+      document.getElementById("discountInput").value = 0;
+      document.getElementById("receivedInput").value = 0;
+      document.getElementById("itemsContainer").innerHTML = "";
+      addItemRow();
+    }
+
+    // Save Sale to Google Sheet
+    async function saveSaleToSheet() {
+      const { items, subtotal, discount, grandTotal, received, pending, status } = calculateInvoiceTotals();
+      if (items.length === 0 || grandTotal <= 0) {
+        showToast("Please add at least one item with price.");
+        return;
+      }
+
+      const btn = document.getElementById("saveSaleBtn");
+      btn.disabled = true;
+      btn.textContent = "Saving...";
+
+      const payload = {
+        action: "addSale",
+        data: {
+          invoiceNo: document.getElementById("invNumber").value.trim() || generateInvoiceNumber(),
+          date: document.getElementById("invDate").value || getTodayISO(),
+          customerName: document.getElementById("custName").value.trim() || "Walk-in Customer",
+          phone: document.getElementById("custPhone").value.trim(),
+          isDeal: document.getElementById("isDealToggle").checked,
+          dealNote: document.getElementById("dealNoteInput").value.trim(),
+          items: items,
+          subtotal: subtotal,
+          discount: discount,
+          grandTotal: grandTotal,
+          received: received,
+          pending: pending,
+          status: status
+        }
+      };
+
+      try {
+        const res = await fetch(SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        const json = await res.json();
+        if (json.ok) {
+          showToast(`Invoice #${payload.data.invoiceNo} saved to ${json.month}`);
+          resetInvoiceForm();
+          loadMonthData();
+        } else {
+          showToast("Error saving invoice: " + (json.error || "Unknown error"));
+        }
+      } catch (err) {
+        showToast("Network error while saving invoice.");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Save Invoice to Sheet";
+      }
+    }
+
+    // Save Cost Entry to Google Sheet
+    async function saveCostToSheet() {
+      const desc = document.getElementById("costDesc").value.trim();
+      const amount = Number(document.getElementById("costAmount").value) || 0;
+      if (!desc || amount <= 0) {
+        showToast("Enter item description and valid amount.");
+        return;
+      }
+
+      const btn = document.getElementById("saveCostBtn");
+      btn.disabled = true;
+      btn.textContent = "Saving...";
+
+      const payload = {
+        action: "addCost",
+        data: {
+          expenseId: "EXP-" + Date.now().toString().slice(-6),
+          date: document.getElementById("costDate").value || getTodayISO(),
+          category: document.getElementById("costCategory").value,
+          description: desc,
+          supplier: document.getElementById("costSupplier").value.trim(),
+          qtyUnit: document.getElementById("costQtyUnit").value.trim(),
+          amount: amount,
+          paymentStatus: document.getElementById("costPayStatus").value,
+          notes: document.getElementById("costNotes").value.trim()
+        }
+      };
+
+      try {
+        const res = await fetch(SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        const json = await res.json();
+        if (json.ok) {
+          showToast(`Cost saved to ${json.month}_Cost`);
+          document.getElementById("costDesc").value = "";
+          document.getElementById("costSupplier").value = "";
+          document.getElementById("costQtyUnit").value = "";
+          document.getElementById("costAmount").value = "";
+          document.getElementById("costNotes").value = "";
+          loadMonthData();
+        } else {
+          showToast("Error saving cost: " + (json.error || "Unknown error"));
+        }
+      } catch (err) {
+        showToast("Network error while saving cost.");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Save Cost Entry";
+      }
+    }
+
+    // Mark Pending Invoice as Paid from Ledger
+    async function settlePendingInvoice(invoiceNo, dateStr, grandTotal) {
+      const monthKey = formatMonthKeyFromISO((dateStr || getTodayISO()).slice(0, 7));
+      showToast(`Updating #${invoiceNo}...`);
+      try {
+        const res = await fetch(SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "updateSalePayment",
+            invoiceNo: invoiceNo,
+            month: monthKey,
+            received: grandTotal
+          })
+        });
+        const json = await res.json();
+        if (json.ok) {
+          showToast(`#${invoiceNo} marked as Paid`);
+          loadMonthData();
+        }
+      } catch (err) {
+        showToast("Failed to update payment status.");
+      }
+    }
+
+    // Load Monthly Data
+    async function loadMonthData() {
+      const ym = document.getElementById("activeMonthInput").value || getCurrentMonthISO();
+      const monthKey = formatMonthKeyFromISO(ym);
+      try {
+        const res = await fetch(`${SCRIPT_URL}?action=getMonthData&month=${encodeURIComponent(monthKey)}`);
+        const json = await res.json();
+        if (!json.ok) return;
+
+        state.sales = json.sales || [];
+        state.costs = json.costs || [];
+        state.stats = json.stats || state.stats;
+
+        updateKPIs();
+        renderSalesTable();
+        renderCostTable();
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    async function loadSummaryData() {
+      try {
+        const res = await fetch(`${SCRIPT_URL}?action=getSummary`);
+        const json = await res.json();
+        if (!json.ok) return;
+        state.summary = json.summary || [];
+        renderSummaryTable();
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    function updateKPIs() {
+      const s = state.stats;
+      document.getElementById("kpiGross").textContent = formatPKR(s.grossSales);
+      document.getElementById("kpiInvoicesCount").textContent = `${s.totalInvoices || 0} invoices`;
+      document.getElementById("kpiReceived").textContent = formatPKR(s.cashReceived);
+      document.getElementById("kpiPending").textContent = formatPKR(s.pendingReceivable);
+      document.getElementById("kpiCost").textContent = formatPKR(s.totalCost);
+      document.getElementById("kpiCostCount").textContent = `${state.costs.length} entries`;
+      document.getElementById("kpiProfit").textContent = formatPKR(s.netProfit);
+      document.getElementById("kpiMargin").textContent = `Margin: ${s.margin || "0.00%"}`;
+    }
+
+    function renderSalesTable() {
+      const tbody = document.getElementById("salesTableBody");
+      if (!state.sales.length) {
+        tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; color:var(--text-muted);">No invoices recorded for this month yet.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = state.sales.map(s => {
+        const pillClass = s.status === "Paid" ? "status-paid" : s.status === "Partial" ? "status-partial" : "status-pending";
+        const dealBadge = s.isDeal ? `<div style="color:var(--gold); font-size:0.74rem; font-weight:700;">Deal: ${escapeHtml(s.dealNote || "Combo")}</div>` : "";
+        const settleBtn = s.pending > 0
+          ? `<button class="btn btn-outline btn-sm" onclick="settlePendingInvoice('${escapeHtml(s.invoiceNo)}', '${escapeHtml(s.date)}', ${s.grandTotal})">Mark Paid</button>`
+          : `<span style="color:var(--text-muted); font-size:0.76rem;">Cleared</span>`;
+
+        return `
+          <tr>
+            <td><strong>#${escapeHtml(s.invoiceNo)}</strong></td>
+            <td>${escapeHtml(s.date)}</td>
+            <td>
+              <div>${escapeHtml(s.customerName)}</div>
+              <div style="font-size:0.74rem; color:var(--text-secondary);">${escapeHtml(s.phone || "")}</div>
+            </td>
+            <td>
+              <div style="max-width:260px; white-space:normal;">${escapeHtml(s.itemsSummary)}</div>
+              ${dealBadge}
+            </td>
+            <td><strong>${formatPKR(s.grandTotal)}</strong></td>
+            <td style="color:#4ade80;">${formatPKR(s.received)}</td>
+            <td style="color:${s.pending > 0 ? '#f87171' : 'var(--text-secondary)'};">${formatPKR(s.pending)}</td>
+            <td><span class="status-pill ${pillClass}">${escapeHtml(s.status)}</span></td>
+            <td>${settleBtn}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function renderCostTable() {
+      const tbody = document.getElementById("costTableBody");
+      if (!state.costs.length) {
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:var(--text-muted);">No cost entries recorded for this month yet.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = state.costs.map(c => `
+        <tr>
+          <td>${escapeHtml(c.date)}</td>
+          <td><span style="color:var(--gold); font-weight:600;">${escapeHtml(c.category)}</span></td>
+          <td>
+            <div>${escapeHtml(c.description)}</div>
+            ${c.notes ? `<div style="font-size:0.74rem; color:var(--text-muted);">${escapeHtml(c.notes)}</div>` : ""}
+          </td>
+          <td>${escapeHtml(c.supplier || "-")}</td>
+          <td>${escapeHtml(c.qtyUnit || "-")}</td>
+          <td><strong>${formatPKR(c.amount)}</strong></td>
+          <td><span class="status-pill ${c.paymentStatus === 'Paid' ? 'status-paid' : 'status-pending'}">${escapeHtml(c.paymentStatus)}</span></td>
+        </tr>
+      `).join("");
+    }
+
+    function renderSummaryTable() {
+      const tbody = document.getElementById("summaryTableBody");
+      if (!state.summary.length) {
+        tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; color:var(--text-muted);">No summary rows available yet.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = state.summary.map(m => `
+        <tr>
+          <td><strong style="color:var(--gold);">${escapeHtml(m.month)}</strong></td>
+          <td>${m.totalInvoices}</td>
+          <td>${formatPKR(m.grossSales)}</td>
+          <td style="color:#4ade80;">${formatPKR(m.cashReceived)}</td>
+          <td style="color:#f87171;">${formatPKR(m.pendingReceivable)}</td>
+          <td>${formatPKR(m.totalCost)}</td>
+          <td style="color:${m.netProfit >= 0 ? '#4ade80' : '#f87171'}; font-weight:800;">${formatPKR(m.netProfit)}</td>
+          <td>${escapeHtml(String(m.margin))}</td>
+          <td><span class="status-pill ${m.status === 'Archived' ? 'status-partial' : 'status-paid'}">${escapeHtml(m.status)}</span></td>
+        </tr>
+      `).join("");
+    }
+
+    function onMonthChange() {
+      loadMonthData();
+    }
+
+    // Export & Share Functions
+    async function captureInvoiceBlob() {
+      const card = document.getElementById("invoicePreviewCard");
+      const canvas = await html2canvas(card, {
+        backgroundColor: "#0d0d10",
+        scale: 2,
+        useCORS: true
+      });
+      return new Promise(resolve => canvas.toBlob(resolve, "image/png"));
+    }
+
+    async function downloadInvoicePNG() {
+      try {
+        showToast("Generating PNG...");
+        const blob = await captureInvoiceBlob();
+        const invNo = document.getElementById("invNumber").value.trim() || "ZamZam-Invoice";
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `${invNo}.png`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast("Invoice PNG downloaded");
+      } catch (err) {
+        showToast("Could not generate image.");
+      }
+    }
+
+    async function shareInvoiceImage() {
+      try {
+        showToast("Preparing invoice image...");
+        const blob = await captureInvoiceBlob();
+        const invNo = document.getElementById("invNumber").value.trim() || "Invoice";
+        const file = new File([blob], `${invNo}.png`, { type: "image/png" });
+
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({
+            files: [file],
+            title: `Zam Zam Food - ${invNo}`,
+            text: `Invoice #${invNo} from Zam Zam Food`
+          });
+        } else {
+          await downloadInvoicePNG();
+          showToast("Image downloaded — attach it directly on WhatsApp.");
+        }
+      } catch (err) {
+        if (err.name !== "AbortError") {
+          showToast("Sharing cancelled or unsupported on this browser.");
+        }
+      }
+    }
+
+    function shareWhatsAppText() {
+      const invNo = document.getElementById("invNumber").value.trim() || "ZZF-1001";
+      const invDate = document.getElementById("invDate").value || getTodayISO();
+      const custName = document.getElementById("custName").value.trim() || "Valued Customer";
+      const rawPhone = document.getElementById("custPhone").value.replace(/\D/g, "");
+      const isDeal = document.getElementById("isDealToggle").checked;
+      const dealNote = document.getElementById("dealNoteInput").value.trim();
+      const { items, subtotal, discount, grandTotal, received, pending, status } = calculateInvoiceTotals();
+
+      let lines = [
+        `*ZAM ZAM FOOD*`,
+        `New Canal Park Main Taj Bagh, Opp. Gourmet Bakery, Lahore`,
+        `0303-9115889 | 0323-6502324`,
+        `------------------------`,
+        `*Invoice:* #${invNo}`,
+        `*Date:* ${invDate}`,
+        `*Customer:* ${custName}`
+      ];
+
+      if (isDeal) {
+        lines.push(`*Deal/Combo:* ${dealNote || "Special Deal"}`);
+      }
+
+      lines.push(`------------------------`);
+      items.forEach(it => {
+        lines.push(`• ${it.name} x${it.qty} = Rs. ${it.total.toLocaleString("en-PK")}`);
+      });
+      lines.push(`------------------------`);
+      lines.push(`Subtotal: Rs. ${subtotal.toLocaleString("en-PK")}`);
+      if (discount > 0) lines.push(`Discount: -Rs. ${discount.toLocaleString("en-PK")}`);
+      lines.push(`*Grand Total: Rs. ${grandTotal.toLocaleString("en-PK")}*`);
+      lines.push(`Received: Rs. ${received.toLocaleString("en-PK")}`);
+      lines.push(`Pending: Rs. ${pending.toLocaleString("en-PK")}`);
+      lines.push(`Status: *${status}*`);
+      lines.push(`\nThank you for choosing Zam Zam Food!`);
+
+      const text = encodeURIComponent(lines.join("\n"));
+      let waPhone = "";
+      if (rawPhone) {
+        waPhone = rawPhone.startsWith("0") ? "92" + rawPhone.slice(1) : rawPhone;
+      }
+      const waUrl = waPhone ? `https://wa.me/${waPhone}?text=${text}` : `https://wa.me/?text=${text}`;
+      window.open(waUrl, "_blank");
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // Boot
+    window.addEventListener("DOMContentLoaded", () => {
+      restoreSavedLogo();
+      document.getElementById("activeMonthInput").value = getCurrentMonthISO();
+      document.getElementById("costDate").value = getTodayISO();
+      resetInvoiceForm();
+      loadMonthData();
+    });
+  </script>
 </body>
 </html>
