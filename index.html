@@ -157,6 +157,8 @@
       cursor: pointer;
     }
 
+    .pass-toggle:hover { color: var(--gold-light); }
+
     .login-error {
       background: var(--red-soft);
       border: 1px solid rgba(229, 57, 53, 0.5);
@@ -244,10 +246,8 @@
       white-space: nowrap;
     }
 
-    .tab-btn.active {
-      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
-      color: #1a1e26;
-    }
+    .tab-btn:hover { color: var(--text-primary); background: rgba(255, 255, 255, 0.06); }
+    .tab-btn.active { background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%); color: #1a1e26; }
 
     .container { max-width: 1280px; margin: 0 auto; padding: 18px 16px 56px; }
     .kpi-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
@@ -308,6 +308,16 @@
       width: 100%;
       position: relative;
       overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(253, 224, 115, 0.55), rgba(255, 255, 255, 0.7), rgba(253, 224, 115, 0.55), transparent);
+      background-size: 200% 100%;
+      animation: lightSweep 6s linear infinite;
     }
 
     .card-header {
@@ -518,7 +528,7 @@
     .inv-tot-row { display: flex; justify-content: space-between; color: #475569; }
     .inv-tot-row.grand { border-top: 1.5px solid #cbd5e1; padding-top: 7px; margin-top: 2px; font-size: 0.96rem; font-weight: 800; color: #0f172a; }
     .inv-tot-row.pending { color: #dc2626; font-weight: 700; }
-    .inv-footer { margin-top: 14px; padding-top: 10px; border-top: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .inv-footer { margin-top: 14px; padding-top: 10px; border-top: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
 
     .status-pill { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 0.68rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; white-space: nowrap; }
     .data-table .status-paid { background: var(--green-soft); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.4); }
@@ -527,7 +537,7 @@
     .invoice-paper .status-paid { background: #dcfce7; color: #15803d; border: 1px solid #86efac; }
     .invoice-paper .status-partial { background: #fef9c3; color: #a16207; border: 1px solid #fde047; }
     .invoice-paper .status-pending { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }
-    .inv-thanks { font-size: 0.72rem; color: #475569; text-align: right; }
+    .inv-thanks { font-size: 0.74rem; color: #475569; text-align: right; line-height: 1.35; }
 
     .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: var(--radius-sm); }
     table.data-table { width: 100%; min-width: 720px; border-collapse: collapse; font-size: 0.84rem; }
@@ -919,7 +929,8 @@
             Thanks for buying from Zam Zam Food! For any complaint or feedback, feel free to contact us.
           </div>
           <div class="inv-thanks">
-            <strong style="color:#b45309;">Zam Zam Food</strong>
+            <strong style="color:#b45309;">Zam Zam Food</strong><br />
+            <span style="color:#dc2626; font-weight:700;">Bhook ka best Mood</span>
           </div>
         </div>
       </div>
