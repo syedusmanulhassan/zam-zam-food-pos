@@ -295,6 +295,90 @@
     .kpi-value { font-size: 1.2rem; font-weight: 800; color: var(--text-primary); word-break: break-word; }
     .kpi-sub { font-size: 0.73rem; color: var(--text-muted); margin-top: 3px; }
 
+    .dash-charts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    @media (max-width: 820px) {
+      .dash-charts-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .dash-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      background: rgba(240, 196, 58, 0.12);
+      border: 1px solid var(--border-gold);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .bar-chart-box {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 8px;
+      height: 190px;
+      padding: 12px 6px 4px;
+      background: var(--bg-base);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    .bar-col {
+      flex: 1;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .bar-fill {
+      width: 100%;
+      max-width: 34px;
+      border-radius: 6px 6px 0 0;
+      background: linear-gradient(180deg, var(--gold-light) 0%, var(--gold-dark) 100%);
+      min-height: 6px;
+      transition: height 0.25s ease;
+    }
+
+    .bar-val {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .bar-lbl {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .trend-chart-box {
+      height: 190px;
+      padding: 8px;
+      background: var(--bg-base);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .trend-chart-box svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
     .view-section { display: none; }
     .view-section.active { display: block; }
     .section-gap { margin-top: 18px; }
@@ -845,29 +929,70 @@
       <section id="dashboardTab" class="view-section">
         <div class="kpi-grid">
           <div class="kpi-card">
-            <div class="kpi-label">Gross Sales</div>
-            <div class="kpi-value" id="kpiGross">Rs. 0</div>
+            <div class="kpi-label">Total Orders</div>
+            <div class="kpi-value" id="kpiTotalOrders">0</div>
             <div class="kpi-sub" id="kpiInvoicesCount">0 invoices</div>
           </div>
-          <div class="kpi-card green-accent">
-            <div class="kpi-label">Cash Received</div>
-            <div class="kpi-value" id="kpiReceived">Rs. 0</div>
-            <div class="kpi-sub">Collected from sales</div>
-          </div>
-          <div class="kpi-card red-accent">
-            <div class="kpi-label">Sales Pending</div>
-            <div class="kpi-value" id="kpiPending">Rs. 0</div>
-            <div class="kpi-sub">Due from customers</div>
-          </div>
-          <div class="kpi-card red-accent">
-            <div class="kpi-label">Paid Cost (Deducted)</div>
-            <div class="kpi-value" id="kpiPaidCost">Rs. 0</div>
-            <div class="kpi-sub" id="kpiCreditCostSub">Credit due: Rs. 0</div>
+          <div class="kpi-card">
+            <div class="kpi-label">Gross Sales</div>
+            <div class="kpi-value" id="kpiGross">Rs. 0</div>
+            <div class="kpi-sub" id="kpiCashSub">Cash: Rs. 0 · Due: Rs. 0</div>
           </div>
           <div class="kpi-card green-accent">
             <div class="kpi-label">Net Profit</div>
             <div class="kpi-value" id="kpiProfit">Rs. 0</div>
-            <div class="kpi-sub" id="kpiMargin">Sales − Paid Cost</div>
+            <div class="kpi-sub" id="kpiCostSub">Paid Cost: Rs. 0</div>
+          </div>
+          <div class="kpi-card green-accent">
+            <div class="kpi-label">Profit Margin</div>
+            <div class="kpi-value" id="kpiMargin">0.00%</div>
+            <div class="kpi-sub">Net Profit ÷ Gross Sales</div>
+          </div>
+          <div class="kpi-card red-accent">
+            <div class="kpi-label">Pending / Credit</div>
+            <div class="kpi-value" id="kpiPending">Rs. 0</div>
+            <div class="kpi-sub" id="kpiCreditCostSub">Credit due: Rs. 0</div>
+          </div>
+        </div>
+
+        <div class="dash-charts-grid section-gap">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Monthly Order Volume & Sales</div>
+              <span class="dash-tag" id="dashMonthBadge">Current Month</span>
+            </div>
+            <div id="orderVolumeChart" class="bar-chart-box"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Profit Trend</div>
+              <span class="dash-tag" id="dashMarginBadge">Margin: 0.00%</span>
+            </div>
+            <div id="profitTrendChart" class="trend-chart-box"></div>
+          </div>
+        </div>
+
+        <div class="card section-gap">
+          <div class="card-header">
+            <div class="card-title">Recent Transactions</div>
+            <button type="button" class="btn btn-outline btn-sm" onclick="loadMonthData(true)">Refresh</button>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Customer / Description</th>
+                  <th>Type</th>
+                  <th>Amount</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="recentTransactionsBody">
+                <tr><td colspan="5" style="text-align:center; color:var(--text-muted);">No transactions for this month yet.</td></tr>
+              </tbody>
+            </table>
           </div>
         </div>
       </section>
@@ -1705,14 +1830,143 @@
 
     function updateKPIs() {
       const f = computeFinancials();
-      document.getElementById("kpiGross").textContent = formatPKR(f.grossSales);
+      const ym = document.getElementById("activeMonthInput").value || getCurrentMonthISO();
+      const monthKey = formatMonthKeyFromISO(ym);
+
+      document.getElementById("kpiTotalOrders").textContent = String(f.invoiceCount);
       document.getElementById("kpiInvoicesCount").textContent = `${f.invoiceCount} invoices`;
-      document.getElementById("kpiReceived").textContent = formatPKR(f.cashReceived);
+      document.getElementById("kpiGross").textContent = formatPKR(f.grossSales);
+      document.getElementById("kpiCashSub").textContent = `Cash: ${formatPKR(f.cashReceived)} · Due: ${formatPKR(f.pendingReceivable)}`;
       document.getElementById("kpiPending").textContent = formatPKR(f.pendingReceivable);
-      document.getElementById("kpiPaidCost").textContent = formatPKR(f.paidCost);
-      document.getElementById("kpiCreditCostSub").textContent = `Credit pending: ${formatPKR(f.creditCost)}`;
+      document.getElementById("kpiCostSub").textContent = `Paid Cost: ${formatPKR(f.paidCost)}`;
+      document.getElementById("kpiCreditCostSub").textContent = `Credit due: ${formatPKR(f.creditCost)}`;
       document.getElementById("kpiProfit").textContent = formatPKR(f.netProfit);
-      document.getElementById("kpiMargin").textContent = `Margin: ${f.margin}`;
+      document.getElementById("kpiMargin").textContent = `${f.margin} margin`;
+
+      document.getElementById("dashMonthBadge").textContent = monthKey;
+      document.getElementById("dashMarginBadge").textContent = `Margin: ${f.margin}`;
+
+      renderOrderVolumeChart();
+      renderProfitTrendChart();
+      renderRecentTransactionsTable();
+    }
+
+    function renderOrderVolumeChart() {
+      const box = document.getElementById("orderVolumeChart");
+      if (!box) return;
+
+      const chronoSales = [...state.sales].reverse();
+      if (!chronoSales.length) {
+        box.innerHTML = `<div style="width:100%; text-align:center; color:var(--text-muted); font-size:0.82rem; align-self:center;">No order volume data yet</div>`;
+        return;
+      }
+
+      const recent = chronoSales.slice(-6);
+      const maxVal = Math.max(...recent.map(s => s.totalVal), 1);
+
+      box.innerHTML = recent.map((s, i) => {
+        const pct = Math.max(8, Math.round((s.totalVal / maxVal) * 100));
+        return `
+          <div class="bar-col">
+            <span class="bar-val">${s.totalVal.toLocaleString("en-PK")}</span>
+            <div class="bar-fill" style="height:${pct}%;"></div>
+            <span class="bar-lbl">#${i + 1}</span>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderProfitTrendChart() {
+      const box = document.getElementById("profitTrendChart");
+      if (!box) return;
+
+      const chronoSales = [...state.sales].reverse();
+      if (!chronoSales.length) {
+        box.innerHTML = `<div style="color:var(--text-muted); font-size:0.82rem;">No profit trend data yet</div>`;
+        return;
+      }
+
+      const f = computeFinancials();
+      const points = chronoSales.slice(-6).map((s, idx) => {
+        const share = f.grossSales > 0 ? (s.totalVal / f.grossSales) * f.netProfit : s.totalVal;
+        return { label: `#${idx + 1}`, val: Math.round(share) };
+      });
+
+      const minVal = Math.min(...points.map(p => p.val), 0);
+      const maxVal = Math.max(...points.map(p => p.val), 1);
+      const span = Math.max(maxVal - minVal, 1);
+
+      const width = 420;
+      const height = 155;
+      const padX = 28;
+      const padTop = 18;
+      const padBot = 24;
+      const plotW = width - padX * 2;
+      const plotH = height - padTop - padBot;
+
+      const coords = points.map((p, i) => {
+        const x = points.length === 1 ? width / 2 : padX + (i / (points.length - 1)) * plotW;
+        const y = padTop + plotH - ((p.val - minVal) / span) * plotH;
+        return { x, y, ...p };
+      });
+
+      const polylinePts = coords.map(c => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(" ");
+      const circles = coords.map(c => `
+        <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="4" fill="#fde073" stroke="#181d26" stroke-width="1.5" />
+        <text x="${c.x.toFixed(1)}" y="${(c.y - 8).toFixed(1)}" text-anchor="middle" fill="#fde073" font-size="10" font-weight="700">${c.val.toLocaleString("en-PK")}</text>
+        <text x="${c.x.toFixed(1)}" y="${height - 4}" text-anchor="middle" fill="#b8c2d4" font-size="10">${c.label}</text>
+      `).join("");
+
+      box.innerHTML = `
+        <svg viewBox="0 0 ${width} ${height}" xmlns="http://www.w3.org/2000/svg">
+          <line x1="${padX}" y1="${padTop + plotH}" x2="${width - padX}" y2="${padTop + plotH}" stroke="#4e5870" stroke-width="1" />
+          <polyline fill="none" stroke="#f0c43a" stroke-width="2.5" points="${polylinePts}" />
+          ${circles}
+        </svg>
+      `;
+    }
+
+    function renderRecentTransactionsTable() {
+      const tbody = document.getElementById("recentTransactionsBody");
+      if (!tbody) return;
+
+      const combined = [
+        ...state.sales.map(s => ({
+          date: s.displayDate,
+          title: `${s.displayCustomer} (${s.displayItems})`,
+          type: "Sale",
+          amount: s.totalVal,
+          status: s.statusText,
+          positive: true
+        })),
+        ...state.costs.map(c => ({
+          date: c.date,
+          title: `${c.description} (${c.category})`,
+          type: "Cost",
+          amount: c.amount,
+          status: c.paymentStatus,
+          positive: false
+        }))
+      ].sort((a, b) => String(b.date).localeCompare(String(a.date))).slice(0, 8);
+
+      if (!combined.length) {
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:var(--text-muted);">No transactions for this month yet.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = combined.map(tx => {
+        const isPaid = String(tx.status).toLowerCase() === "paid";
+        const pillClass = isPaid ? "status-paid" : String(tx.status).toLowerCase() === "partial" ? "status-partial" : "status-pending";
+        return `
+          <tr>
+            <td>${escapeHtml(tx.date)}</td>
+            <td style="white-space:normal; min-width:190px;"><strong>${escapeHtml(tx.title)}</strong></td>
+            <td><span style="color:${tx.positive ? '#86efac' : '#fca5a5'}; font-weight:700;">${tx.type}</span></td>
+            <td><strong>${tx.positive ? "+" : "-"}${formatPKR(tx.amount)}</strong></td>
+            <td><span class="status-pill ${pillClass}">${escapeHtml(tx.status)}</span></td>
+          </tr>
+        `;
+      }).join("");
     }
 
     function renderCustomerRecordTable() {
