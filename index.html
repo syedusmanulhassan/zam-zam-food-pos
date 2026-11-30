@@ -528,7 +528,33 @@
     .inv-tot-row { display: flex; justify-content: space-between; color: #475569; }
     .inv-tot-row.grand { border-top: 1.5px solid #cbd5e1; padding-top: 7px; margin-top: 2px; font-size: 0.96rem; font-weight: 800; color: #0f172a; }
     .inv-tot-row.pending { color: #dc2626; font-weight: 700; }
-    .inv-footer { margin-top: 14px; padding-top: 10px; border-top: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+
+    .inv-footer {
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .inv-footer-left {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: #1e293b;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .inv-thanks {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: #b45309;
+      text-align: right;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
 
     .status-pill { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 0.68rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; white-space: nowrap; }
     .data-table .status-paid { background: var(--green-soft); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.4); }
@@ -537,7 +563,6 @@
     .invoice-paper .status-paid { background: #dcfce7; color: #15803d; border: 1px solid #86efac; }
     .invoice-paper .status-partial { background: #fef9c3; color: #a16207; border: 1px solid #fde047; }
     .invoice-paper .status-pending { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }
-    .inv-thanks { font-size: 0.74rem; color: #475569; text-align: right; line-height: 1.35; }
 
     .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: var(--radius-sm); }
     table.data-table { width: 100%; min-width: 720px; border-collapse: collapse; font-size: 0.84rem; }
@@ -925,13 +950,8 @@
         </div>
 
         <div class="inv-footer">
-          <div style="font-size:0.72rem; color:#475569;">
-            Thanks for buying from Zam Zam Food! For any complaint or feedback, feel free to contact us.
-          </div>
-          <div class="inv-thanks">
-            <strong style="color:#b45309;">Zam Zam Food</strong><br />
-            <span style="color:#dc2626; font-weight:700;">Bhook ka best Mood</span>
-          </div>
+          <div class="inv-footer-left">Zam Zam Food</div>
+          <div class="inv-thanks">Bhook ka Best Mood</div>
         </div>
       </div>
 
