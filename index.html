@@ -5,12 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
   <meta name="theme-color" content="#232833" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Zam Zam Food" />
   <title>Zam Zam Food — Billing & Profit Manager</title>
   <link id="dynamicManifestLink" rel="manifest" />
-  <link id="appleTouchIconLink" rel="apple-touch-icon" href="ZamZam logo.png" />
-  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <link id="appleTouchIconLink" rel="apple-touch-icon" />
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" defer></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -37,12 +38,8 @@
     }
 
     @keyframes lightSweep {
-      0% {
-        background-position: -200% 0;
-      }
-      100% {
-        background-position: 200% 0;
-      }
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
     }
 
     * {
@@ -61,7 +58,6 @@
       line-height: 1.5;
     }
 
-    /* Locked Square Logo Frames Across App & Invoice */
     .brand-mark-box {
       width: 48px;
       height: 48px;
@@ -97,7 +93,8 @@
       border: 1.5px solid var(--gold);
     }
 
-    .brand-mark-box img {
+    .brand-mark-box img,
+    .brand-mark-box svg {
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -105,13 +102,6 @@
       display: block;
     }
 
-    .brand-mark-box svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-
-    /* Login Screen */
     .login-screen {
       position: fixed;
       inset: 0;
@@ -123,9 +113,7 @@
       z-index: 200;
     }
 
-    .login-screen.hidden {
-      display: none;
-    }
+    .login-screen.hidden { display: none; }
 
     .login-card {
       width: 100%;
@@ -142,45 +130,19 @@
     .login-card::before {
       content: "";
       position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
+      top: 0; left: 0; right: 0;
       height: 3px;
       background: linear-gradient(90deg, var(--gold-dark), var(--gold-light), #ffffff, var(--gold-light), var(--gold-dark));
       background-size: 200% 100%;
       animation: lightSweep 4.5s linear infinite;
     }
 
-    .login-brand {
-      text-align: center;
-      margin-bottom: 22px;
-    }
-
-    .login-brand h2 {
-      font-size: 1.35rem;
-      font-weight: 800;
-      letter-spacing: 0.4px;
-    }
-
-    .login-brand h2 span {
-      color: var(--gold-light);
-    }
-
-    .login-brand p {
-      font-size: 0.8rem;
-      color: var(--text-secondary);
-      margin-top: 3px;
-    }
-
-    .login-form {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .pass-wrap {
-      position: relative;
-    }
+    .login-brand { text-align: center; margin-bottom: 22px; }
+    .login-brand h2 { font-size: 1.35rem; font-weight: 800; letter-spacing: 0.4px; }
+    .login-brand h2 span { color: var(--gold-light); }
+    .login-brand p { font-size: 0.8rem; color: var(--text-secondary); margin-top: 3px; }
+    .login-form { display: flex; flex-direction: column; gap: 14px; }
+    .pass-wrap { position: relative; }
 
     .pass-toggle {
       position: absolute;
@@ -195,10 +157,6 @@
       cursor: pointer;
     }
 
-    .pass-toggle:hover {
-      color: var(--gold-light);
-    }
-
     .login-error {
       background: var(--red-soft);
       border: 1px solid rgba(229, 57, 53, 0.5);
@@ -210,17 +168,9 @@
       display: none;
     }
 
-    /* Main App Shell */
-    #appShell {
-      display: none;
-      width: 100%;
-    }
+    #appShell { display: none; width: 100%; }
+    #appShell.unlocked { display: block; }
 
-    #appShell.unlocked {
-      display: block;
-    }
-
-    /* Header */
     .topbar {
       background: linear-gradient(180deg, #353c4d 0%, #2a303d 100%);
       border-bottom: 1px solid var(--border);
@@ -251,67 +201,14 @@
       flex-wrap: wrap;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-    }
-
-    .logo-trigger {
-      cursor: pointer;
-    }
-
-    .logo-trigger:hover::after {
-      content: "Logo";
-      position: absolute;
-      inset: 0;
-      background: rgba(25, 29, 38, 0.86);
-      color: var(--gold-light);
-      font-size: 10px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-
-    .brand-title {
-      min-width: 0;
-    }
-
-    .brand-title h1 {
-      font-size: 1.15rem;
-      font-weight: 800;
-      letter-spacing: 0.3px;
-      color: var(--text-primary);
-      line-height: 1.2;
-    }
-
-    .brand-title h1 span {
-      color: var(--gold-light);
-    }
-
-    .brand-title p {
-      font-size: 0.74rem;
-      color: var(--text-secondary);
-      line-height: 1.3;
-      margin-top: 2px;
-    }
-
-    .nav-controls {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .nav-top-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .logo-trigger { cursor: pointer; }
+    .brand-title { min-width: 0; }
+    .brand-title h1 { font-size: 1.15rem; font-weight: 800; letter-spacing: 0.3px; color: var(--text-primary); line-height: 1.2; }
+    .brand-title h1 span { color: var(--gold-light); }
+    .brand-title p { font-size: 0.74rem; color: var(--text-secondary); line-height: 1.3; margin-top: 2px; }
+    .nav-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .nav-top-actions { display: flex; align-items: center; gap: 8px; }
 
     .month-picker {
       background: var(--bg-elevated);
@@ -323,10 +220,6 @@
       font-weight: 600;
       outline: none;
       width: auto;
-    }
-
-    .month-picker:focus {
-      border-color: var(--gold);
     }
 
     .tabs {
@@ -351,44 +244,18 @@
       white-space: nowrap;
     }
 
-    .tab-btn:hover {
-      color: var(--text-primary);
-      background: rgba(255, 255, 255, 0.06);
-    }
-
     .tab-btn.active {
       background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
       color: #1a1e26;
     }
 
-    /* Main Container */
-    .container {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 18px 16px 56px;
-    }
+    .container { max-width: 1280px; margin: 0 auto; padding: 18px 16px 56px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
 
-    /* KPI Strip */
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 12px;
-    }
-
-    @media (max-width: 1100px) {
-      .kpi-grid {
-        grid-template-columns: repeat(3, 1fr);
-      }
-    }
-
+    @media (max-width: 1100px) { .kpi-grid { grid-template-columns: repeat(3, 1fr); } }
     @media (max-width: 640px) {
-      .kpi-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 10px;
-      }
-      .kpi-grid .kpi-card:last-child {
-        grid-column: 1 / -1;
-      }
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .kpi-grid .kpi-card:last-child { grid-column: 1 / -1; }
     }
 
     .kpi-card {
@@ -405,9 +272,7 @@
     .kpi-card::before {
       content: "";
       position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
+      top: 0; left: 0; right: 0;
       height: 3px;
       background: linear-gradient(90deg, var(--gold-dark), var(--gold-light), #ffffff, var(--gold-light), var(--gold-dark));
       background-size: 200% 100%;
@@ -426,40 +291,13 @@
       animation: lightSweep 5s linear infinite;
     }
 
-    .kpi-label {
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      color: var(--text-secondary);
-      margin-bottom: 5px;
-    }
+    .kpi-label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-secondary); margin-bottom: 5px; }
+    .kpi-value { font-size: 1.2rem; font-weight: 800; color: var(--text-primary); word-break: break-word; }
+    .kpi-sub { font-size: 0.73rem; color: var(--text-muted); margin-top: 3px; }
 
-    .kpi-value {
-      font-size: 1.2rem;
-      font-weight: 800;
-      color: var(--text-primary);
-      word-break: break-word;
-    }
-
-    .kpi-sub {
-      font-size: 0.73rem;
-      color: var(--text-muted);
-      margin-top: 3px;
-    }
-
-    /* Views */
-    .view-section {
-      display: none;
-    }
-
-    .view-section.active {
-      display: block;
-    }
-
-    .section-gap {
-      margin-top: 18px;
-    }
+    .view-section { display: none; }
+    .view-section.active { display: block; }
+    .section-gap { margin-top: 18px; }
 
     .card {
       background: var(--bg-surface);
@@ -470,18 +308,6 @@
       width: 100%;
       position: relative;
       overflow: hidden;
-    }
-
-    .card::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 2px;
-      background: linear-gradient(90deg, transparent, rgba(253, 224, 115, 0.55), rgba(255, 255, 255, 0.7), rgba(253, 224, 115, 0.55), transparent);
-      background-size: 200% 100%;
-      animation: lightSweep 6s linear infinite;
     }
 
     .card-header {
@@ -495,41 +321,13 @@
       flex-wrap: wrap;
     }
 
-    .card-title {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--gold-light);
-    }
+    .card-title { font-size: 1.05rem; font-weight: 700; color: var(--gold-light); }
+    .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    @media (max-width: 640px) { .form-grid { grid-template-columns: 1fr; } }
 
-    /* Forms */
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-    }
-
-    @media (max-width: 640px) {
-      .form-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      min-width: 0;
-    }
-
-    .form-group.full {
-      grid-column: 1 / -1;
-    }
-
-    label {
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--text-secondary);
-    }
+    .form-group { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+    .form-group.full { grid-column: 1 / -1; }
+    label { font-size: 0.8rem; font-weight: 600; color: var(--text-secondary); }
 
     input, select, textarea {
       background: var(--bg-input);
@@ -539,27 +337,13 @@
       border-radius: var(--radius-sm);
       font-size: 0.92rem;
       outline: none;
-      transition: border-color 0.2s, background 0.2s;
       width: 100%;
       min-width: 0;
     }
 
-    input::placeholder {
-      color: var(--text-muted);
-    }
+    input:focus, select:focus, textarea:focus { border-color: var(--gold); background: #4d566e; }
+    input[readonly] { background: #252a36; color: var(--gold-light); font-weight: 700; }
 
-    input:focus, select:focus, textarea:focus {
-      border-color: var(--gold);
-      background: #4d566e;
-    }
-
-    input[readonly] {
-      background: #252a36;
-      color: var(--gold-light);
-      font-weight: 700;
-    }
-
-    /* Deal Toggle Box */
     .deal-box {
       background: rgba(240, 196, 58, 0.09);
       border: 1px dashed var(--border-gold);
@@ -568,60 +352,14 @@
       margin: 16px 0;
     }
 
-    .deal-toggle-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
+    .deal-toggle-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .switch-label { display: flex; align-items: center; gap: 10px; cursor: pointer; font-weight: 700; font-size: 0.9rem; color: var(--gold-light); }
+    .switch-label input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--gold); cursor: pointer; flex-shrink: 0; }
 
-    .switch-label {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      cursor: pointer;
-      font-weight: 700;
-      font-size: 0.9rem;
-      color: var(--gold-light);
-    }
-
-    .switch-label input[type="checkbox"] {
-      width: 18px;
-      height: 18px;
-      accent-color: var(--gold);
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    /* Line Items */
-    .items-section {
-      margin-top: 16px;
-    }
-
-    .items-header-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 10px;
-      gap: 10px;
-    }
-
-    .item-row {
-      display: grid;
-      grid-template-columns: 2.3fr 0.75fr 1fr 1fr 38px;
-      gap: 10px;
-      align-items: center;
-      margin-bottom: 10px;
-    }
-
-    .item-line-total {
-      text-align: right;
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: var(--gold-light);
-      padding-right: 4px;
-      white-space: nowrap;
-    }
+    .items-section { margin-top: 16px; }
+    .items-header-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; gap: 10px; }
+    .item-row { display: grid; grid-template-columns: 2.3fr 0.75fr 1fr 1fr 38px; gap: 10px; align-items: center; margin-bottom: 10px; }
+    .item-line-total { text-align: right; font-size: 0.9rem; font-weight: 700; color: var(--gold-light); padding-right: 4px; white-space: nowrap; }
 
     .btn-icon-del {
       background: var(--red-soft);
@@ -638,12 +376,6 @@
       flex-shrink: 0;
     }
 
-    .btn-icon-del:hover {
-      background: var(--red);
-      color: #fff;
-    }
-
-    /* Buttons */
     .btn {
       padding: 10px 16px;
       border-radius: var(--radius-sm);
@@ -655,153 +387,37 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      transition: all 0.2s ease;
     }
 
-    .btn-gold {
-      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
-      color: #1a1e26;
-    }
+    .btn-gold { background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%); color: #1a1e26; }
+    .btn-red { background: var(--red); color: #fff; }
+    .btn-outline { background: var(--bg-elevated); border-color: var(--border); color: var(--text-primary); }
+    .btn-share-main { background: #22c55e; color: #102418; }
+    .btn-sm { padding: 6px 10px; font-size: 0.76rem; }
+    .row-actions { display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; }
+    .actions-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 20px; }
 
-    .btn-gold:hover {
-      filter: brightness(1.07);
-    }
-
-    .btn-red {
-      background: var(--red);
-      color: #fff;
-    }
-
-    .btn-red:hover {
-      background: #c62828;
-    }
-
-    .btn-outline {
-      background: var(--bg-elevated);
-      border-color: var(--border);
-      color: var(--text-primary);
-    }
-
-    .btn-outline:hover {
-      border-color: var(--gold);
-      color: var(--gold-light);
-    }
-
-    .btn-share-main {
-      background: #22c55e;
-      color: #102418;
-    }
-
-    .btn-share-main:hover {
-      filter: brightness(1.05);
-    }
-
-    .btn-sm {
-      padding: 6px 10px;
-      font-size: 0.76rem;
-    }
-
-    .row-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: nowrap;
-    }
-
-    .actions-bar {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-top: 20px;
-    }
-
-    /* Mobile Specific Layout Fixes */
     @media (max-width: 768px) {
-      .topbar {
-        position: static;
-      }
-
-      .topbar-inner {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 12px;
-        padding: 12px 14px;
-      }
-
-      .nav-controls {
-        flex-direction: column;
-        align-items: stretch;
-        width: 100%;
-        gap: 8px;
-      }
-
-      .nav-top-actions {
-        display: grid;
-        grid-template-columns: 1fr auto;
-        gap: 8px;
-        width: 100%;
-      }
-
-      .month-picker {
-        width: 100%;
-      }
-
-      .tabs {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        width: 100%;
-        gap: 4px;
-      }
-
-      .tab-btn {
-        padding: 8px 6px;
-        font-size: 0.76rem;
-        text-align: center;
-      }
-
-      .container {
-        padding: 14px 12px 48px;
-      }
-
-      .card {
-        padding: 16px 14px;
-      }
-
-      .item-row {
-        grid-template-columns: 1fr 1fr auto auto;
-        gap: 8px;
-        background: var(--bg-elevated);
-        border: 1px solid var(--border);
-        padding: 10px;
-        border-radius: var(--radius-sm);
-      }
-
-      .item-row .it-name {
-        grid-column: 1 / -1;
-      }
-
-      .item-line-total {
-        font-size: 0.85rem;
-        padding: 0 4px;
-      }
-
-      .actions-bar {
-        grid-template-columns: 1fr;
-        gap: 10px;
-      }
-
-      .actions-bar .btn {
-        width: 100%;
-        padding: 12px;
-      }
+      .topbar { position: static; }
+      .topbar-inner { flex-direction: column; align-items: stretch; gap: 12px; padding: 12px 14px; }
+      .nav-controls { flex-direction: column; align-items: stretch; width: 100%; gap: 8px; }
+      .nav-top-actions { display: grid; grid-template-columns: 1fr auto; gap: 8px; width: 100%; }
+      .month-picker { width: 100%; }
+      .tabs { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; gap: 4px; }
+      .tab-btn { padding: 8px 6px; font-size: 0.76rem; text-align: center; }
+      .container { padding: 14px 12px 48px; }
+      .card { padding: 16px 14px; }
+      .item-row { grid-template-columns: 1fr 1fr auto auto; gap: 8px; background: var(--bg-elevated); border: 1px solid var(--border); padding: 10px; border-radius: var(--radius-sm); }
+      .item-row .it-name { grid-column: 1 / -1; }
+      .item-line-total { font-size: 0.85rem; padding: 0 4px; }
+      .actions-bar { grid-template-columns: 1fr; gap: 10px; }
+      .actions-bar .btn { width: 100%; padding: 12px; }
     }
 
-    /* Share Modal */
     .share-modal-backdrop {
       position: fixed;
       inset: 0;
       background: rgba(18, 22, 30, 0.76);
-      backdrop-filter: blur(4px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -810,9 +426,7 @@
       overflow-y: auto;
     }
 
-    .share-modal-backdrop.open {
-      display: flex;
-    }
+    .share-modal-backdrop.open { display: flex; }
 
     .share-modal-box {
       width: 100%;
@@ -835,30 +449,11 @@
       border-bottom: 1px solid var(--border);
     }
 
-    .modal-top h3 {
-      font-size: 1.02rem;
-      color: var(--gold-light);
-      font-weight: 800;
-    }
+    .modal-top h3 { font-size: 1.02rem; color: var(--gold-light); font-weight: 800; }
+    .share-primary-row { margin-top: 12px; }
+    .share-fallback-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px; }
+    @media (max-width: 480px) { .share-fallback-grid { grid-template-columns: 1fr; } }
 
-    .share-primary-row {
-      margin-top: 12px;
-    }
-
-    .share-fallback-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    @media (max-width: 480px) {
-      .share-fallback-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    /* Invoice Paper */
     .invoice-paper {
       background: #ffffff;
       border: 2px solid var(--gold);
@@ -872,69 +467,19 @@
     .invoice-paper::after {
       content: "";
       position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
+      top: 0; left: 0; right: 0;
       height: 5px;
       background: linear-gradient(90deg, var(--red) 0%, var(--gold) 50%, var(--red) 100%);
     }
 
-    .inv-header {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 10px;
-      padding-bottom: 12px;
-      border-bottom: 1.5px solid #e2e8f0;
-      flex-wrap: wrap;
-    }
-
-    .inv-brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-
-    .inv-shop-name {
-      font-size: 1.05rem;
-      font-weight: 800;
-      color: #1e293b;
-    }
-
-    .inv-shop-meta {
-      font-size: 0.7rem;
-      color: #475569;
-      line-height: 1.35;
-      margin-top: 2px;
-    }
-
-    .inv-badge-box {
-      text-align: right;
-    }
-
-    .inv-title-tag {
-      display: inline-block;
-      background: var(--red);
-      color: #fff;
-      font-size: 0.66rem;
-      font-weight: 800;
-      padding: 3px 9px;
-      border-radius: 999px;
-      letter-spacing: 0.7px;
-    }
-
-    .inv-num {
-      font-size: 0.85rem;
-      font-weight: 800;
-      color: #0f172a;
-      margin-top: 4px;
-    }
-
-    .inv-date {
-      font-size: 0.72rem;
-      color: #64748b;
-    }
+    .inv-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; padding-bottom: 12px; border-bottom: 1.5px solid #e2e8f0; flex-wrap: wrap; }
+    .inv-brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .inv-shop-name { font-size: 1.05rem; font-weight: 800; color: #1e293b; }
+    .inv-shop-meta { font-size: 0.7rem; color: #475569; line-height: 1.35; margin-top: 2px; }
+    .inv-badge-box { text-align: right; }
+    .inv-title-tag { display: inline-block; background: var(--red); color: #fff; font-size: 0.66rem; font-weight: 800; padding: 3px 9px; border-radius: 999px; letter-spacing: 0.7px; }
+    .inv-num { font-size: 0.85rem; font-weight: 800; color: #0f172a; margin-top: 4px; }
+    .inv-date { font-size: 0.72rem; color: #64748b; }
 
     .inv-customer-bar {
       display: flex;
@@ -948,24 +493,9 @@
       margin: 12px 0;
     }
 
-    .inv-cust-label {
-      font-size: 0.65rem;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      color: #b45309;
-      font-weight: 800;
-    }
-
-    .inv-cust-name {
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: #0f172a;
-    }
-
-    .inv-cust-phone {
-      font-size: 0.76rem;
-      color: #475569;
-    }
+    .inv-cust-label { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.6px; color: #b45309; font-weight: 800; }
+    .inv-cust-name { font-size: 0.92rem; font-weight: 700; color: #0f172a; }
+    .inv-cust-phone { font-size: 0.76rem; color: #475569; }
 
     .inv-deal-banner {
       background: #fef9c3;
@@ -978,175 +508,32 @@
       font-weight: 700;
     }
 
-    .inv-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-bottom: 12px;
-    }
+    .inv-table { width: 100%; border-collapse: collapse; margin-bottom: 12px; }
+    .inv-table th { text-align: left; font-size: 0.68rem; text-transform: uppercase; color: #1e293b; background: #f1f5f9; padding: 7px 6px; border-bottom: 1.5px solid #cbd5e1; }
+    .inv-table th:nth-child(2), .inv-table td:nth-child(2) { text-align: center; }
+    .inv-table th:nth-child(3), .inv-table td:nth-child(3), .inv-table th:nth-child(4), .inv-table td:nth-child(4) { text-align: right; }
+    .inv-table td { padding: 8px 6px; font-size: 0.8rem; border-bottom: 1px dashed #cbd5e1; color: #1e293b; }
 
-    .inv-table th {
-      text-align: left;
-      font-size: 0.68rem;
-      text-transform: uppercase;
-      color: #1e293b;
-      background: #f1f5f9;
-      padding: 7px 6px;
-      border-bottom: 1.5px solid #cbd5e1;
-    }
+    .inv-totals { margin-left: auto; width: 100%; max-width: 250px; display: flex; flex-direction: column; gap: 5px; font-size: 0.8rem; }
+    .inv-tot-row { display: flex; justify-content: space-between; color: #475569; }
+    .inv-tot-row.grand { border-top: 1.5px solid #cbd5e1; padding-top: 7px; margin-top: 2px; font-size: 0.96rem; font-weight: 800; color: #0f172a; }
+    .inv-tot-row.pending { color: #dc2626; font-weight: 700; }
+    .inv-footer { margin-top: 14px; padding-top: 10px; border-top: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
 
-    .inv-table th:nth-child(2),
-    .inv-table td:nth-child(2) {
-      text-align: center;
-    }
+    .status-pill { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 0.68rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; white-space: nowrap; }
+    .data-table .status-paid { background: var(--green-soft); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.4); }
+    .data-table .status-partial { background: rgba(240, 196, 58, 0.2); color: var(--gold-light); border: 1px solid rgba(240, 196, 58, 0.45); }
+    .data-table .status-pending { background: var(--red-soft); color: #fca5a5; border: 1px solid rgba(229, 57, 53, 0.4); }
+    .invoice-paper .status-paid { background: #dcfce7; color: #15803d; border: 1px solid #86efac; }
+    .invoice-paper .status-partial { background: #fef9c3; color: #a16207; border: 1px solid #fde047; }
+    .invoice-paper .status-pending { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }
+    .inv-thanks { font-size: 0.72rem; color: #475569; text-align: right; }
 
-    .inv-table th:nth-child(3),
-    .inv-table td:nth-child(3),
-    .inv-table th:nth-child(4),
-    .inv-table td:nth-child(4) {
-      text-align: right;
-    }
+    .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: var(--radius-sm); }
+    table.data-table { width: 100%; min-width: 720px; border-collapse: collapse; font-size: 0.84rem; }
+    table.data-table th { text-align: left; padding: 10px 12px; background: var(--bg-elevated); color: var(--gold-light); font-size: 0.73rem; text-transform: uppercase; letter-spacing: 0.5px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    table.data-table td { padding: 10px 12px; border-bottom: 1px solid var(--border); color: var(--text-primary); vertical-align: middle; white-space: nowrap; }
 
-    .inv-table td {
-      padding: 8px 6px;
-      font-size: 0.8rem;
-      border-bottom: 1px dashed #cbd5e1;
-      color: #1e293b;
-    }
-
-    .inv-totals {
-      margin-left: auto;
-      width: 100%;
-      max-width: 250px;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      font-size: 0.8rem;
-    }
-
-    .inv-tot-row {
-      display: flex;
-      justify-content: space-between;
-      color: #475569;
-    }
-
-    .inv-tot-row.grand {
-      border-top: 1.5px solid #cbd5e1;
-      padding-top: 7px;
-      margin-top: 2px;
-      font-size: 0.96rem;
-      font-weight: 800;
-      color: #0f172a;
-    }
-
-    .inv-tot-row.pending {
-      color: #dc2626;
-      font-weight: 700;
-    }
-
-    .inv-footer {
-      margin-top: 14px;
-      padding-top: 10px;
-      border-top: 1px solid #e2e8f0;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .status-pill {
-      display: inline-block;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.68rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      white-space: nowrap;
-    }
-
-    .data-table .status-paid {
-      background: var(--green-soft);
-      color: #86efac;
-      border: 1px solid rgba(34, 197, 94, 0.4);
-    }
-
-    .data-table .status-partial {
-      background: rgba(240, 196, 58, 0.2);
-      color: var(--gold-light);
-      border: 1px solid rgba(240, 196, 58, 0.45);
-    }
-
-    .data-table .status-pending {
-      background: var(--red-soft);
-      color: #fca5a5;
-      border: 1px solid rgba(229, 57, 53, 0.4);
-    }
-
-    .invoice-paper .status-paid {
-      background: #dcfce7;
-      color: #15803d;
-      border: 1px solid #86efac;
-    }
-
-    .invoice-paper .status-partial {
-      background: #fef9c3;
-      color: #a16207;
-      border: 1px solid #fde047;
-    }
-
-    .invoice-paper .status-pending {
-      background: #fee2e2;
-      color: #b91c1c;
-      border: 1px solid #fca5a5;
-    }
-
-    .inv-thanks {
-      font-size: 0.72rem;
-      color: #475569;
-      text-align: right;
-    }
-
-    /* Data Tables */
-    .table-wrap {
-      width: 100%;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      border-radius: var(--radius-sm);
-    }
-
-    table.data-table {
-      width: 100%;
-      min-width: 720px;
-      border-collapse: collapse;
-      font-size: 0.84rem;
-    }
-
-    table.data-table th {
-      text-align: left;
-      padding: 10px 12px;
-      background: var(--bg-elevated);
-      color: var(--gold-light);
-      font-size: 0.73rem;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      border-bottom: 1px solid var(--border);
-      white-space: nowrap;
-    }
-
-    table.data-table td {
-      padding: 10px 12px;
-      border-bottom: 1px solid var(--border);
-      color: var(--text-primary);
-      vertical-align: middle;
-      white-space: nowrap;
-    }
-
-    table.data-table tr:hover td {
-      background: rgba(255, 255, 255, 0.04);
-    }
-
-    /* Toast */
     .toast {
       position: fixed;
       bottom: 18px;
@@ -1168,37 +555,21 @@
       text-align: center;
     }
 
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    /* Print Styles */
     @media print {
-      body * {
-        visibility: hidden;
-      }
-      #invoicePreviewCard, #invoicePreviewCard * {
-        visibility: visible;
-      }
+      body * { visibility: hidden; }
+      #invoicePreviewCard, #invoicePreviewCard * { visibility: visible; }
       #invoicePreviewCard {
-        position: fixed;
-        left: 0;
-        top: 0;
-        width: 100%;
-        max-width: 100%;
-        border: 2px solid #000;
-        box-shadow: none;
-        background: #ffffff !important;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
+        position: fixed; left: 0; top: 0; width: 100%; max-width: 100%;
+        border: 2px solid #000; box-shadow: none; background: #ffffff !important;
+        -webkit-print-color-adjust: exact; print-color-adjust: exact;
       }
     }
   </style>
 </head>
 <body>
 
-  <!-- LOGIN SCREEN -->
   <div id="loginScreen" class="login-screen">
     <div class="login-card">
       <div class="login-brand">
@@ -1230,7 +601,6 @@
     </div>
   </div>
 
-  <!-- MAIN APP SHELL -->
   <div id="appShell">
     <header class="topbar">
       <div class="topbar-inner">
@@ -1258,7 +628,6 @@
     </header>
 
     <main class="container">
-      <!-- TAB 1: NEW INVOICE + CUSTOMER RECORD WITH SHARE BUTTON BELOW -->
       <section id="invoiceTab" class="view-section active">
         <div class="card">
           <div class="card-header">
@@ -1294,7 +663,7 @@
               <span style="font-size:0.78rem; color:var(--text-muted);">Optional</span>
             </div>
             <div id="dealNoteContainer" style="display:none; margin-top:10px;">
-              <input type="text" id="dealNoteInput" placeholder="e.g. Family Deal #2 — 2 Zinger Burgers + 1 Large Fries + 1.5L Drink" />
+              <input type="text" id="dealNoteInput" placeholder="e.g. Family Deal #2" />
             </div>
           </div>
 
@@ -1332,7 +701,6 @@
           </div>
         </div>
 
-        <!-- Customer Record Below Invoice Builder (Latest on Top + Share Button per Invoice) -->
         <div class="card section-gap">
           <div class="card-header">
             <div class="card-title">Customer Record (Latest on Top)</div>
@@ -1360,7 +728,6 @@
         </div>
       </section>
 
-      <!-- TAB 2: COSTS & PURCHASES (NEWEST TOP, CREDIT DEDUCTED ONLY WHEN PAID) -->
       <section id="costTab" class="view-section">
         <div class="card">
           <div class="card-header">
@@ -1440,7 +807,6 @@
         </div>
       </section>
 
-      <!-- TAB 3: SALES DASHBOARD (PURE PROFIT & SALES SUMMARY ONLY) -->
       <section id="dashboardTab" class="view-section">
         <div class="kpi-grid">
           <div class="kpi-card">
@@ -1473,7 +839,6 @@
     </main>
   </div>
 
-  <!-- SHARE INVOICE MODAL -->
   <div id="shareModal" class="share-modal-backdrop" onclick="handleBackdropClick(event)">
     <div class="share-modal-box">
       <div class="modal-top">
@@ -1497,7 +862,7 @@
           <div class="inv-badge-box">
             <span class="inv-title-tag">INVOICE</span>
             <div class="inv-num" id="prevInvNo">#ZZF-1001</div>
-            <div class="inv-date" id="prevInvDate">2026-11-28</div>
+            <div class="inv-date" id="prevInvDate">2026-11-30</div>
           </div>
         </div>
 
@@ -1595,18 +960,20 @@
         <rect width="120" height="120" rx="22" fill="#181d26" />
         <rect x="5" y="5" width="110" height="110" rx="18" fill="none" stroke="url(#zzGold)" stroke-width="2.5" />
         <circle cx="60" cy="46" r="23" fill="none" stroke="url(#zzGold)" stroke-width="2.5" />
-        <text x="60" y="53" text-anchor="middle" fill="#fde073" font-size="22" font-weight="900" font-family="Plus Jakarta Sans, sans-serif">ZZ</text>
-        <text x="60" y="88" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="800" letter-spacing="1.2" font-family="Plus Jakarta Sans, sans-serif">ZAM ZAM</text>
-        <text x="60" y="103" text-anchor="middle" fill="#f87171" font-size="10" font-weight="800" letter-spacing="2" font-family="Plus Jakarta Sans, sans-serif">FOOD</text>
+        <text x="60" y="53" text-anchor="middle" fill="#fde073" font-size="22" font-weight="900" font-family="sans-serif">ZZ</text>
+        <text x="60" y="88" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="800" letter-spacing="1.2" font-family="sans-serif">ZAM ZAM</text>
+        <text x="60" y="103" text-anchor="middle" fill="#f87171" font-size="10" font-weight="800" letter-spacing="2" font-family="sans-serif">FOOD</text>
       </svg>
     `;
 
     let activeSharePayload = null;
+    let state = { sales: [], costs: [] };
+    const MONTHS_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
     function getBrandImageSource() {
-      const custom = localStorage.getItem("zzf_custom_logo");
-      if (custom) return custom;
       try {
+        const custom = localStorage.getItem("zzf_custom_logo");
+        if (custom) return custom;
         return new URL(BRAND_ICON_FILE, window.location.href).href;
       } catch (e) {
         return BRAND_ICON_FILE;
@@ -1622,14 +989,13 @@
         if (!slot) return;
         slot.innerHTML = BRAND_SVG_MARK;
 
-        const img = document.createElement("img");
+        const img = new Image();
         img.alt = "Zam Zam Food";
         img.style.position = "absolute";
         img.style.inset = "0";
         img.style.width = "100%";
         img.style.height = "100%";
         img.style.objectFit = "cover";
-        img.style.objectPosition = "center";
         img.onload = () => {
           slot.innerHTML = "";
           slot.appendChild(img);
@@ -1638,97 +1004,28 @@
       });
     }
 
-    function buildSquarePngIcon(imgSrc, size = 512) {
-      return new Promise((resolve) => {
-        const img = new Image();
-        img.crossOrigin = "anonymous";
-        img.onload = () => {
-          const canvas = document.createElement("canvas");
-          canvas.width = size;
-          canvas.height = size;
-          const ctx = canvas.getContext("2d");
+    function setupMobileManifestOnly() {
+      try {
+        const svgDataUrl = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(BRAND_SVG_MARK);
+        document.getElementById("appleTouchIconLink").href = svgDataUrl;
 
-          ctx.fillStyle = "#181d26";
-          ctx.fillRect(0, 0, size, size);
-
-          const iw = img.naturalWidth || img.width || size;
-          const ih = img.naturalHeight || img.height || size;
-          const scale = Math.max(size / iw, size / ih);
-          const drawW = iw * scale;
-          const drawH = ih * scale;
-          const dx = (size - drawW) / 2;
-          const dy = (size - drawH) / 2;
-
-          ctx.drawImage(img, dx, dy, drawW, drawH);
-          resolve(canvas.toDataURL("image/png"));
+        const manifestData = {
+          name: "Zam Zam Food — Billing & Profit Manager",
+          short_name: "Zam Zam Food",
+          start_url: window.location.href,
+          display: "standalone",
+          background_color: "#232833",
+          theme_color: "#232833",
+          icons: [
+            { src: svgDataUrl, sizes: "192x192", type: "image/svg+xml" },
+            { src: svgDataUrl, sizes: "512x512", type: "image/svg+xml" }
+          ]
         };
-        img.onerror = () => {
-          const canvas = document.createElement("canvas");
-          canvas.width = size;
-          canvas.height = size;
-          const ctx = canvas.getContext("2d");
-          ctx.fillStyle = "#181d26";
-          ctx.fillRect(0, 0, size, size);
-          ctx.strokeStyle = "#f0c43a";
-          ctx.lineWidth = Math.max(6, size * 0.03);
-          ctx.strokeRect(size * 0.06, size * 0.06, size * 0.88, size * 0.88);
-          ctx.fillStyle = "#fde073";
-          ctx.font = `900 ${Math.round(size * 0.22)}px sans-serif`;
-          ctx.textAlign = "center";
-          ctx.textBaseline = "middle";
-          ctx.fillText("ZZF", size / 2, size / 2);
-          resolve(canvas.toDataURL("image/png"));
-        };
-        img.src = imgSrc;
-      });
+        const blob = new Blob([JSON.stringify(manifestData)], { type: "application/json" });
+        document.getElementById("dynamicManifestLink").href = URL.createObjectURL(blob);
+      } catch (e) {}
     }
 
-    async function setupPWA() {
-      const src = getBrandImageSource();
-      const icon192 = await buildSquarePngIcon(src, 192);
-      const icon512 = await buildSquarePngIcon(src, 512);
-
-      document.getElementById("appleTouchIconLink").href = icon512;
-
-      const manifestData = {
-        name: "Zam Zam Food — Billing & Profit Manager",
-        short_name: "Zam Zam Food",
-        start_url: window.location.href,
-        scope: "./",
-        display: "standalone",
-        background_color: "#232833",
-        theme_color: "#232833",
-        orientation: "any",
-        icons: [
-          { src: icon192, sizes: "192x192", type: "image/png", purpose: "any" },
-          { src: icon512, sizes: "512x512", type: "image/png", purpose: "any" }
-        ]
-      };
-      const blob = new Blob([JSON.stringify(manifestData)], { type: "application/json" });
-      document.getElementById("dynamicManifestLink").href = URL.createObjectURL(blob);
-
-      if ("serviceWorker" in navigator) {
-        const swCode = `
-          self.addEventListener("install", e => self.skipWaiting());
-          self.addEventListener("activate", e => e.waitUntil(self.clients.claim()));
-          self.addEventListener("fetch", e => {
-            if (e.request.method !== "GET") return;
-            e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
-          });
-        `;
-        const swBlob = new Blob([swCode], { type: "application/javascript" });
-        navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
-      }
-    }
-
-    let state = {
-      sales: [],
-      costs: []
-    };
-
-    const MONTHS_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-
-    // --- AUTHENTICATION ---
     function togglePasswordVisibility() {
       const inp = document.getElementById("loginPassword");
       const btn = document.querySelector(".pass-toggle");
@@ -1760,11 +1057,7 @@
         });
         const rawText = await res.text();
         let json = null;
-        try {
-          json = JSON.parse(rawText);
-        } catch (parseErr) {
-          json = null;
-        }
+        try { json = JSON.parse(rawText); } catch (err) {}
 
         if (json && json.ok) {
           sessionStorage.setItem(AUTH_KEY, json.email || email);
@@ -1775,9 +1068,6 @@
         } else if (email && password) {
           sessionStorage.setItem(AUTH_KEY, email);
           unlockApp();
-        } else {
-          errBox.textContent = "Invalid Email or Password";
-          errBox.style.display = "block";
         }
       } catch (err) {
         if (email && password) {
@@ -1806,17 +1096,13 @@
       document.getElementById("loginScreen").classList.remove("hidden");
     }
 
-    // --- UTILITIES ---
     function getTodayISO() {
       const now = new Date();
-      const offset = now.getTimezoneOffset();
-      const local = new Date(now.getTime() - offset * 60000);
+      const local = new Date(now.getTime() - now.getTimezoneOffset() * 60000);
       return local.toISOString().slice(0, 10);
     }
 
-    function getCurrentMonthISO() {
-      return getTodayISO().slice(0, 7);
-    }
+    function getCurrentMonthISO() { return getTodayISO().slice(0, 7); }
 
     function formatMonthKeyFromISO(ym) {
       const [y, m] = ym.split("-");
@@ -1829,18 +1115,15 @@
       if (raw.includes("T")) {
         const d = new Date(raw);
         if (!isNaN(d.getTime())) {
-          const offset = d.getTimezoneOffset();
-          const local = new Date(d.getTime() - offset * 60000);
+          const local = new Date(d.getTime() - d.getTimezoneOffset() * 60000);
           return local.toISOString().slice(0, 10);
         }
-        return raw.slice(0, 10);
       }
       return raw.slice(0, 10);
     }
 
     function formatPKR(val) {
-      const num = Number(val) || 0;
-      return "Rs. " + num.toLocaleString("en-PK");
+      return "Rs. " + (Number(val) || 0).toLocaleString("en-PK");
     }
 
     function showToast(msg) {
@@ -1852,8 +1135,7 @@
 
     function generateInvoiceNumber() {
       const now = new Date();
-      const stamp = String(now.getHours()).padStart(2, "0") + String(now.getMinutes()).padStart(2, "0") + String(now.getSeconds()).padStart(2, "0");
-      return "ZZF-" + stamp;
+      return "ZZF-" + String(now.getHours()).padStart(2, "0") + String(now.getMinutes()).padStart(2, "0") + String(now.getSeconds()).padStart(2, "0");
     }
 
     function handleLogoUpload(e) {
@@ -1861,9 +1143,8 @@
       if (!file) return;
       const reader = new FileReader();
       reader.onload = function (ev) {
-        localStorage.setItem("zzf_custom_logo", ev.target.result);
+        try { localStorage.setItem("zzf_custom_logo", ev.target.result); } catch (err) {}
         renderAllBrandLogos();
-        setupPWA();
         showToast("Logo updated");
       };
       reader.readAsDataURL(file);
@@ -1927,12 +1208,7 @@
         const total = qty * price;
         row.querySelector(".item-line-total").textContent = formatPKR(total);
         if (rawName || price > 0) {
-          items.push({
-            name: cleanName,
-            qty: qty || 1,
-            price: price,
-            total: (qty || 1) * price
-          });
+          items.push({ name: cleanName, qty: qty || 1, price: price, total: (qty || 1) * price });
         }
       });
       return items;
@@ -1966,9 +1242,7 @@
     }
 
     function buildCleanDisplayItems(items, isDeal, dealNote) {
-      if (isDeal) {
-        return stripItemQtyRateSuffix(dealNote) || "Deal";
-      }
+      if (isDeal) return stripItemQtyRateSuffix(dealNote) || "Deal";
       const names = (items || []).map(it => stripItemQtyRateSuffix(it.name)).filter(Boolean);
       return names.length ? names.join(", ") : "-";
     }
@@ -1981,12 +1255,7 @@
 
       const displayItems = isDeal
         ? [{ name: cleanDealName, qty: 1, price: grandTotal, total: grandTotal }]
-        : items.map(it => ({
-            name: stripItemQtyRateSuffix(it.name) || "Food Item",
-            qty: it.qty,
-            price: it.price,
-            total: it.total
-          }));
+        : items.map(it => ({ name: stripItemQtyRateSuffix(it.name) || "Food Item", qty: it.qty, price: it.price, total: it.total }));
 
       return {
         invNo: document.getElementById("invNumber").value.trim() || "ZZF-1001",
@@ -2016,7 +1285,6 @@
     function openSavedInvoiceShareModal(index) {
       const s = state.sales[index];
       if (!s) return;
-
       const parsedItems = parseSummaryToItems(s.displayItems, s.totalVal, s.isDeal, s.dealNote);
       activeSharePayload = {
         invNo: s.rawInv || "ZZF-SAVED",
@@ -2034,7 +1302,6 @@
         pending: s.pendVal,
         status: s.statusText
       };
-
       renderModalPreview(activeSharePayload);
       renderAllBrandLogos();
       document.getElementById("shareModal").classList.add("open");
@@ -2045,17 +1312,10 @@
         const dealName = stripItemQtyRateSuffix(dealNote || summaryText) || "Deal";
         return [{ name: dealName, qty: 1, price: totalVal, total: totalVal }];
       }
-
       const clean = String(summaryText || "").trim();
-      if (!clean || clean === "-") {
-        return [{ name: "Order Item", qty: 1, price: totalVal, total: totalVal }];
-      }
-
+      if (!clean || clean === "-") return [{ name: "Order Item", qty: 1, price: totalVal, total: totalVal }];
       const parts = clean.split(",").map(p => stripItemQtyRateSuffix(p)).filter(Boolean);
-      if (!parts.length) {
-        return [{ name: stripItemQtyRateSuffix(clean), qty: 1, price: totalVal, total: totalVal }];
-      }
-
+      if (!parts.length) return [{ name: stripItemQtyRateSuffix(clean), qty: 1, price: totalVal, total: totalVal }];
       return parts.map(name => ({
         name,
         qty: 1,
@@ -2064,19 +1324,11 @@
       }));
     }
 
-    function closeShareModal() {
-      document.getElementById("shareModal").classList.remove("open");
-    }
-
-    function handleBackdropClick(e) {
-      if (e.target.id === "shareModal") {
-        closeShareModal();
-      }
-    }
+    function closeShareModal() { document.getElementById("shareModal").classList.remove("open"); }
+    function handleBackdropClick(e) { if (e.target.id === "shareModal") closeShareModal(); }
 
     function renderModalPreview(payload) {
       const p = payload || getCurrentFormInvoicePayload();
-
       document.getElementById("prevInvNo").textContent = "#" + String(p.invNo).replace(/^#/, "");
       document.getElementById("prevInvDate").textContent = p.invDate;
       document.getElementById("prevCustName").textContent = p.custName;
@@ -2180,9 +1432,7 @@
         });
         const rawText = await res.text();
         let json = {};
-        try {
-          json = JSON.parse(rawText);
-        } catch (e) {}
+        try { json = JSON.parse(rawText); } catch (e) {}
 
         if (json.ok || res.ok) {
           showToast(`Invoice #${payload.data.invoiceNo} saved`);
@@ -2234,9 +1484,7 @@
         });
         const rawText = await res.text();
         let json = {};
-        try {
-          json = JSON.parse(rawText);
-        } catch (e) {}
+        try { json = JSON.parse(rawText); } catch (e) {}
 
         if (json.ok || res.ok) {
           showToast("Cost entry saved");
@@ -2263,19 +1511,15 @@
       const localKey = `zzf_paid_credits_${monthKey}`;
 
       let paidIds = [];
-      try {
-        paidIds = JSON.parse(sessionStorage.getItem(localKey) || "[]");
-      } catch (e) {}
+      try { paidIds = JSON.parse(sessionStorage.getItem(localKey) || "[]"); } catch (e) {}
 
-      const idToken = String(costItem.expenseId || costItem.id || `${costItem.description}_${costItem.amount}_${index}`);
+      const idToken = String(costItem.expenseId || `${costItem.description}_${costItem.amount}_${index}`);
       if (!paidIds.includes(idToken)) {
         paidIds.push(idToken);
-        sessionStorage.setItem(localKey, JSON.stringify(paidIds));
+        try { sessionStorage.setItem(localKey, JSON.stringify(paidIds)); } catch (e) {}
       }
 
-      if (state.costs[index]) {
-        state.costs[index].paymentStatus = "Paid";
-      }
+      if (state.costs[index]) state.costs[index].paymentStatus = "Paid";
       refreshAllViews();
       showToast("Credit marked Paid — deducted from profit");
 
@@ -2292,9 +1536,7 @@
             paymentStatus: "Paid"
           })
         });
-      } catch (err) {
-        console.error(err);
-      }
+      } catch (err) {}
     }
 
     async function settlePendingInvoice(invoiceNo, dateStr, grandTotal) {
@@ -2313,9 +1555,7 @@
         });
         const rawText = await res.text();
         let json = {};
-        try {
-          json = JSON.parse(rawText);
-        } catch (e) {}
+        try { json = JSON.parse(rawText); } catch (e) {}
         if (json.ok || res.ok) {
           showToast(`#${invoiceNo} marked Paid`);
           loadMonthData(true);
@@ -2328,28 +1568,15 @@
     function normalizeSalesList(rawSales) {
       return (rawSales || []).map(s => {
         const rawInv = String(s.invoiceNo || "");
-        const isDateShifted = rawInv.includes("T") || /^\d{4}-\d{2}-\d{2}$/.test(rawInv);
-
-        const displayDate = isDateShifted
-          ? cleanDateDisplay(rawInv)
-          : cleanDateDisplay(s.date);
-
-        const displayCustomer = isDateShifted && String(s.phone || "").includes("-")
-          ? String(s.phone || "Walk-in Customer")
-          : String(s.customerName || "Walk-in Customer");
-
-        const displayPhone = isDateShifted && String(s.phone || "").includes("-")
-          ? String(s.customerName || "")
-          : String(s.phone || "");
-
+        const displayDate = cleanDateDisplay(s.date);
+        const displayCustomer = String(s.customerName || "Walk-in Customer");
+        const displayPhone = String(s.phone || "");
         const isDeal = Boolean(s.isDeal);
         const cleanDeal = stripItemQtyRateSuffix(s.dealNote) || "Deal";
 
         let displayItems = "-";
         if (isDeal) {
           displayItems = cleanDeal;
-        } else if (isDateShifted && /^\d+$/.test(String(s.itemsSummary || "").trim())) {
-          displayItems = `${Number(s.itemsSummary)} items`;
         } else {
           const rawSummary = String(s.itemsSummary || "-");
           displayItems = rawSummary
@@ -2365,29 +1592,19 @@
         const statusText = s.status || (pendVal === 0 && totalVal > 0 ? "Paid" : recvVal > 0 ? "Partial" : "Pending");
 
         return {
-          rawInv,
-          displayDate,
-          displayCustomer,
-          displayPhone,
-          displayItems,
-          isDeal,
-          dealNote: cleanDeal,
-          totalVal,
-          recvVal,
-          pendVal,
-          statusText
+          rawInv, displayDate, displayCustomer, displayPhone,
+          displayItems, isDeal, dealNote: cleanDeal,
+          totalVal, recvVal, pendVal, statusText
         };
       }).reverse();
     }
 
     function normalizeCostsList(rawCosts, monthKey) {
       let paidIds = [];
-      try {
-        paidIds = JSON.parse(sessionStorage.getItem(`zzf_paid_credits_${monthKey}`) || "[]");
-      } catch (e) {}
+      try { paidIds = JSON.parse(sessionStorage.getItem(`zzf_paid_credits_${monthKey}`) || "[]"); } catch (e) {}
 
       return (rawCosts || []).map((c, idx) => {
-        const idToken = String(c.expenseId || c.id || `${c.description}_${c.amount}_${idx}`);
+        const idToken = String(c.expenseId || `${c.description}_${c.amount}_${idx}`);
         const isMarkedPaidLocally = paidIds.includes(idToken);
         const payType = isMarkedPaidLocally ? "Paid" : (c.paymentStatus || "Paid");
         return {
@@ -2408,28 +1625,12 @@
       const grossSales = state.sales.reduce((sum, s) => sum + s.totalVal, 0);
       const cashReceived = state.sales.reduce((sum, s) => sum + s.recvVal, 0);
       const pendingReceivable = state.sales.reduce((sum, s) => sum + s.pendVal, 0);
-
-      const paidCost = state.costs
-        .filter(c => String(c.paymentStatus).toLowerCase() === "paid")
-        .reduce((sum, c) => sum + c.amount, 0);
-
-      const creditCost = state.costs
-        .filter(c => String(c.paymentStatus).toLowerCase() !== "paid")
-        .reduce((sum, c) => sum + c.amount, 0);
-
+      const paidCost = state.costs.filter(c => String(c.paymentStatus).toLowerCase() === "paid").reduce((sum, c) => sum + c.amount, 0);
+      const creditCost = state.costs.filter(c => String(c.paymentStatus).toLowerCase() !== "paid").reduce((sum, c) => sum + c.amount, 0);
       const netProfit = grossSales - paidCost;
       const margin = grossSales > 0 ? ((netProfit / grossSales) * 100).toFixed(1) + "%" : "0.0%";
 
-      return {
-        invoiceCount: state.sales.length,
-        grossSales,
-        cashReceived,
-        pendingReceivable,
-        paidCost,
-        creditCost,
-        netProfit,
-        margin
-      };
+      return { invoiceCount: state.sales.length, grossSales, cashReceived, pendingReceivable, paidCost, creditCost, netProfit, margin };
     }
 
     function refreshAllViews() {
@@ -2441,12 +1642,9 @@
     function applyMonthPayload(json, monthKey) {
       state.sales = normalizeSalesList(json.sales || []);
       state.costs = normalizeCostsList(json.costs || [], monthKey);
-
-      sessionStorage.setItem("zzf_cache_" + monthKey, JSON.stringify({
-        sales: state.sales,
-        costs: state.costs
-      }));
-
+      try {
+        sessionStorage.setItem("zzf_cache_" + monthKey, JSON.stringify({ sales: state.sales, costs: state.costs }));
+      } catch (e) {}
       refreshAllViews();
     }
 
@@ -2454,15 +1652,15 @@
       const ym = document.getElementById("activeMonthInput").value || getCurrentMonthISO();
       const monthKey = formatMonthKeyFromISO(ym);
 
-      const cached = sessionStorage.getItem("zzf_cache_" + monthKey);
-      if (cached) {
-        try {
+      try {
+        const cached = sessionStorage.getItem("zzf_cache_" + monthKey);
+        if (cached) {
           const parsed = JSON.parse(cached);
           state.sales = parsed.sales || [];
           state.costs = normalizeCostsList(parsed.costs || [], monthKey);
           refreshAllViews();
-        } catch (e) {}
-      }
+        }
+      } catch (e) {}
 
       try {
         const res = await fetch(`${SCRIPT_URL}?action=getMonthData&month=${encodeURIComponent(monthKey)}`);
@@ -2471,9 +1669,7 @@
         if (!json.ok) return;
         applyMonthPayload(json, monthKey);
         if (notify) showToast("Updated");
-      } catch (err) {
-        console.error(err);
-      }
+      } catch (err) {}
     }
 
     function updateKPIs() {
@@ -2509,19 +1705,12 @@
               <div><strong>${escapeHtml(s.displayCustomer)}</strong></div>
               <div style="font-size:0.74rem; color:var(--text-secondary);">${escapeHtml(s.displayPhone)}</div>
             </td>
-            <td style="white-space:normal; min-width:190px;">
-              <div>${escapeHtml(s.displayItems)}</div>
-            </td>
+            <td style="white-space:normal; min-width:190px;"><div>${escapeHtml(s.displayItems)}</div></td>
             <td><strong>${formatPKR(s.totalVal)}</strong></td>
             <td style="color:#86efac;">${formatPKR(s.recvVal)}</td>
             <td style="color:${s.pendVal > 0 ? '#fca5a5' : 'var(--text-secondary)'};">${formatPKR(s.pendVal)}</td>
             <td><span class="status-pill ${pillClass}">${escapeHtml(s.statusText)}</span></td>
-            <td>
-              <div class="row-actions">
-                ${shareBtn}
-                ${payBtn}
-              </div>
-            </td>
+            <td><div class="row-actions">${shareBtn}${payBtn}</div></td>
           </tr>
         `;
       }).join("");
@@ -2559,15 +1748,13 @@
       }).join("");
     }
 
-    function onMonthChange() {
-      loadMonthData(false);
-    }
-
-    function buildReceiptText() {
-      return SHARE_TEXT_MSG;
-    }
+    function onMonthChange() { loadMonthData(false); }
+    function buildReceiptText() { return SHARE_TEXT_MSG; }
 
     async function captureInvoiceBlob() {
+      if (typeof html2canvas === "undefined") {
+        throw new Error("Image library loading");
+      }
       const card = document.getElementById("invoicePreviewCard");
       const canvas = await html2canvas(card, {
         backgroundColor: "#ffffff",
@@ -2589,32 +1776,24 @@
         const file = new File([blob], `${invNo}.png`, { type: "image/png" });
 
         if (navigator.canShare && navigator.canShare({ files: [file] })) {
-          await navigator.share({
-            files: [file],
-            title: "Zam Zam Food",
-            text: shareText
-          });
+          await navigator.share({ files: [file], title: "Zam Zam Food", text: shareText });
           return;
         }
       } catch (err) {
-        if (err.name === "AbortError") return;
+        if (err && err.name === "AbortError") return;
       }
 
       if (navigator.share) {
         try {
-          await navigator.share({
-            title: "Zam Zam Food",
-            text: shareText
-          });
+          await navigator.share({ title: "Zam Zam Food", text: shareText });
           return;
         } catch (err) {
-          if (err.name === "AbortError") return;
+          if (err && err.name === "AbortError") return;
         }
       }
 
       await copyInvoiceText();
       await downloadInvoicePNG();
-      showToast("Message copied & PNG downloaded.");
     }
 
     async function copyInvoiceText() {
@@ -2655,14 +1834,16 @@
 
     window.addEventListener("DOMContentLoaded", () => {
       renderAllBrandLogos();
-      setupPWA();
+      setupMobileManifestOnly();
       document.getElementById("activeMonthInput").value = getCurrentMonthISO();
       document.getElementById("costDate").value = getTodayISO();
       resetInvoiceForm();
 
-      if (sessionStorage.getItem(AUTH_KEY)) {
-        unlockApp();
-      }
+      try {
+        if (sessionStorage.getItem(AUTH_KEY)) {
+          unlockApp();
+        }
+      } catch (e) {}
     });
   </script>
 </body>
