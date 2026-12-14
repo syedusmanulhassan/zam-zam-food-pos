@@ -302,9 +302,7 @@
     }
 
     @media (max-width: 820px) {
-      .dash-charts-grid {
-        grid-template-columns: 1fr;
-      }
+      .dash-charts-grid { grid-template-columns: 1fr; }
     }
 
     .dash-tag {
@@ -349,18 +347,8 @@
       transition: height 0.25s ease;
     }
 
-    .bar-val {
-      font-size: 0.68rem;
-      font-weight: 700;
-      color: var(--text-secondary);
-      white-space: nowrap;
-    }
-
-    .bar-lbl {
-      font-size: 0.68rem;
-      color: var(--text-muted);
-      white-space: nowrap;
-    }
+    .bar-val { font-size: 0.68rem; font-weight: 700; color: var(--text-secondary); white-space: nowrap; }
+    .bar-lbl { font-size: 0.68rem; color: var(--text-muted); white-space: nowrap; }
 
     .trend-chart-box {
       height: 190px;
@@ -373,11 +361,7 @@
       justify-content: center;
     }
 
-    .trend-chart-box svg {
-      width: 100%;
-      height: 100%;
-      overflow: visible;
-    }
+    .trend-chart-box svg { width: 100%; height: 100%; overflow: visible; }
 
     .view-section { display: none; }
     .view-section.active { display: block; }
@@ -417,7 +401,9 @@
 
     .card-title { font-size: 1.05rem; font-weight: 700; color: var(--gold-light); }
     .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-    @media (max-width: 640px) { .form-grid { grid-template-columns: 1fr; } }
+    .form-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    @media (max-width: 768px) { .form-grid-3 { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 640px) { .form-grid, .form-grid-3 { grid-template-columns: 1fr; } }
 
     .form-group { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
     .form-group.full { grid-column: 1 / -1; }
@@ -452,6 +438,8 @@
 
     .items-section { margin-top: 16px; }
     .items-header-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; gap: 10px; }
+    .item-cols-hint { display: grid; grid-template-columns: 2.3fr 0.75fr 1fr 1fr 38px; gap: 10px; font-size: 0.72rem; color: var(--text-muted); font-weight: 700; margin-bottom: 6px; padding: 0 2px; }
+    .item-cols-hint span:nth-child(4) { text-align: right; padding-right: 4px; }
     .item-row { display: grid; grid-template-columns: 2.3fr 0.75fr 1fr 1fr 38px; gap: 10px; align-items: center; margin-bottom: 10px; }
     .item-line-total { text-align: right; font-size: 0.9rem; font-weight: 700; color: var(--gold-light); padding-right: 4px; white-space: nowrap; }
 
@@ -501,6 +489,7 @@
       .tab-btn { padding: 8px 6px; font-size: 0.76rem; text-align: center; }
       .container { padding: 14px 12px 48px; }
       .card { padding: 16px 14px; }
+      .item-cols-hint { display: none; }
       .item-row { grid-template-columns: 1fr 1fr auto auto; gap: 8px; background: var(--bg-elevated); border: 1px solid var(--border); padding: 10px; border-radius: var(--radius-sm); }
       .item-row .it-name { grid-column: 1 / -1; }
       .item-line-total { font-size: 0.85rem; padding: 0 4px; }
@@ -608,7 +597,7 @@
     .inv-table th:nth-child(3), .inv-table td:nth-child(3), .inv-table th:nth-child(4), .inv-table td:nth-child(4) { text-align: right; }
     .inv-table td { padding: 8px 6px; font-size: 0.8rem; border-bottom: 1px dashed #cbd5e1; color: #1e293b; }
 
-    .inv-totals { margin-left: auto; width: 100%; max-width: 250px; display: flex; flex-direction: column; gap: 5px; font-size: 0.8rem; }
+    .inv-totals { margin-left: auto; width: 100%; max-width: 260px; display: flex; flex-direction: column; gap: 5px; font-size: 0.8rem; }
     .inv-tot-row { display: flex; justify-content: space-between; color: #475569; }
     .inv-tot-row.grand { border-top: 1.5px solid #cbd5e1; padding-top: 7px; margin-top: 2px; font-size: 0.96rem; font-weight: 800; color: #0f172a; }
     .inv-tot-row.pending { color: #dc2626; font-weight: 700; }
@@ -623,22 +612,8 @@
       gap: 12px;
     }
 
-    .inv-footer-left {
-      font-size: 0.76rem;
-      font-weight: 800;
-      color: #1e293b;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .inv-thanks {
-      font-size: 0.76rem;
-      font-weight: 800;
-      color: #b45309;
-      text-align: right;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
+    .inv-footer-left { font-size: 0.76rem; font-weight: 800; color: #1e293b; white-space: nowrap; flex-shrink: 0; }
+    .inv-thanks { font-size: 0.76rem; font-weight: 800; color: #b45309; text-align: right; white-space: nowrap; flex-shrink: 0; }
 
     .status-pill { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 0.68rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; white-space: nowrap; }
     .data-table .status-paid { background: var(--green-soft); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.4); }
@@ -747,6 +722,7 @@
     </header>
 
     <main class="container">
+      <!-- TAB 1: NEW INVOICE -->
       <section id="invoiceTab" class="view-section active">
         <div class="card">
           <div class="card-header">
@@ -782,7 +758,7 @@
               <span style="font-size:0.78rem; color:var(--text-muted);">Optional</span>
             </div>
             <div id="dealNoteContainer" style="display:none; margin-top:10px;">
-              <input type="text" id="dealNoteInput" placeholder="e.g. Family Deal #2" />
+              <input type="text" id="dealNoteInput" placeholder="e.g. Family Deal #2 / Large Pizza Deal" />
             </div>
           </div>
 
@@ -791,10 +767,21 @@
               <label style="color:var(--gold-light); font-size:0.88rem;">Order Items</label>
               <button type="button" class="btn btn-outline btn-sm" onclick="addItemRow()">+ Add Item</button>
             </div>
+            <div class="item-cols-hint">
+              <span>Item Name</span>
+              <span>Qty</span>
+              <span>Unit Rate (PKR)</span>
+              <span>Line Total</span>
+              <span></span>
+            </div>
             <div id="itemsContainer"></div>
           </div>
 
-          <div class="form-grid" style="margin-top:18px; padding-top:16px; border-top:1px solid var(--border);">
+          <div class="form-grid-3" style="margin-top:18px; padding-top:16px; border-top:1px solid var(--border);">
+            <div class="form-group">
+              <label>Delivery Charges (PKR)</label>
+              <input type="number" id="deliveryInput" value="0" min="0" oninput="syncTotalsOnly()" />
+            </div>
             <div class="form-group">
               <label>Discount (PKR)</label>
               <input type="number" id="discountInput" value="0" min="0" oninput="syncTotalsOnly()" />
@@ -803,6 +790,9 @@
               <label>Payment Received (PKR)</label>
               <input type="number" id="receivedInput" value="0" min="0" oninput="syncTotalsOnly()" />
             </div>
+          </div>
+
+          <div class="form-grid" style="margin-top:12px;">
             <div class="form-group">
               <label>Grand Total (PKR)</label>
               <input type="text" id="grandTotalDisplay" readonly value="Rs. 0" />
@@ -847,6 +837,7 @@
         </div>
       </section>
 
+      <!-- TAB 2: COSTS & PURCHASES -->
       <section id="costTab" class="view-section">
         <div class="card">
           <div class="card-header">
@@ -863,6 +854,7 @@
                 <option value="Raw Material">Raw Material (Chicken, Oil, Flour, Spices)</option>
                 <option value="Packaging">Packaging (Boxes, Bags, Wrappers)</option>
                 <option value="Utility / Gas">Utility / Gas / Cylinder / Electricity</option>
+                <option value="Rider / Delivery">Rider / Delivery Expense</option>
                 <option value="Staff / Other">Staff / Salary / Other</option>
               </select>
             </div>
@@ -880,28 +872,28 @@
             </div>
             <div class="form-group">
               <label>Amount (PKR)</label>
-              <input type="number" id="costAmount" min="0" placeholder="0" />
+              <input type="number" id="costAmount" placeholder="0" min="0" />
             </div>
             <div class="form-group">
-              <label>Payment Type</label>
+              <label>Payment Status</label>
               <select id="costPayStatus">
-                <option value="Paid">Paid (Deduct From Profit Now)</option>
-                <option value="Credit">Credit (Deduct When Paid)</option>
+                <option value="Paid">Paid</option>
+                <option value="Pending">Pending / Udhaar</option>
               </select>
             </div>
             <div class="form-group full">
-              <label>Notes</label>
-              <input type="text" id="costNotes" placeholder="Optional bill # or remarks" />
+              <label>Notes (Optional)</label>
+              <input type="text" id="costNotes" placeholder="Any extra detail..." />
             </div>
           </div>
-          <button type="button" class="btn btn-gold" id="saveCostBtn" style="width:100%; margin-top:16px;" onclick="saveCostToSheet()">
-            Save Cost Entry
-          </button>
+          <div style="margin-top:16px; display:flex; justify-content:flex-end;">
+            <button type="button" class="btn btn-red" id="saveCostBtn" onclick="saveCostToSheet()">Save Expense</button>
+          </div>
         </div>
 
         <div class="card section-gap">
           <div class="card-header">
-            <div class="card-title">Cost & Purchase Entries (Latest on Top)</div>
+            <div class="card-title">Monthly Expense Register</div>
             <button type="button" class="btn btn-outline btn-sm" onclick="loadMonthData(true)">Refresh</button>
           </div>
           <div class="table-wrap">
@@ -910,106 +902,84 @@
                 <tr>
                   <th>Date</th>
                   <th>Category</th>
-                  <th>Purchased Item / Description</th>
+                  <th>Description</th>
                   <th>Supplier</th>
                   <th>Qty/Unit</th>
                   <th>Amount</th>
-                  <th>Type</th>
+                  <th>Status</th>
                   <th>Action</th>
                 </tr>
               </thead>
-              <tbody id="costTableBody">
-                <tr><td colspan="8" style="text-align:center; color:var(--text-muted);">No cost entries for this month.</td></tr>
+              <tbody id="costsTableBody">
+                <tr><td colspan="8" style="text-align:center; color:var(--text-muted);">No expenses logged for this month yet.</td></tr>
               </tbody>
             </table>
           </div>
         </div>
       </section>
 
+      <!-- TAB 3: SALES DASHBOARD -->
       <section id="dashboardTab" class="view-section">
         <div class="kpi-grid">
           <div class="kpi-card">
-            <div class="kpi-label">Total Orders</div>
-            <div class="kpi-value" id="kpiTotalOrders">0</div>
-            <div class="kpi-sub" id="kpiInvoicesCount">0 invoices</div>
-          </div>
-          <div class="kpi-card">
             <div class="kpi-label">Gross Sales</div>
             <div class="kpi-value" id="kpiGross">Rs. 0</div>
-            <div class="kpi-sub" id="kpiCashSub">Cash: Rs. 0 · Due: Rs. 0</div>
+            <div class="kpi-sub" id="kpiOrdersSub">0 Orders</div>
+          </div>
+          <div class="kpi-card green-accent">
+            <div class="kpi-label">Cash Received</div>
+            <div class="kpi-value" id="kpiReceived">Rs. 0</div>
+            <div class="kpi-sub">Collected Amount</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Pending Receivable</div>
+            <div class="kpi-value" id="kpiPending">Rs. 0</div>
+            <div class="kpi-sub">Customer Balances</div>
+          </div>
+          <div class="kpi-card red-accent">
+            <div class="kpi-label">Paid Expenses</div>
+            <div class="kpi-value" id="kpiCosts">Rs. 0</div>
+            <div class="kpi-sub" id="kpiUnpaidCostsSub">Rs. 0 Pending Bills</div>
           </div>
           <div class="kpi-card green-accent">
             <div class="kpi-label">Net Profit</div>
             <div class="kpi-value" id="kpiProfit">Rs. 0</div>
-            <div class="kpi-sub" id="kpiCostSub">Paid Cost: Rs. 0</div>
-          </div>
-          <div class="kpi-card green-accent">
-            <div class="kpi-label">Profit Margin</div>
-            <div class="kpi-value" id="kpiMargin">0.00%</div>
-            <div class="kpi-sub">Net Profit ÷ Gross Sales</div>
-          </div>
-          <div class="kpi-card red-accent">
-            <div class="kpi-label">Pending / Credit</div>
-            <div class="kpi-value" id="kpiPending">Rs. 0</div>
-            <div class="kpi-sub" id="kpiCreditCostSub">Credit due: Rs. 0</div>
+            <div class="kpi-sub" id="kpiMarginSub">0% Margin</div>
           </div>
         </div>
 
         <div class="dash-charts-grid section-gap">
           <div class="card">
             <div class="card-header">
-              <div class="card-title">Monthly Order Volume & Sales</div>
-              <span class="dash-tag" id="dashMonthBadge">Current Month</span>
+              <div class="card-title">Recent 7 Days Sales</div>
+              <span class="dash-tag" id="dashMonthBadge">Month</span>
             </div>
-            <div id="orderVolumeChart" class="bar-chart-box"></div>
+            <div id="dailySalesBarChart" class="bar-chart-box"></div>
           </div>
-
           <div class="card">
             <div class="card-header">
-              <div class="card-title">Profit Trend</div>
-              <span class="dash-tag" id="dashMarginBadge">Margin: 0.00%</span>
+              <div class="card-title">Expense Breakdown</div>
+              <span class="dash-tag">By Category</span>
             </div>
-            <div id="profitTrendChart" class="trend-chart-box"></div>
-          </div>
-        </div>
-
-        <div class="card section-gap">
-          <div class="card-header">
-            <div class="card-title">Recent Transactions</div>
-            <button type="button" class="btn btn-outline btn-sm" onclick="loadMonthData(true)">Refresh</button>
-          </div>
-          <div class="table-wrap">
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th>Date</th>
-                  <th>Customer / Description</th>
-                  <th>Type</th>
-                  <th>Amount</th>
-                  <th>Status</th>
-                </tr>
-              </thead>
-              <tbody id="recentTransactionsBody">
-                <tr><td colspan="5" style="text-align:center; color:var(--text-muted);">No transactions for this month yet.</td></tr>
-              </tbody>
-            </table>
+            <div id="expenseCategoryChart" class="trend-chart-box"></div>
           </div>
         </div>
       </section>
     </main>
   </div>
 
-  <div id="shareModal" class="share-modal-backdrop" onclick="handleBackdropClick(event)">
+  <!-- SHARE / PRINT INVOICE MODAL -->
+  <div id="shareModalBackdrop" class="share-modal-backdrop" onclick="if(event.target===this) closeShareModal()">
     <div class="share-modal-box">
       <div class="modal-top">
-        <h3>Share Invoice</h3>
-        <button type="button" class="btn btn-outline btn-sm" onclick="closeShareModal()">Close ×</button>
+        <h3>Customer Invoice Preview</h3>
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeShareModal()">✕ Close</button>
       </div>
 
       <div id="invoicePreviewCard" class="invoice-paper">
         <div class="inv-header">
           <div class="inv-brand">
-            <div id="previewLogoSlot" class="brand-mark-box inv"></div>
+            <div id="invLogoSlot" class="brand-mark-box inv"></div>
             <div>
               <div class="inv-shop-name">ZAM ZAM FOOD</div>
               <div class="inv-shop-meta">
@@ -1021,8 +991,8 @@
           </div>
           <div class="inv-badge-box">
             <span class="inv-title-tag">INVOICE</span>
-            <div class="inv-num" id="prevInvNo">#ZZF-1001</div>
-            <div class="inv-date" id="prevInvDate">2026-11-30</div>
+            <div class="inv-num" id="prevInvNum">#ZZF-000000</div>
+            <div class="inv-date" id="prevInvDate">2026-12-14</div>
           </div>
         </div>
 
@@ -1032,9 +1002,7 @@
             <div class="inv-cust-name" id="prevCustName">Walk-in Customer</div>
             <div class="inv-cust-phone" id="prevCustPhone"></div>
           </div>
-          <div style="text-align:right;">
-            <span id="prevStatusPill" class="status-pill status-pending">Pending</span>
-          </div>
+          <span id="prevStatusPill" class="status-pill status-pending">PENDING</span>
         </div>
 
         <div id="prevDealBanner" class="inv-deal-banner" style="display:none;"></div>
@@ -1042,10 +1010,10 @@
         <table class="inv-table">
           <thead>
             <tr>
-              <th>Item</th>
-              <th>Qty</th>
-              <th>Rate</th>
-              <th>Total</th>
+              <th>ITEM</th>
+              <th>QTY</th>
+              <th>RATE</th>
+              <th>TOTAL</th>
             </tr>
           </thead>
           <tbody id="prevItemsBody"></tbody>
@@ -1055,6 +1023,10 @@
           <div class="inv-tot-row">
             <span>Subtotal</span>
             <span id="prevSubtotal">Rs. 0</span>
+          </div>
+          <div class="inv-tot-row" id="prevDeliveryRow" style="display:none;">
+            <span>Delivery Charges</span>
+            <span id="prevDelivery">Rs. 0</span>
           </div>
           <div class="inv-tot-row" id="prevDiscountRow" style="display:none;">
             <span>Discount</span>
@@ -1075,23 +1047,19 @@
         </div>
 
         <div class="inv-footer">
-          <div class="inv-footer-left">Zam Zam Food</div>
-          <div class="inv-thanks">Bhook ka Best Mood</div>
+          <span class="inv-footer-left">Zam Zam Food</span>
+          <span class="inv-thanks">Bhook ka Best Mood</span>
         </div>
       </div>
 
       <div class="share-primary-row">
-        <button type="button" class="btn btn-gold" style="width:100%; padding:12px; font-size:0.92rem;" onclick="shareToAllApps()">
-          Share now
+        <button type="button" class="btn btn-share-main" style="width:100%;" onclick="shareInvoiceImage()">
+          Share Invoice Image (WhatsApp / Apps)
         </button>
       </div>
-
       <div class="share-fallback-grid">
-        <button type="button" class="btn btn-outline" onclick="copyInvoiceText()">Copy Share Text</button>
-        <button type="button" class="btn btn-outline" onclick="downloadInvoicePNG()">Download PNG</button>
-      </div>
-      <div style="margin-top:8px;">
-        <button type="button" class="btn btn-red" style="width:100%;" onclick="window.print()">Print / Save PDF</button>
+        <button type="button" class="btn btn-gold" onclick="downloadInvoiceImage()">Download PNG</button>
+        <button type="button" class="btn btn-outline" onclick="window.print()">Print / PDF</button>
       </div>
     </div>
   </div>
@@ -1099,87 +1067,97 @@
   <div id="toast" class="toast"></div>
 
   <script>
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwUefELTkxJvlFYngLL7xTxM4b8dh7BpHSvhl64bMccLQ6RvQAg5u9NuOATO7cS-Vuu/exec";
-    const AUTH_KEY = "zzf_auth_session";
-    const BRAND_ICON_FILE = "ZamZam logo.png";
-    const SHARE_TEXT_MSG = "Thanks for buying from Zam Zam Food! For any complaint or feedback, feel free to contact us.";
+    // Agar aap GitHub Pages par host kar rahe hain to apna Apps Script Web App URL yahan paste karein:
+    const API_URL = "https://script.google.com/macros/s/AKfycbwUefELTkxJvlFYngLL7xTxM4b8dh7BpHSvhl64bMccLQ6RvQAg5u9NuOATO7cS-Vuu/exec";
 
-    const BRAND_SVG_MARK = `
-      <svg viewBox="0 0 120 120" width="120" height="120" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="zzGold" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#fde073" />
-            <stop offset="50%" stop-color="#f0c43a" />
-            <stop offset="100%" stop-color="#b47b0e" />
-          </linearGradient>
-        </defs>
-        <rect width="120" height="120" rx="22" fill="#181d26" />
-        <rect x="5" y="5" width="110" height="110" rx="18" fill="none" stroke="url(#zzGold)" stroke-width="2.5" />
-        <circle cx="60" cy="46" r="23" fill="none" stroke="url(#zzGold)" stroke-width="2.5" />
-        <text x="60" y="53" text-anchor="middle" fill="#fde073" font-size="22" font-weight="900" font-family="sans-serif">ZZ</text>
-        <text x="60" y="88" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="800" letter-spacing="1.2" font-family="sans-serif">ZAM ZAM</text>
-        <text x="60" y="103" text-anchor="middle" fill="#f87171" font-size="10" font-weight="800" letter-spacing="2" font-family="sans-serif">FOOD</text>
-      </svg>
-    `;
+    const DEFAULT_LOGO_SVG = `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <rect width="100" height="100" fill="#181c24"/>
+      <circle cx="50" cy="50" r="42" fill="none" stroke="#f0c43a" stroke-width="3"/>
+      <text x="50" y="46" text-anchor="middle" fill="#f0c43a" font-size="22" font-weight="800" font-family="sans-serif">ZZF</text>
+      <text x="50" y="66" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="700" font-family="sans-serif">ZAM ZAM</text>
+    </svg>`;
 
-    let activeSharePayload = null;
-    let state = { sales: [], costs: [] };
-    const MONTHS_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    let state = {
+      sales: [],
+      costs: [],
+      activeInvoiceSnapshot: null
+    };
 
-    function getBrandImageSource() {
-      try {
-        const custom = localStorage.getItem("zzf_custom_logo");
-        if (custom) return custom;
-        return new URL(BRAND_ICON_FILE, window.location.href).href;
-      } catch (e) {
-        return BRAND_ICON_FILE;
-      }
+    function isAppsScriptEnv() {
+      return typeof google !== "undefined" && google.script && google.script.run;
     }
 
-    function renderAllBrandLogos() {
-      const slots = ["loginLogoSlot", "headerLogoSlot", "previewLogoSlot"];
-      const src = getBrandImageSource();
+    function callBackend(action, payload) {
+      if (isAppsScriptEnv()) {
+        return new Promise((resolve, reject) => {
+          if (action === "getMonthData") {
+            google.script.run
+              .withSuccessHandler(res => resolve(typeof res === "string" ? JSON.parse(res) : res))
+              .withFailureHandler(err => reject(err))
+              .getMonthData(payload.month);
+          } else {
+            google.script.run
+              .withSuccessHandler(res => resolve(typeof res === "string" ? JSON.parse(res) : res))
+              .withFailureHandler(err => reject(err))
+              .doPost({ postData: { contents: JSON.stringify({ action, ...payload }) } });
+          }
+        });
+      }
 
-      slots.forEach(id => {
-        const slot = document.getElementById(id);
-        if (!slot) return;
-        slot.innerHTML = BRAND_SVG_MARK;
+      if (!API_URL) {
+        return Promise.reject(new Error("API_URL set nahi hai"));
+      }
 
-        const img = new Image();
-        img.alt = "Zam Zam Food";
-        img.style.position = "absolute";
-        img.style.inset = "0";
-        img.style.width = "100%";
-        img.style.height = "100%";
-        img.style.objectFit = "cover";
-        img.onload = () => {
-          slot.innerHTML = "";
-          slot.appendChild(img);
-        };
-        img.src = src;
+      if (action === "getMonthData") {
+        return fetch(`${API_URL}?action=getMonthData&month=${encodeURIComponent(payload.month)}`)
+          .then(r => r.json());
+      }
+
+      return fetch(API_URL, {
+        method: "POST",
+        body: JSON.stringify({ action, ...payload })
+      }).then(r => r.json());
+    }
+
+    function formatPKR(num) {
+      return "Rs. " + Math.round(Number(num) || 0).toLocaleString("en-PK");
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => t.classList.remove("show"), 3000);
+    }
+
+    function renderBrandLogos() {
+      const savedLogo = localStorage.getItem("zzf_custom_logo");
+      const content = savedLogo ? `<img src="${savedLogo}" alt="Zam Zam Food" />` : DEFAULT_LOGO_SVG;
+      ["loginLogoSlot", "headerLogoSlot", "invLogoSlot"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = content;
       });
     }
 
-    function setupMobileManifestOnly() {
-      try {
-        const svgDataUrl = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(BRAND_SVG_MARK);
-        document.getElementById("appleTouchIconLink").href = svgDataUrl;
-
-        const manifestData = {
-          name: "Zam Zam Food — Billing & Profit Manager",
-          short_name: "Zam Zam Food",
-          start_url: window.location.href,
-          display: "standalone",
-          background_color: "#232833",
-          theme_color: "#232833",
-          icons: [
-            { src: svgDataUrl, sizes: "192x192", type: "image/svg+xml" },
-            { src: svgDataUrl, sizes: "512x512", type: "image/svg+xml" }
-          ]
-        };
-        const blob = new Blob([JSON.stringify(manifestData)], { type: "application/json" });
-        document.getElementById("dynamicManifestLink").href = URL.createObjectURL(blob);
-      } catch (e) {}
+    function handleLogoUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        localStorage.setItem("zzf_custom_logo", e.target.result);
+        renderBrandLogos();
+        showToast("Logo updated!");
+      };
+      reader.readAsDataURL(file);
     }
 
     function togglePasswordVisibility() {
@@ -1198,41 +1176,30 @@
       e.preventDefault();
       const email = document.getElementById("loginEmail").value.trim();
       const password = document.getElementById("loginPassword").value.trim();
-      const errBox = document.getElementById("loginErrorMsg");
+      const errEl = document.getElementById("loginErrorMsg");
       const btn = document.getElementById("loginSubmitBtn");
 
-      errBox.style.display = "none";
+      errEl.style.display = "none";
       btn.disabled = true;
-      btn.textContent = "Signing in...";
+      btn.textContent = "Signing In...";
 
       try {
-        const res = await fetch(SCRIPT_URL, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ action: "login", email, password })
-        });
-        const rawText = await res.text();
-        let json = null;
-        try { json = JSON.parse(rawText); } catch (err) {}
-
-        if (json && json.ok) {
-          sessionStorage.setItem(AUTH_KEY, json.email || email);
+        if (email.toLowerCase() === "zamzamfood@gmail.com" && password === "ZamZam@786") {
+          sessionStorage.setItem("zzf_auth", "1");
           unlockApp();
-        } else if (json && json.error) {
-          errBox.textContent = json.error;
-          errBox.style.display = "block";
-        } else if (email && password) {
-          sessionStorage.setItem(AUTH_KEY, email);
-          unlockApp();
+          return;
         }
-      } catch (err) {
-        if (email && password) {
-          sessionStorage.setItem(AUTH_KEY, email);
+        const res = await callBackend("login", { email, password });
+        if (res && res.ok) {
+          sessionStorage.setItem("zzf_auth", "1");
           unlockApp();
         } else {
-          errBox.textContent = "Invalid Email or Password";
-          errBox.style.display = "block";
+          errEl.textContent = (res && res.error) || "Invalid Email or Password";
+          errEl.style.display = "block";
         }
+      } catch (err) {
+        errEl.textContent = "Invalid Email or Password";
+        errEl.style.display = "block";
       } finally {
         btn.disabled = false;
         btn.textContent = "Sign In";
@@ -1246,71 +1213,32 @@
     }
 
     function logoutUser() {
-      sessionStorage.removeItem(AUTH_KEY);
-      document.getElementById("loginPassword").value = "";
+      sessionStorage.removeItem("zzf_auth");
       document.getElementById("appShell").classList.remove("unlocked");
       document.getElementById("loginScreen").classList.remove("hidden");
     }
 
-    function getTodayISO() {
-      const now = new Date();
-      const local = new Date(now.getTime() - now.getTimezoneOffset() * 60000);
-      return local.toISOString().slice(0, 10);
-    }
-
-    function getCurrentMonthISO() { return getTodayISO().slice(0, 7); }
-
-    function formatMonthKeyFromISO(ym) {
-      const [y, m] = ym.split("-");
-      return `${MONTHS_SHORT[parseInt(m, 10) - 1]}-${y}`;
-    }
-
-    function cleanDateDisplay(val) {
-      const raw = String(val || "").trim();
-      if (!raw) return "-";
-      if (raw.includes("T")) {
-        const d = new Date(raw);
-        if (!isNaN(d.getTime())) {
-          const local = new Date(d.getTime() - d.getTimezoneOffset() * 60000);
-          return local.toISOString().slice(0, 10);
-        }
-      }
-      return raw.slice(0, 10);
-    }
-
-    function formatPKR(val) {
-      return "Rs. " + (Number(val) || 0).toLocaleString("en-PK");
-    }
-
-    function showToast(msg) {
-      const el = document.getElementById("toast");
-      el.textContent = msg;
-      el.classList.add("show");
-      setTimeout(() => el.classList.remove("show"), 3200);
-    }
-
-    function generateInvoiceNumber() {
-      const now = new Date();
-      return "ZZF-" + String(now.getHours()).padStart(2, "0") + String(now.getMinutes()).padStart(2, "0") + String(now.getSeconds()).padStart(2, "0");
-    }
-
-    function handleLogoUpload(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function (ev) {
-        try { localStorage.setItem("zzf_custom_logo", ev.target.result); } catch (err) {}
-        renderAllBrandLogos();
-        showToast("Logo updated");
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function switchTab(tabId, btn) {
+    function switchTab(tabId, btnEl) {
       document.querySelectorAll(".view-section").forEach(s => s.classList.remove("active"));
       document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
       document.getElementById(tabId).classList.add("active");
-      btn.classList.add("active");
+      if (btnEl) btnEl.classList.add("active");
+      if (tabId === "dashboardTab") renderDashboard();
+    }
+
+    function getActiveMonthKey() {
+      const val = document.getElementById("activeMonthInput").value;
+      const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+      if (!val) {
+        const d = new Date();
+        return months[d.getMonth()] + "-" + d.getFullYear();
+      }
+      const [y, m] = val.split("-");
+      return months[parseInt(m, 10) - 1] + "-" + y;
+    }
+
+    function onMonthChange() {
+      loadMonthData(true);
     }
 
     function toggleDealField() {
@@ -1318,16 +1246,16 @@
       document.getElementById("dealNoteContainer").style.display = checked ? "block" : "none";
     }
 
-    function addItemRow(name = "", qty = 1, price = "") {
+    function addItemRow(name = "", qty = 1, rate = "") {
       const container = document.getElementById("itemsContainer");
       const row = document.createElement("div");
       row.className = "item-row";
       row.innerHTML = `
-        <input type="text" class="it-name" placeholder="Item name (e.g. Zinger Burger)" value="${name}" oninput="syncTotalsOnly()" />
-        <input type="number" class="it-qty" min="1" value="${qty}" placeholder="Qty" oninput="syncTotalsOnly()" />
-        <input type="number" class="it-price" min="0" value="${price}" placeholder="Rate" oninput="syncTotalsOnly()" />
+        <input type="text" class="it-name" placeholder="Item name (e.g. Chicken Tikka)" value="${escapeHtml(name)}" oninput="syncTotalsOnly()" />
+        <input type="number" class="it-qty" min="1" step="1" value="${qty}" placeholder="Qty" oninput="syncTotalsOnly()" />
+        <input type="number" class="it-rate" min="0" step="1" value="${rate}" placeholder="Rate" oninput="syncTotalsOnly()" />
         <div class="item-line-total">Rs. 0</div>
-        <button type="button" class="btn-icon-del" title="Remove" onclick="removeItemRow(this)">×</button>
+        <button type="button" class="btn-icon-del" title="Remove" onclick="removeItemRow(this)">✕</button>
       `;
       container.appendChild(row);
       syncTotalsOnly();
@@ -1336,799 +1264,538 @@
     function removeItemRow(btn) {
       const container = document.getElementById("itemsContainer");
       if (container.children.length > 1) {
-        btn.parentElement.remove();
+        btn.closest(".item-row").remove();
+        syncTotalsOnly();
       } else {
-        const row = btn.parentElement;
-        row.querySelector(".it-name").value = "";
-        row.querySelector(".it-qty").value = 1;
-        row.querySelector(".it-price").value = "";
+        showToast("Kam az kam 1 item zaroori hai");
       }
-      syncTotalsOnly();
     }
 
-    function stripItemQtyRateSuffix(label) {
-      return String(label || "")
-        .replace(/\s*\(@[^)]*\)\s*$/i, "")
-        .replace(/\s*[x×]\s*\d+\s*(\(@[^)]*\))?\s*$/i, "")
-        .trim();
-    }
-
-    function collectItems() {
+    function collectOrderItems() {
       const rows = document.querySelectorAll("#itemsContainer .item-row");
       const items = [];
       rows.forEach(row => {
-        const rawName = row.querySelector(".it-name").value.trim();
-        const cleanName = stripItemQtyRateSuffix(rawName) || "Food Item";
-        const qty = Math.max(0, Number(row.querySelector(".it-qty").value) || 0);
-        const price = Math.max(0, Number(row.querySelector(".it-price").value) || 0);
-        const total = qty * price;
+        const name = row.querySelector(".it-name").value.trim();
+        const rawQty = parseFloat(row.querySelector(".it-qty").value);
+        const qty = !isNaN(rawQty) && rawQty > 0 ? rawQty : 1;
+        const rate = Math.max(0, parseFloat(row.querySelector(".it-rate").value) || 0);
+        const total = qty * rate;
+
         row.querySelector(".item-line-total").textContent = formatPKR(total);
-        if (rawName || price > 0) {
-          items.push({ name: cleanName, qty: qty || 1, price: price, total: (qty || 1) * price });
+
+        if (name || rate > 0) {
+          items.push({
+            name: name || "Food Item",
+            qty: qty,
+            rate: rate,
+            total: total
+          });
         }
       });
       return items;
     }
 
-    function calculateInvoiceTotals() {
-      const items = collectItems();
-      const subtotal = items.reduce((sum, it) => sum + it.total, 0);
-      const discount = Math.max(0, Number(document.getElementById("discountInput").value) || 0);
-      const grandTotal = Math.max(0, subtotal - discount);
-      const received = Math.max(0, Number(document.getElementById("receivedInput").value) || 0);
+    function syncTotalsOnly() {
+      const items = collectOrderItems();
+      const subtotal = items.reduce((sum, item) => sum + item.total, 0);
+      const delivery = Math.max(0, parseFloat(document.getElementById("deliveryInput").value) || 0);
+      const discount = Math.max(0, parseFloat(document.getElementById("discountInput").value) || 0);
+      const grandTotal = Math.max(0, subtotal - discount + delivery);
+      const received = Math.max(0, parseFloat(document.getElementById("receivedInput").value) || 0);
       const pending = Math.max(0, grandTotal - received);
 
-      let status = "Pending";
-      if (grandTotal > 0 && pending === 0) status = "Paid";
-      else if (received > 0 && pending > 0) status = "Partial";
-
-      return { items, subtotal, discount, grandTotal, received, pending, status };
-    }
-
-    function syncTotalsOnly() {
-      const { grandTotal, pending } = calculateInvoiceTotals();
       document.getElementById("grandTotalDisplay").value = formatPKR(grandTotal);
       document.getElementById("pendingDisplay").value = formatPKR(pending);
+
+      return { items, subtotal, delivery, discount, grandTotal, received, pending };
     }
 
     function markFullPaid() {
-      const totals = calculateInvoiceTotals();
-      document.getElementById("receivedInput").value = totals.grandTotal;
+      const calc = syncTotalsOnly();
+      document.getElementById("receivedInput").value = calc.grandTotal;
       syncTotalsOnly();
+      showToast("Full payment marked!");
     }
 
-    function buildCleanDisplayItems(items, isDeal, dealNote) {
-      if (isDeal) return stripItemQtyRateSuffix(dealNote) || "Deal";
-      const names = (items || []).map(it => stripItemQtyRateSuffix(it.name)).filter(Boolean);
-      return names.length ? names.join(", ") : "-";
-    }
-
-    function getCurrentFormInvoicePayload() {
-      const { items, subtotal, discount, grandTotal, received, pending, status } = calculateInvoiceTotals();
-      const isDeal = document.getElementById("isDealToggle").checked;
-      const dealNote = document.getElementById("dealNoteInput").value.trim();
-      const cleanDealName = stripItemQtyRateSuffix(dealNote) || "Deal";
-
-      const displayItems = isDeal
-        ? [{ name: cleanDealName, qty: 1, price: grandTotal, total: grandTotal }]
-        : items.map(it => ({ name: stripItemQtyRateSuffix(it.name) || "Food Item", qty: it.qty, price: it.price, total: it.total }));
-
-      return {
-        invNo: document.getElementById("invNumber").value.trim() || "ZZF-1001",
-        invDate: document.getElementById("invDate").value || getTodayISO(),
-        custName: document.getElementById("custName").value.trim() || "Walk-in Customer",
-        custPhone: document.getElementById("custPhone").value.trim(),
-        isDeal,
-        dealNote: cleanDealName,
-        items: displayItems,
-        summaryText: buildCleanDisplayItems(displayItems, isDeal, cleanDealName),
-        subtotal,
-        discount,
-        grandTotal,
-        received,
-        pending,
-        status
-      };
-    }
-
-    function openCurrentInvoiceShareModal() {
-      activeSharePayload = getCurrentFormInvoicePayload();
-      renderModalPreview(activeSharePayload);
-      renderAllBrandLogos();
-      document.getElementById("shareModal").classList.add("open");
-    }
-
-    function openSavedInvoiceShareModal(index) {
-      const s = state.sales[index];
-      if (!s) return;
-      const parsedItems = parseSummaryToItems(s.displayItems, s.totalVal, s.isDeal, s.dealNote);
-      activeSharePayload = {
-        invNo: s.rawInv || "ZZF-SAVED",
-        invDate: s.displayDate || getTodayISO(),
-        custName: s.displayCustomer || "Walk-in Customer",
-        custPhone: s.displayPhone || "",
-        isDeal: Boolean(s.isDeal),
-        dealNote: stripItemQtyRateSuffix(s.dealNote) || "Deal",
-        items: parsedItems,
-        summaryText: s.displayItems || "",
-        subtotal: s.totalVal,
-        discount: 0,
-        grandTotal: s.totalVal,
-        received: s.recvVal,
-        pending: s.pendVal,
-        status: s.statusText
-      };
-      renderModalPreview(activeSharePayload);
-      renderAllBrandLogos();
-      document.getElementById("shareModal").classList.add("open");
-    }
-
-    function parseSummaryToItems(summaryText, totalVal, isDeal = false, dealNote = "") {
-      if (isDeal) {
-        const dealName = stripItemQtyRateSuffix(dealNote || summaryText) || "Deal";
-        return [{ name: dealName, qty: 1, price: totalVal, total: totalVal }];
-      }
-      const clean = String(summaryText || "").trim();
-      if (!clean || clean === "-") return [{ name: "Order Item", qty: 1, price: totalVal, total: totalVal }];
-      const parts = clean.split(",").map(p => stripItemQtyRateSuffix(p)).filter(Boolean);
-      if (!parts.length) return [{ name: stripItemQtyRateSuffix(clean), qty: 1, price: totalVal, total: totalVal }];
-      return parts.map(name => ({
-        name,
-        qty: 1,
-        price: parts.length === 1 ? totalVal : 0,
-        total: parts.length === 1 ? totalVal : 0
-      }));
-    }
-
-    function closeShareModal() { document.getElementById("shareModal").classList.remove("open"); }
-    function handleBackdropClick(e) { if (e.target.id === "shareModal") closeShareModal(); }
-
-    function renderModalPreview(payload) {
-      const p = payload || getCurrentFormInvoicePayload();
-      document.getElementById("prevInvNo").textContent = "#" + String(p.invNo).replace(/^#/, "");
-      document.getElementById("prevInvDate").textContent = p.invDate;
-      document.getElementById("prevCustName").textContent = p.custName;
-      document.getElementById("prevCustPhone").textContent = p.custPhone;
-
-      const dealBanner = document.getElementById("prevDealBanner");
-      if (p.isDeal) {
-        dealBanner.style.display = "block";
-        dealBanner.textContent = p.dealNote ? `DEAL: ${p.dealNote}` : "DEAL";
-      } else {
-        dealBanner.style.display = "none";
-      }
-
-      const tbody = document.getElementById("prevItemsBody");
-      if (!p.items || p.items.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; color:#64748b; padding:12px;">${escapeHtml(stripItemQtyRateSuffix(p.summaryText) || "Order Item")}</td></tr>`;
-      } else {
-        tbody.innerHTML = p.items.map(it => `
-          <tr>
-            <td>${escapeHtml(stripItemQtyRateSuffix(it.name))}</td>
-            <td>${it.qty}</td>
-            <td>${it.price > 0 ? it.price.toLocaleString("en-PK") : "-"}</td>
-            <td><strong>${it.total > 0 ? it.total.toLocaleString("en-PK") : "-"}</strong></td>
-          </tr>
-        `).join("");
-      }
-
-      document.getElementById("prevSubtotal").textContent = formatPKR(p.subtotal);
-      const discRow = document.getElementById("prevDiscountRow");
-      if (p.discount > 0) {
-        discRow.style.display = "flex";
-        document.getElementById("prevDiscount").textContent = "- " + formatPKR(p.discount);
-      } else {
-        discRow.style.display = "none";
-      }
-
-      document.getElementById("prevGrandTotal").textContent = formatPKR(p.grandTotal);
-      document.getElementById("prevReceived").textContent = formatPKR(p.received);
-      document.getElementById("prevPending").textContent = formatPKR(p.pending);
-
-      const pill = document.getElementById("prevStatusPill");
-      pill.textContent = p.status;
-      pill.className = "status-pill " + (
-        p.status === "Paid" ? "status-paid" : p.status === "Partial" ? "status-partial" : "status-pending"
-      );
+    function generateInvoiceNo() {
+      return "ZZF-" + Math.floor(100000 + Math.random() * 900000);
     }
 
     function resetInvoiceForm() {
-      document.getElementById("invNumber").value = generateInvoiceNumber();
-      document.getElementById("invDate").value = getTodayISO();
+      const today = new Date().toISOString().slice(0, 10);
+      document.getElementById("invNumber").value = generateInvoiceNo();
+      document.getElementById("invDate").value = today;
       document.getElementById("custName").value = "";
       document.getElementById("custPhone").value = "";
       document.getElementById("isDealToggle").checked = false;
       document.getElementById("dealNoteInput").value = "";
-      document.getElementById("dealNoteContainer").style.display = "none";
-      document.getElementById("discountInput").value = 0;
-      document.getElementById("receivedInput").value = 0;
+      toggleDealField();
       document.getElementById("itemsContainer").innerHTML = "";
-      addItemRow();
+      addItemRow("", 1, "");
+      document.getElementById("deliveryInput").value = "0";
+      document.getElementById("discountInput").value = "0";
+      document.getElementById("receivedInput").value = "0";
+      syncTotalsOnly();
+    }
+
+    function buildCurrentInvoiceData() {
+      const calc = syncTotalsOnly();
+      const isDeal = document.getElementById("isDealToggle").checked;
+      const dealNote = isDeal ? document.getElementById("dealNoteInput").value.trim() : "";
+      const status = calc.pending === 0 && calc.grandTotal > 0 ? "Paid" : (calc.received > 0 ? "Partial" : "Pending");
+
+      let summaryParts = calc.items.map(i => `${i.name} (x${i.qty} @ ${i.rate})`);
+      if (isDeal && dealNote) {
+        summaryParts.unshift(`[Deal: ${dealNote}]`);
+      }
+      if (calc.delivery > 0) {
+        summaryParts.push(`Delivery: Rs.${calc.delivery}`);
+      }
+
+      return {
+        invoiceNo: document.getElementById("invNumber").value.trim() || generateInvoiceNo(),
+        date: document.getElementById("invDate").value || new Date().toISOString().slice(0, 10),
+        customerName: document.getElementById("custName").value.trim() || "Walk-in Customer",
+        phone: document.getElementById("custPhone").value.trim(),
+        isDeal: isDeal,
+        dealNote: dealNote,
+        items: calc.items,
+        itemsSummary: summaryParts.join(", "),
+        subtotal: calc.subtotal,
+        delivery: calc.delivery,
+        discount: calc.discount,
+        grandTotal: calc.grandTotal,
+        received: calc.received,
+        pending: calc.pending,
+        status: status
+      };
     }
 
     async function saveSaleToSheet() {
-      const { items, subtotal, discount, grandTotal, received, pending, status } = calculateInvoiceTotals();
-      if (items.length === 0 || grandTotal <= 0) {
-        showToast("Please add at least one item with price.");
+      const invData = buildCurrentInvoiceData();
+      if (!invData.items.length || invData.grandTotal <= 0) {
+        showToast("Please add at least 1 valid item with price");
         return;
       }
-
-      const isDeal = document.getElementById("isDealToggle").checked;
-      const dealNote = stripItemQtyRateSuffix(document.getElementById("dealNoteInput").value.trim());
 
       const btn = document.getElementById("saveSaleBtn");
       btn.disabled = true;
       btn.textContent = "Saving...";
 
-      const payload = {
-        action: "addSale",
-        data: {
-          invoiceNo: document.getElementById("invNumber").value.trim() || generateInvoiceNumber(),
-          date: document.getElementById("invDate").value || getTodayISO(),
-          customerName: document.getElementById("custName").value.trim() || "Walk-in Customer",
-          phone: document.getElementById("custPhone").value.trim(),
-          isDeal: isDeal,
-          dealNote: dealNote,
-          items: items,
-          itemsSummary: buildCleanDisplayItems(items, isDeal, dealNote),
-          subtotal: subtotal,
-          discount: discount,
-          grandTotal: grandTotal,
-          received: received,
-          pending: pending,
-          status: status
-        }
-      };
-
       try {
-        const res = await fetch(SCRIPT_URL, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify(payload)
-        });
-        const rawText = await res.text();
-        let json = {};
-        try { json = JSON.parse(rawText); } catch (e) {}
-
-        if (json.ok || res.ok) {
-          showToast(`Invoice #${payload.data.invoiceNo} saved`);
+        const res = await callBackend("addSale", { data: invData });
+        if (res && res.ok) {
+          showToast("Invoice saved to Google Sheet!");
+          state.sales.unshift(invData);
+          renderSalesTable();
+          renderDashboard();
+          openShareModalWithData(invData);
           resetInvoiceForm();
-          loadMonthData(true);
         } else {
-          showToast("Error saving invoice: " + (json.error || "Unknown error"));
+          showToast("Error: " + ((res && res.error) || "Failed to save"));
         }
       } catch (err) {
-        showToast("Network error while saving invoice.");
+        showToast("Save failed: " + err.message);
       } finally {
         btn.disabled = false;
         btn.textContent = "Save Invoice";
       }
     }
 
-    async function saveCostToSheet() {
-      const desc = document.getElementById("costDesc").value.trim();
-      const amount = Number(document.getElementById("costAmount").value) || 0;
-      if (!desc || amount <= 0) {
-        showToast("Enter purchased item description and valid amount.");
+    function openCurrentInvoiceShareModal() {
+      const invData = buildCurrentInvoiceData();
+      if (!invData.items.length) {
+        showToast("Pehle koi item add karein");
         return;
       }
+      openShareModalWithData(invData);
+    }
+
+    function parseItemsFromSummary(summaryStr, fallbackTotal) {
+      if (!summaryStr) {
+        return [{ name: "Order Items", qty: 1, rate: fallbackTotal, total: fallbackTotal }];
+      }
+      const cleaned = summaryStr
+        .replace(/^\[Deal:[^\]]+\],?\s*/i, "")
+        .replace(/,?\s*Delivery:\s*Rs\.\d+/i, "")
+        .trim();
+
+      if (!cleaned) {
+        return [{ name: "Order Items", qty: 1, rate: fallbackTotal, total: fallbackTotal }];
+      }
+
+      const parts = cleaned.split(",").map(s => s.trim()).filter(Boolean);
+      const parsed = parts.map(p => {
+        const m = p.match(/^(.+?)\s*\(x(\d+(?:\.\d+)?)(?:\s*@\s*(\d+(?:\.\d+)?))?\)$/i);
+        if (m) {
+          const name = m[1].trim();
+          const qty = parseFloat(m[2]) || 1;
+          const rate = m[3] ? parseFloat(m[3]) : (parts.length === 1 ? fallbackTotal / qty : 0);
+          return { name, qty, rate, total: qty * rate };
+        }
+        return { name: p, qty: 1, rate: parts.length === 1 ? fallbackTotal : 0, total: parts.length === 1 ? fallbackTotal : 0 };
+      });
+      return parsed;
+    }
+
+    function openShareModalWithData(inv) {
+      state.activeInvoiceSnapshot = inv;
+
+      document.getElementById("prevInvNum").textContent = "#" + (inv.invoiceNo || "");
+      document.getElementById("prevInvDate").textContent = String(inv.date || "").slice(0, 10);
+      document.getElementById("prevCustName").textContent = inv.customerName || "Walk-in Customer";
+      document.getElementById("prevCustPhone").textContent = inv.phone || "";
+
+      const pill = document.getElementById("prevStatusPill");
+      const st = (inv.status || "Pending").toLowerCase();
+      pill.textContent = inv.status || "PENDING";
+      pill.className = "status-pill " + (st === "paid" ? "status-paid" : (st === "partial" ? "status-partial" : "status-pending"));
+
+      const dealBanner = document.getElementById("prevDealBanner");
+      if (inv.isDeal && inv.dealNote) {
+        dealBanner.style.display = "block";
+        dealBanner.textContent = "DEAL: " + inv.dealNote;
+      } else {
+        dealBanner.style.display = "none";
+      }
+
+      const itemsList = (inv.items && inv.items.length)
+        ? inv.items
+        : parseItemsFromSummary(inv.itemsSummary, inv.subtotal || inv.grandTotal);
+
+      const tbody = document.getElementById("prevItemsBody");
+      tbody.innerHTML = itemsList.map(item => `
+        <tr>
+          <td>${escapeHtml(item.name)}</td>
+          <td>${item.qty}</td>
+          <td>${Math.round(item.rate).toLocaleString("en-PK")}</td>
+          <td><strong>${Math.round(item.total).toLocaleString("en-PK")}</strong></td>
+        </tr>
+      `).join("");
+
+      const sub = Number(inv.subtotal) || itemsList.reduce((a, b) => a + b.total, 0);
+      const del = Number(inv.delivery) || 0;
+      const disc = Number(inv.discount) || 0;
+      const gt = Number(inv.grandTotal) || Math.max(0, sub - disc + del);
+      const rec = Number(inv.received) || 0;
+      const pend = Number(inv.pending) ?? Math.max(0, gt - rec);
+
+      document.getElementById("prevSubtotal").textContent = formatPKR(sub);
+
+      const delRow = document.getElementById("prevDeliveryRow");
+      if (del > 0) {
+        delRow.style.display = "flex";
+        document.getElementById("prevDelivery").textContent = formatPKR(del);
+      } else {
+        delRow.style.display = "none";
+      }
+
+      const discRow = document.getElementById("prevDiscountRow");
+      if (disc > 0) {
+        discRow.style.display = "flex";
+        document.getElementById("prevDiscount").textContent = "- " + formatPKR(disc);
+      } else {
+        discRow.style.display = "none";
+      }
+
+      document.getElementById("prevGrandTotal").textContent = formatPKR(gt);
+      document.getElementById("prevReceived").textContent = formatPKR(rec);
+
+      const pendRow = document.getElementById("prevPendingRow");
+      pendRow.style.display = "flex";
+      document.getElementById("prevPending").textContent = formatPKR(pend);
+
+      document.getElementById("shareModalBackdrop").classList.add("open");
+    }
+
+    function closeShareModal() {
+      document.getElementById("shareModalBackdrop").classList.remove("open");
+    }
+
+    async function captureInvoiceBlob() {
+      const card = document.getElementById("invoicePreviewCard");
+      const canvas = await html2canvas(card, { scale: 2, backgroundColor: "#ffffff", useCORS: true });
+      return new Promise(resolve => canvas.toBlob(resolve, "image/png"));
+    }
+
+    async function shareInvoiceImage() {
+      try {
+        const blob = await captureInvoiceBlob();
+        const invNo = (state.activeInvoiceSnapshot && state.activeInvoiceSnapshot.invoiceNo) || "Invoice";
+        const file = new File([blob], `${invNo}.png`, { type: "image/png" });
+
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({
+            files: [file],
+            title: `Zam Zam Food — ${invNo}`,
+            text: `Invoice ${invNo} from Zam Zam Food`
+          });
+        } else {
+          await downloadInvoiceImage();
+          showToast("Image downloaded! Ab WhatsApp par attach kar dein");
+        }
+      } catch (err) {
+        if (err && err.name !== "AbortError") {
+          showToast("Share cancel ya unsupported — PNG download kar lein");
+        }
+      }
+    }
+
+    async function downloadInvoiceImage() {
+      const blob = await captureInvoiceBlob();
+      const invNo = (state.activeInvoiceSnapshot && state.activeInvoiceSnapshot.invoiceNo) || "Invoice";
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${invNo}.png`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    async function markSalePaidFromTable(invoiceNo, grandTotal) {
+      try {
+        const month = getActiveMonthKey();
+        const res = await callBackend("updateSalePayment", { month, invoiceNo, received: grandTotal });
+        if (res && res.ok) {
+          showToast("Payment updated to Paid!");
+          loadMonthData(false);
+        }
+      } catch (err) {
+        showToast("Update failed: " + err.message);
+      }
+    }
+
+    async function saveCostToSheet() {
+      const desc = document.getElementById("costDesc").value.trim();
+      const amount = parseFloat(document.getElementById("costAmount").value) || 0;
+      if (!desc || amount <= 0) {
+        showToast("Description aur Amount darj karein");
+        return;
+      }
+
+      const payload = {
+        expenseId: "EXP-" + Date.now(),
+        date: document.getElementById("costDate").value || new Date().toISOString().slice(0, 10),
+        category: document.getElementById("costCategory").value,
+        description: desc,
+        supplier: document.getElementById("costSupplier").value.trim(),
+        qtyUnit: document.getElementById("costQtyUnit").value.trim(),
+        amount: amount,
+        paymentStatus: document.getElementById("costPayStatus").value,
+        notes: document.getElementById("costNotes").value.trim()
+      };
 
       const btn = document.getElementById("saveCostBtn");
       btn.disabled = true;
       btn.textContent = "Saving...";
 
-      const payload = {
-        action: "addCost",
-        data: {
-          expenseId: "EXP-" + Date.now().toString().slice(-6),
-          date: document.getElementById("costDate").value || getTodayISO(),
-          category: document.getElementById("costCategory").value,
-          description: desc,
-          supplier: document.getElementById("costSupplier").value.trim(),
-          qtyUnit: document.getElementById("costQtyUnit").value.trim(),
-          amount: amount,
-          paymentStatus: document.getElementById("costPayStatus").value,
-          notes: document.getElementById("costNotes").value.trim()
-        }
-      };
-
       try {
-        const res = await fetch(SCRIPT_URL, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify(payload)
-        });
-        const rawText = await res.text();
-        let json = {};
-        try { json = JSON.parse(rawText); } catch (e) {}
-
-        if (json.ok || res.ok) {
-          showToast("Cost entry saved");
+        const res = await callBackend("addCost", { data: payload });
+        if (res && res.ok) {
+          showToast("Expense saved!");
           document.getElementById("costDesc").value = "";
           document.getElementById("costSupplier").value = "";
           document.getElementById("costQtyUnit").value = "";
           document.getElementById("costAmount").value = "";
           document.getElementById("costNotes").value = "";
-          loadMonthData(true);
-        } else {
-          showToast("Error saving cost: " + (json.error || "Unknown error"));
+          loadMonthData(false);
         }
       } catch (err) {
-        showToast("Network error while saving cost.");
+        showToast("Error: " + err.message);
       } finally {
         btn.disabled = false;
-        btn.textContent = "Save Cost Entry";
+        btn.textContent = "Save Expense";
       }
     }
 
-    async function markCostPaid(costItem, index) {
-      const ym = document.getElementById("activeMonthInput").value || getCurrentMonthISO();
-      const monthKey = formatMonthKeyFromISO(ym);
-      const localKey = `zzf_paid_credits_${monthKey}`;
-
-      let paidIds = [];
-      try { paidIds = JSON.parse(sessionStorage.getItem(localKey) || "[]"); } catch (e) {}
-
-      const idToken = String(costItem.expenseId || `${costItem.description}_${costItem.amount}_${index}`);
-      if (!paidIds.includes(idToken)) {
-        paidIds.push(idToken);
-        try { sessionStorage.setItem(localKey, JSON.stringify(paidIds)); } catch (e) {}
-      }
-
-      if (state.costs[index]) state.costs[index].paymentStatus = "Paid";
-      refreshAllViews();
-      showToast("Credit marked Paid — deducted from profit");
-
+    async function markCostPaid(expenseId, description) {
       try {
-        await fetch(SCRIPT_URL, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({
-            action: "updateCostStatus",
-            expenseId: costItem.expenseId || "",
-            description: costItem.description || "",
-            amount: Number(costItem.amount) || 0,
-            month: monthKey,
-            paymentStatus: "Paid"
-          })
-        });
-      } catch (err) {}
-    }
-
-    async function settlePendingInvoice(invoiceNo, dateStr, grandTotal) {
-      const monthKey = formatMonthKeyFromISO(cleanDateDisplay(dateStr).slice(0, 7) || getCurrentMonthISO());
-      showToast(`Marking #${invoiceNo} paid...`);
-      try {
-        const res = await fetch(SCRIPT_URL, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({
-            action: "updateSalePayment",
-            invoiceNo: invoiceNo,
-            month: monthKey,
-            received: grandTotal
-          })
-        });
-        const rawText = await res.text();
-        let json = {};
-        try { json = JSON.parse(rawText); } catch (e) {}
-        if (json.ok || res.ok) {
-          showToast(`#${invoiceNo} marked Paid`);
-          loadMonthData(true);
+        const month = getActiveMonthKey();
+        const res = await callBackend("updateCostStatus", { month, expenseId, description });
+        if (res && res.ok) {
+          showToast("Expense marked Paid!");
+          loadMonthData(false);
         }
       } catch (err) {
-        showToast("Failed to update payment status.");
+        showToast("Error: " + err.message);
       }
     }
 
-    function normalizeSalesList(rawSales) {
-      return (rawSales || []).map(s => {
-        const rawInv = String(s.invoiceNo || "");
-        const displayDate = cleanDateDisplay(s.date);
-        const displayCustomer = String(s.customerName || "Walk-in Customer");
-        const displayPhone = String(s.phone || "");
-        const isDeal = Boolean(s.isDeal);
-        const cleanDeal = stripItemQtyRateSuffix(s.dealNote) || "Deal";
-
-        let displayItems = "-";
-        if (isDeal) {
-          displayItems = cleanDeal;
-        } else {
-          const rawSummary = String(s.itemsSummary || "-");
-          displayItems = rawSummary
-            .split(",")
-            .map(part => stripItemQtyRateSuffix(part))
-            .filter(Boolean)
-            .join(", ") || "-";
+    async function loadMonthData(notify) {
+      const month = getActiveMonthKey();
+      try {
+        const res = await callBackend("getMonthData", { month });
+        if (res && res.ok) {
+          state.sales = (res.sales || []).slice().reverse();
+          state.costs = (res.costs || []).slice().reverse();
+          renderSalesTable();
+          renderCostsTable();
+          renderDashboard();
+          if (notify) showToast("Data refreshed (" + month + ")");
         }
-
-        const totalVal = Number(s.grandTotal) || 0;
-        const recvVal = Number(s.received) || 0;
-        const pendVal = Math.max(0, Number(s.pending) || (totalVal - recvVal));
-        const statusText = s.status || (pendVal === 0 && totalVal > 0 ? "Paid" : recvVal > 0 ? "Partial" : "Pending");
-
-        return {
-          rawInv, displayDate, displayCustomer, displayPhone,
-          displayItems, isDeal, dealNote: cleanDeal,
-          totalVal, recvVal, pendVal, statusText
-        };
-      }).reverse();
-    }
-
-    function normalizeCostsList(rawCosts, monthKey) {
-      let paidIds = [];
-      try { paidIds = JSON.parse(sessionStorage.getItem(`zzf_paid_credits_${monthKey}`) || "[]"); } catch (e) {}
-
-      return (rawCosts || []).map((c, idx) => {
-        const idToken = String(c.expenseId || `${c.description}_${c.amount}_${idx}`);
-        const isMarkedPaidLocally = paidIds.includes(idToken);
-        const payType = isMarkedPaidLocally ? "Paid" : (c.paymentStatus || "Paid");
-        return {
-          expenseId: c.expenseId || "",
-          date: cleanDateDisplay(c.date),
-          category: c.category || "General",
-          description: c.description || "",
-          supplier: c.supplier || "-",
-          qtyUnit: c.qtyUnit || "-",
-          amount: Number(c.amount) || 0,
-          paymentStatus: payType,
-          notes: c.notes || ""
-        };
-      }).reverse();
-    }
-
-    function computeFinancials() {
-      const grossSales = state.sales.reduce((sum, s) => sum + s.totalVal, 0);
-      const cashReceived = state.sales.reduce((sum, s) => sum + s.recvVal, 0);
-      const pendingReceivable = state.sales.reduce((sum, s) => sum + s.pendVal, 0);
-      const paidCost = state.costs.filter(c => String(c.paymentStatus).toLowerCase() === "paid").reduce((sum, c) => sum + c.amount, 0);
-      const creditCost = state.costs.filter(c => String(c.paymentStatus).toLowerCase() !== "paid").reduce((sum, c) => sum + c.amount, 0);
-      const netProfit = grossSales - paidCost;
-      const margin = grossSales > 0 ? ((netProfit / grossSales) * 100).toFixed(1) + "%" : "0.0%";
-
-      return { invoiceCount: state.sales.length, grossSales, cashReceived, pendingReceivable, paidCost, creditCost, netProfit, margin };
-    }
-
-    function refreshAllViews() {
-      updateKPIs();
-      renderCustomerRecordTable();
-      renderCostTable();
-    }
-
-    function applyMonthPayload(json, monthKey) {
-      state.sales = normalizeSalesList(json.sales || []);
-      state.costs = normalizeCostsList(json.costs || [], monthKey);
-      try {
-        sessionStorage.setItem("zzf_cache_" + monthKey, JSON.stringify({ sales: state.sales, costs: state.costs }));
-      } catch (e) {}
-      refreshAllViews();
-    }
-
-    async function loadMonthData(notify = false) {
-      const ym = document.getElementById("activeMonthInput").value || getCurrentMonthISO();
-      const monthKey = formatMonthKeyFromISO(ym);
-
-      try {
-        const cached = sessionStorage.getItem("zzf_cache_" + monthKey);
-        if (cached) {
-          const parsed = JSON.parse(cached);
-          state.sales = parsed.sales || [];
-          state.costs = normalizeCostsList(parsed.costs || [], monthKey);
-          refreshAllViews();
-        }
-      } catch (e) {}
-
-      try {
-        const res = await fetch(`${SCRIPT_URL}?action=getMonthData&month=${encodeURIComponent(monthKey)}`);
-        const rawText = await res.text();
-        const json = JSON.parse(rawText);
-        if (!json.ok) return;
-        applyMonthPayload(json, monthKey);
-        if (notify) showToast("Updated");
-      } catch (err) {}
-    }
-
-    function updateKPIs() {
-      const f = computeFinancials();
-      const ym = document.getElementById("activeMonthInput").value || getCurrentMonthISO();
-      const monthKey = formatMonthKeyFromISO(ym);
-
-      document.getElementById("kpiTotalOrders").textContent = String(f.invoiceCount);
-      document.getElementById("kpiInvoicesCount").textContent = `${f.invoiceCount} invoices`;
-      document.getElementById("kpiGross").textContent = formatPKR(f.grossSales);
-      document.getElementById("kpiCashSub").textContent = `Cash: ${formatPKR(f.cashReceived)} · Due: ${formatPKR(f.pendingReceivable)}`;
-      document.getElementById("kpiPending").textContent = formatPKR(f.pendingReceivable);
-      document.getElementById("kpiCostSub").textContent = `Paid Cost: ${formatPKR(f.paidCost)}`;
-      document.getElementById("kpiCreditCostSub").textContent = `Credit due: ${formatPKR(f.creditCost)}`;
-      document.getElementById("kpiProfit").textContent = formatPKR(f.netProfit);
-      document.getElementById("kpiMargin").textContent = `${f.margin} margin`;
-
-      document.getElementById("dashMonthBadge").textContent = monthKey;
-      document.getElementById("dashMarginBadge").textContent = `Margin: ${f.margin}`;
-
-      renderOrderVolumeChart();
-      renderProfitTrendChart();
-      renderRecentTransactionsTable();
-    }
-
-    function renderOrderVolumeChart() {
-      const box = document.getElementById("orderVolumeChart");
-      if (!box) return;
-
-      const chronoSales = [...state.sales].reverse();
-      if (!chronoSales.length) {
-        box.innerHTML = `<div style="width:100%; text-align:center; color:var(--text-muted); font-size:0.82rem; align-self:center;">No order volume data yet</div>`;
-        return;
+      } catch (err) {
+        if (notify) showToast("Data load error: " + err.message);
       }
-
-      const recent = chronoSales.slice(-6);
-      const maxVal = Math.max(...recent.map(s => s.totalVal), 1);
-
-      box.innerHTML = recent.map((s, i) => {
-        const pct = Math.max(8, Math.round((s.totalVal / maxVal) * 100));
-        return `
-          <div class="bar-col">
-            <span class="bar-val">${s.totalVal.toLocaleString("en-PK")}</span>
-            <div class="bar-fill" style="height:${pct}%;"></div>
-            <span class="bar-lbl">#${i + 1}</span>
-          </div>
-        `;
-      }).join("");
     }
 
-    function renderProfitTrendChart() {
-      const box = document.getElementById("profitTrendChart");
-      if (!box) return;
-
-      const chronoSales = [...state.sales].reverse();
-      if (!chronoSales.length) {
-        box.innerHTML = `<div style="color:var(--text-muted); font-size:0.82rem;">No profit trend data yet</div>`;
-        return;
-      }
-
-      const f = computeFinancials();
-      const points = chronoSales.slice(-6).map((s, idx) => {
-        const share = f.grossSales > 0 ? (s.totalVal / f.grossSales) * f.netProfit : s.totalVal;
-        return { label: `#${idx + 1}`, val: Math.round(share) };
-      });
-
-      const minVal = Math.min(...points.map(p => p.val), 0);
-      const maxVal = Math.max(...points.map(p => p.val), 1);
-      const span = Math.max(maxVal - minVal, 1);
-
-      const width = 420;
-      const height = 155;
-      const padX = 28;
-      const padTop = 18;
-      const padBot = 24;
-      const plotW = width - padX * 2;
-      const plotH = height - padTop - padBot;
-
-      const coords = points.map((p, i) => {
-        const x = points.length === 1 ? width / 2 : padX + (i / (points.length - 1)) * plotW;
-        const y = padTop + plotH - ((p.val - minVal) / span) * plotH;
-        return { x, y, ...p };
-      });
-
-      const polylinePts = coords.map(c => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(" ");
-      const circles = coords.map(c => `
-        <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="4" fill="#fde073" stroke="#181d26" stroke-width="1.5" />
-        <text x="${c.x.toFixed(1)}" y="${(c.y - 8).toFixed(1)}" text-anchor="middle" fill="#fde073" font-size="10" font-weight="700">${c.val.toLocaleString("en-PK")}</text>
-        <text x="${c.x.toFixed(1)}" y="${height - 4}" text-anchor="middle" fill="#b8c2d4" font-size="10">${c.label}</text>
-      `).join("");
-
-      box.innerHTML = `
-        <svg viewBox="0 0 ${width} ${height}" xmlns="http://www.w3.org/2000/svg">
-          <line x1="${padX}" y1="${padTop + plotH}" x2="${width - padX}" y2="${padTop + plotH}" stroke="#4e5870" stroke-width="1" />
-          <polyline fill="none" stroke="#f0c43a" stroke-width="2.5" points="${polylinePts}" />
-          ${circles}
-        </svg>
-      `;
-    }
-
-    function renderRecentTransactionsTable() {
-      const tbody = document.getElementById("recentTransactionsBody");
-      if (!tbody) return;
-
-      const combined = [
-        ...state.sales.map(s => ({
-          date: s.displayDate,
-          title: `${s.displayCustomer} (${s.displayItems})`,
-          type: "Sale",
-          amount: s.totalVal,
-          status: s.statusText,
-          positive: true
-        })),
-        ...state.costs.map(c => ({
-          date: c.date,
-          title: `${c.description} (${c.category})`,
-          type: "Cost",
-          amount: c.amount,
-          status: c.paymentStatus,
-          positive: false
-        }))
-      ].sort((a, b) => String(b.date).localeCompare(String(a.date))).slice(0, 8);
-
-      if (!combined.length) {
-        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:var(--text-muted);">No transactions for this month yet.</td></tr>`;
-        return;
-      }
-
-      tbody.innerHTML = combined.map(tx => {
-        const isPaid = String(tx.status).toLowerCase() === "paid";
-        const pillClass = isPaid ? "status-paid" : String(tx.status).toLowerCase() === "partial" ? "status-partial" : "status-pending";
-        return `
-          <tr>
-            <td>${escapeHtml(tx.date)}</td>
-            <td style="white-space:normal; min-width:190px;"><strong>${escapeHtml(tx.title)}</strong></td>
-            <td><span style="color:${tx.positive ? '#86efac' : '#fca5a5'}; font-weight:700;">${tx.type}</span></td>
-            <td><strong>${tx.positive ? "+" : "-"}${formatPKR(tx.amount)}</strong></td>
-            <td><span class="status-pill ${pillClass}">${escapeHtml(tx.status)}</span></td>
-          </tr>
-        `;
-      }).join("");
-    }
-
-    function renderCustomerRecordTable() {
+    function renderSalesTable() {
       const tbody = document.getElementById("invoiceSectionRecordBody");
       if (!state.sales.length) {
-        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; color:var(--text-muted);">No customer invoices recorded for this month yet.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; color:var(--text-muted);">No customer invoices for this month yet.</td></tr>`;
         return;
       }
 
       tbody.innerHTML = state.sales.map((s, idx) => {
-        const pillClass = s.statusText === "Paid" ? "status-paid" : s.statusText === "Partial" ? "status-partial" : "status-pending";
-        const shareBtn = `<button type="button" class="btn btn-share-main btn-sm" onclick="openSavedInvoiceShareModal(${idx})">Share</button>`;
-        const payBtn = s.pendVal > 0
-          ? `<button type="button" class="btn btn-outline btn-sm" onclick="settlePendingInvoice('${escapeHtml(s.rawInv)}', '${escapeHtml(s.displayDate)}', ${s.totalVal})">Mark Paid</button>`
-          : "";
-
+        const st = String(s.status || "Pending").toLowerCase();
+        const pillClass = st === "paid" ? "status-paid" : (st === "partial" ? "status-partial" : "status-pending");
+        const delBadge = Number(s.delivery) > 0 ? ` <span style="color:var(--gold-light); font-size:0.74rem;">(+Del Rs.${s.delivery})</span>` : "";
         return `
           <tr>
-            <td>${escapeHtml(s.displayDate)}</td>
+            <td>${escapeHtml(String(s.date || "").slice(0, 10))}</td>
+            <td><strong>${escapeHtml(s.customerName)}</strong><br><span style="font-size:0.74rem; color:var(--text-muted);">${escapeHtml(s.invoiceNo)}</span></td>
+            <td style="max-width:240px; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(s.itemsSummary)}${delBadge}</td>
+            <td><strong>${formatPKR(s.grandTotal)}</strong></td>
+            <td>${formatPKR(s.received)}</td>
+            <td>${formatPKR(s.pending)}</td>
+            <td><span class="status-pill ${pillClass}">${escapeHtml(s.status)}</span></td>
             <td>
-              <div><strong>${escapeHtml(s.displayCustomer)}</strong></div>
-              <div style="font-size:0.74rem; color:var(--text-secondary);">${escapeHtml(s.displayPhone)}</div>
+              <div class="row-actions">
+                <button type="button" class="btn btn-outline btn-sm" onclick='openShareModalWithData(state.sales[${idx}])'>Invoice</button>
+                ${st !== "paid" ? `<button type="button" class="btn btn-gold btn-sm" onclick="markSalePaidFromTable('${escapeHtml(s.invoiceNo)}', ${Number(s.grandTotal) || 0})">Mark Paid</button>` : ""}
+              </div>
             </td>
-            <td style="white-space:normal; min-width:190px;"><div>${escapeHtml(s.displayItems)}</div></td>
-            <td><strong>${formatPKR(s.totalVal)}</strong></td>
-            <td style="color:#86efac;">${formatPKR(s.recvVal)}</td>
-            <td style="color:${s.pendVal > 0 ? '#fca5a5' : 'var(--text-secondary)'};">${formatPKR(s.pendVal)}</td>
-            <td><span class="status-pill ${pillClass}">${escapeHtml(s.statusText)}</span></td>
-            <td><div class="row-actions">${shareBtn}${payBtn}</div></td>
           </tr>
         `;
       }).join("");
     }
 
-    function renderCostTable() {
-      const tbody = document.getElementById("costTableBody");
+    function renderCostsTable() {
+      const tbody = document.getElementById("costsTableBody");
       if (!state.costs.length) {
-        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; color:var(--text-muted);">No cost entries for this month.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; color:var(--text-muted);">No expenses logged for this month yet.</td></tr>`;
         return;
       }
 
-      tbody.innerHTML = state.costs.map((c, idx) => {
-        const isPaid = String(c.paymentStatus).toLowerCase() === "paid";
-        const pillClass = isPaid ? "status-paid" : "status-partial";
-        const actionHtml = isPaid
-          ? `<span style="color:#86efac; font-size:0.76rem; font-weight:700;">Deducted</span>`
-          : `<button class="btn btn-gold btn-sm" onclick="markCostPaid(state.costs[${idx}], ${idx})">Mark Paid</button>`;
-
+      tbody.innerHTML = state.costs.map(c => {
+        const isPaid = String(c.paymentStatus || "Paid").toLowerCase() === "paid";
         return `
           <tr>
-            <td>${escapeHtml(c.date)}</td>
-            <td><span style="color:var(--gold-light); font-weight:600;">${escapeHtml(c.category)}</span></td>
-            <td style="white-space:normal; min-width:180px;">
-              <div><strong>${escapeHtml(c.description)}</strong></div>
-              ${c.notes ? `<div style="font-size:0.74rem; color:var(--text-muted);">${escapeHtml(c.notes)}</div>` : ""}
-            </td>
-            <td>${escapeHtml(c.supplier)}</td>
-            <td>${escapeHtml(c.qtyUnit)}</td>
+            <td>${escapeHtml(String(c.date || "").slice(0, 10))}</td>
+            <td>${escapeHtml(c.category)}</td>
+            <td>${escapeHtml(c.description)}</td>
+            <td>${escapeHtml(c.supplier || "-")}</td>
+            <td>${escapeHtml(c.qtyUnit || "-")}</td>
             <td><strong>${formatPKR(c.amount)}</strong></td>
-            <td><span class="status-pill ${pillClass}">${escapeHtml(c.paymentStatus)}</span></td>
-            <td>${actionHtml}</td>
+            <td><span class="status-pill ${isPaid ? "status-paid" : "status-pending"}">${escapeHtml(c.paymentStatus)}</span></td>
+            <td>
+              ${!isPaid ? `<button type="button" class="btn btn-gold btn-sm" onclick="markCostPaid('${escapeHtml(c.expenseId)}', '${escapeHtml(c.description)}')">Mark Paid</button>` : "-"}
+            </td>
           </tr>
         `;
       }).join("");
     }
 
-    function onMonthChange() { loadMonthData(false); }
-    function buildReceiptText() { return SHARE_TEXT_MSG; }
+    function renderDashboard() {
+      const month = getActiveMonthKey();
+      document.getElementById("dashMonthBadge").textContent = month;
 
-    async function captureInvoiceBlob() {
-      if (typeof html2canvas === "undefined") {
-        throw new Error("Image library loading");
-      }
-      const card = document.getElementById("invoicePreviewCard");
-      const canvas = await html2canvas(card, {
-        backgroundColor: "#ffffff",
-        scale: 2,
-        useCORS: true,
-        allowTaint: true
+      let gross = 0, received = 0, pending = 0;
+      state.sales.forEach(s => {
+        gross += Number(s.grandTotal) || 0;
+        received += Number(s.received) || 0;
+        pending += Number(s.pending) || 0;
       });
-      return new Promise(resolve => canvas.toBlob(resolve, "image/png"));
-    }
 
-    async function shareToAllApps() {
-      const p = activeSharePayload || getCurrentFormInvoicePayload();
-      const invNo = String(p.invNo || "ZZF-1001").replace(/^#/, "");
-      const shareText = buildReceiptText();
-
-      try {
-        showToast("Opening share menu...");
-        const blob = await captureInvoiceBlob();
-        const file = new File([blob], `${invNo}.png`, { type: "image/png" });
-
-        if (navigator.canShare && navigator.canShare({ files: [file] })) {
-          await navigator.share({ files: [file], title: "Zam Zam Food", text: shareText });
-          return;
+      let paidCosts = 0, unpaidCosts = 0;
+      const catTotals = {};
+      state.costs.forEach(c => {
+        const amt = Number(c.amount) || 0;
+        if (String(c.paymentStatus || "Paid").toLowerCase() === "paid") {
+          paidCosts += amt;
+        } else {
+          unpaidCosts += amt;
         }
-      } catch (err) {
-        if (err && err.name === "AbortError") return;
+        const cat = c.category || "Other";
+        catTotals[cat] = (catTotals[cat] || 0) + amt;
+      });
+
+      const netProfit = gross - paidCosts;
+      const margin = gross > 0 ? ((netProfit / gross) * 100).toFixed(1) : "0.0";
+
+      document.getElementById("kpiGross").textContent = formatPKR(gross);
+      document.getElementById("kpiOrdersSub").textContent = `${state.sales.length} Orders`;
+      document.getElementById("kpiReceived").textContent = formatPKR(received);
+      document.getElementById("kpiPending").textContent = formatPKR(pending);
+      document.getElementById("kpiCosts").textContent = formatPKR(paidCosts);
+      document.getElementById("kpiUnpaidCostsSub").textContent = `${formatPKR(unpaidCosts)} Pending Bills`;
+      document.getElementById("kpiProfit").textContent = formatPKR(netProfit);
+      document.getElementById("kpiMarginSub").textContent = `${margin}% Margin`;
+
+      // Daily Sales Bar Chart (last 7 active dates)
+      const byDate = {};
+      state.sales.forEach(s => {
+        const d = String(s.date || "").slice(5, 10);
+        if (d) byDate[d] = (byDate[d] || 0) + (Number(s.grandTotal) || 0);
+      });
+      const dateKeys = Object.keys(byDate).sort().slice(-7);
+      const barContainer = document.getElementById("dailySalesBarChart");
+      if (!dateKeys.length) {
+        barContainer.innerHTML = `<div style="margin:auto; color:var(--text-muted); font-size:0.84rem;">No sales data to chart yet.</div>`;
+      } else {
+        const maxVal = Math.max(...dateKeys.map(k => byDate[k]), 1);
+        barContainer.innerHTML = dateKeys.map(k => {
+          const val = byDate[k];
+          const pct = Math.max(8, Math.round((val / maxVal) * 82));
+          return `
+            <div class="bar-col">
+              <div class="bar-val">${Math.round(val / 1000)}k</div>
+              <div class="bar-fill" style="height:${pct}%;"></div>
+              <div class="bar-lbl">${escapeHtml(k)}</div>
+            </div>
+          `;
+        }).join("");
       }
 
-      if (navigator.share) {
-        try {
-          await navigator.share({ title: "Zam Zam Food", text: shareText });
-          return;
-        } catch (err) {
-          if (err && err.name === "AbortError") return;
-        }
+      // Expense Category Breakdown
+      const expContainer = document.getElementById("expenseCategoryChart");
+      const cats = Object.keys(catTotals);
+      if (!cats.length) {
+        expContainer.innerHTML = `<div style="color:var(--text-muted); font-size:0.84rem;">No expenses recorded yet.</div>`;
+      } else {
+        const totalExp = cats.reduce((a, b) => a + catTotals[b], 0) || 1;
+        expContainer.innerHTML = `
+          <div style="width:100%; display:flex; flex-direction:column; gap:10px; padding:4px 6px;">
+            ${cats.map(cat => {
+              const val = catTotals[cat];
+              const pct = Math.round((val / totalExp) * 100);
+              return `
+                <div>
+                  <div style="display:flex; justify-content:space-between; font-size:0.78rem; margin-bottom:4px;">
+                    <span>${escapeHtml(cat)}</span>
+                    <strong style="color:var(--gold-light);">${formatPKR(val)} (${pct}%)</strong>
+                  </div>
+                  <div style="height:8px; background:var(--bg-elevated); border-radius:999px; overflow:hidden;">
+                    <div style="height:100%; width:${pct}%; background:linear-gradient(90deg, var(--gold-dark), var(--gold-light));"></div>
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        `;
       }
-
-      await copyInvoiceText();
-      await downloadInvoicePNG();
-    }
-
-    async function copyInvoiceText() {
-      const text = buildReceiptText();
-      try {
-        await navigator.clipboard.writeText(text);
-        showToast("Share message copied");
-      } catch (err) {
-        showToast("Copy failed on this browser.");
-      }
-    }
-
-    async function downloadInvoicePNG() {
-      try {
-        showToast("Generating PNG...");
-        const blob = await captureInvoiceBlob();
-        const p = activeSharePayload || getCurrentFormInvoicePayload();
-        const invNo = String(p.invNo || "ZamZam-Invoice").replace(/^#/, "");
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = `${invNo}.png`;
-        a.click();
-        URL.revokeObjectURL(url);
-        showToast("Invoice PNG downloaded");
-      } catch (err) {
-        showToast("Could not generate image.");
-      }
-    }
-
-    function escapeHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
     }
 
     window.addEventListener("DOMContentLoaded", () => {
-      renderAllBrandLogos();
-      setupMobileManifestOnly();
-      document.getElementById("activeMonthInput").value = getCurrentMonthISO();
-      document.getElementById("costDate").value = getTodayISO();
+      renderBrandLogos();
+      const now = new Date();
+      const ym = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0");
+      document.getElementById("activeMonthInput").value = ym;
+      document.getElementById("costDate").value = now.toISOString().slice(0, 10);
       resetInvoiceForm();
 
-      try {
-        if (sessionStorage.getItem(AUTH_KEY)) {
-          unlockApp();
-        }
-      } catch (e) {}
+      if (sessionStorage.getItem("zzf_auth") === "1") {
+        unlockApp();
+      }
     });
   </script>
 </body>
