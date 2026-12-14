@@ -64,7 +64,7 @@
       min-width: 48px;
       min-height: 48px;
       border-radius: 12px;
-      background: #1a1f29;
+      background: #171b24;
       border: 1.5px solid var(--gold);
       display: flex;
       align-items: center;
@@ -75,26 +75,26 @@
     }
 
     .brand-mark-box.lg {
-      width: 82px;
-      height: 82px;
-      min-width: 82px;
-      min-height: 82px;
-      border-radius: 16px;
+      width: 86px;
+      height: 86px;
+      min-width: 86px;
+      min-height: 86px;
+      border-radius: 18px;
       margin: 0 auto 10px;
     }
 
     .brand-mark-box.inv {
-      width: 54px;
-      height: 54px;
-      min-width: 54px;
-      min-height: 54px;
-      border-radius: 10px;
-      background: #1a1f29;
-      border: 1.5px solid var(--gold);
+      width: 62px;
+      height: 62px;
+      min-width: 62px;
+      min-height: 62px;
+      border-radius: 12px;
+      background: #171b24;
+      border: 2px solid #eab308;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.14);
     }
 
-    .brand-mark-box img,
-    .brand-mark-box svg {
+    .brand-mark-box img {
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -295,15 +295,8 @@
     .kpi-value { font-size: 1.2rem; font-weight: 800; color: var(--text-primary); word-break: break-word; }
     .kpi-sub { font-size: 0.73rem; color: var(--text-muted); margin-top: 3px; }
 
-    .dash-charts-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
-    }
-
-    @media (max-width: 820px) {
-      .dash-charts-grid { grid-template-columns: 1fr; }
-    }
+    .dash-charts-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    @media (max-width: 820px) { .dash-charts-grid { grid-template-columns: 1fr; } }
 
     .dash-tag {
       font-size: 0.74rem;
@@ -360,8 +353,6 @@
       align-items: center;
       justify-content: center;
     }
-
-    .trend-chart-box svg { width: 100%; height: 100%; overflow: visible; }
 
     .view-section { display: none; }
     .view-section.active { display: block; }
@@ -500,7 +491,7 @@
     .share-modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(18, 22, 30, 0.76);
+      background: rgba(15, 19, 27, 0.82);
       display: none;
       align-items: center;
       justify-content: center;
@@ -513,12 +504,12 @@
 
     .share-modal-box {
       width: 100%;
-      max-width: 540px;
+      max-width: 560px;
       background: var(--bg-surface);
       border: 1.5px solid var(--border-gold);
       border-radius: 16px;
       padding: 16px;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
       max-height: 92vh;
       overflow-y: auto;
     }
@@ -533,95 +524,177 @@
     }
 
     .modal-top h3 { font-size: 1.02rem; color: var(--gold-light); font-weight: 800; }
-    .share-primary-row { margin-top: 12px; }
-    .share-fallback-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px; }
+
+    .share-caption-box {
+      margin-top: 12px;
+      background: var(--bg-base);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+    }
+
+    .share-caption-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--gold-light);
+    }
+
+    .share-caption-text {
+      width: 100%;
+      min-height: 82px;
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+      line-height: 1.45;
+      resize: vertical;
+      padding: 0;
+    }
+
+    .share-caption-text:focus {
+      background: transparent;
+      border: none;
+    }
+
+    .share-primary-row { margin-top: 10px; }
+    .share-fallback-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 8px; }
     @media (max-width: 480px) { .share-fallback-grid { grid-template-columns: 1fr; } }
 
     .invoice-paper {
       background: #ffffff;
-      border: 2px solid var(--gold);
-      border-radius: 14px;
-      padding: 16px;
-      color: #1e293b;
+      border: 2.5px solid #eab308;
+      border-radius: 16px;
+      padding: 20px;
+      color: #0f172a;
       position: relative;
       overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: geometricPrecision;
     }
 
     .invoice-paper::after {
       content: "";
       position: absolute;
       top: 0; left: 0; right: 0;
-      height: 5px;
-      background: linear-gradient(90deg, var(--red) 0%, var(--gold) 50%, var(--red) 100%);
+      height: 6px;
+      background: linear-gradient(90deg, #dc2626 0%, #eab308 50%, #dc2626 100%);
     }
 
-    .inv-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; padding-bottom: 12px; border-bottom: 1.5px solid #e2e8f0; flex-wrap: wrap; }
-    .inv-brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .inv-shop-name { font-size: 1.05rem; font-weight: 800; color: #1e293b; }
-    .inv-shop-meta { font-size: 0.7rem; color: #475569; line-height: 1.35; margin-top: 2px; }
+    .inv-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 2px solid #e2e8f0;
+      flex-wrap: wrap;
+    }
+
+    .inv-brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .inv-shop-name { font-size: 1.18rem; font-weight: 800; color: #0f172a; letter-spacing: 0.2px; line-height: 1.2; }
+    .inv-shop-meta { font-size: 0.74rem; color: #334155; font-weight: 500; line-height: 1.42; margin-top: 3px; }
+
     .inv-badge-box { text-align: right; }
-    .inv-title-tag { display: inline-block; background: var(--red); color: #fff; font-size: 0.66rem; font-weight: 800; padding: 3px 9px; border-radius: 999px; letter-spacing: 0.7px; }
-    .inv-num { font-size: 0.85rem; font-weight: 800; color: #0f172a; margin-top: 4px; }
-    .inv-date { font-size: 0.72rem; color: #64748b; }
+    .inv-title-tag {
+      display: inline-block;
+      background: #dc2626;
+      color: #ffffff;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.8px;
+    }
+    .inv-from-sub { font-size: 0.74rem; font-weight: 700; color: #b45309; margin-top: 5px; }
+    .inv-num { font-size: 0.92rem; font-weight: 800; color: #0f172a; margin-top: 2px; }
+    .inv-date { font-size: 0.74rem; font-weight: 600; color: #475569; margin-top: 1px; }
 
     .inv-customer-bar {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
+      align-items: center;
       gap: 10px;
       background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 10px;
-      padding: 10px 12px;
-      margin: 12px 0;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 11px 14px;
+      margin: 14px 0;
     }
 
-    .inv-cust-label { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.6px; color: #b45309; font-weight: 800; }
-    .inv-cust-name { font-size: 0.92rem; font-weight: 700; color: #0f172a; }
-    .inv-cust-phone { font-size: 0.76rem; color: #475569; }
+    .inv-cust-label { font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.7px; color: #b45309; font-weight: 800; }
+    .inv-cust-name { font-size: 0.98rem; font-weight: 800; color: #0f172a; margin-top: 1px; }
+    .inv-cust-phone { font-size: 0.78rem; font-weight: 600; color: #475569; margin-top: 1px; }
 
     .inv-deal-banner {
       background: #fef9c3;
-      border-left: 4px solid var(--gold-dark);
-      padding: 7px 11px;
-      border-radius: 6px;
-      margin-bottom: 12px;
-      font-size: 0.78rem;
+      border: 1px solid #fde047;
+      border-left: 4.5px solid #ca8a04;
+      padding: 8px 12px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+      font-size: 0.8rem;
       color: #713f12;
-      font-weight: 700;
+      font-weight: 800;
     }
 
-    .inv-table { width: 100%; border-collapse: collapse; margin-bottom: 12px; }
-    .inv-table th { text-align: left; font-size: 0.68rem; text-transform: uppercase; color: #1e293b; background: #f1f5f9; padding: 7px 6px; border-bottom: 1.5px solid #cbd5e1; }
+    .inv-table { width: 100%; border-collapse: collapse; margin-bottom: 14px; }
+    .inv-table th {
+      text-align: left;
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: #0f172a;
+      background: #f1f5f9;
+      padding: 8px 8px;
+      border-bottom: 2px solid #cbd5e1;
+    }
     .inv-table th:nth-child(2), .inv-table td:nth-child(2) { text-align: center; }
     .inv-table th:nth-child(3), .inv-table td:nth-child(3), .inv-table th:nth-child(4), .inv-table td:nth-child(4) { text-align: right; }
-    .inv-table td { padding: 8px 6px; font-size: 0.8rem; border-bottom: 1px dashed #cbd5e1; color: #1e293b; }
+    .inv-table td {
+      padding: 9px 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      border-bottom: 1px dashed #cbd5e1;
+      color: #0f172a;
+    }
 
-    .inv-totals { margin-left: auto; width: 100%; max-width: 260px; display: flex; flex-direction: column; gap: 5px; font-size: 0.8rem; }
-    .inv-tot-row { display: flex; justify-content: space-between; color: #475569; }
-    .inv-tot-row.grand { border-top: 1.5px solid #cbd5e1; padding-top: 7px; margin-top: 2px; font-size: 0.96rem; font-weight: 800; color: #0f172a; }
-    .inv-tot-row.pending { color: #dc2626; font-weight: 700; }
+    .inv-totals { margin-left: auto; width: 100%; max-width: 275px; display: flex; flex-direction: column; gap: 6px; font-size: 0.84rem; }
+    .inv-tot-row { display: flex; justify-content: space-between; color: #334155; font-weight: 600; }
+    .inv-tot-row.grand {
+      border-top: 2px solid #cbd5e1;
+      padding-top: 8px;
+      margin-top: 3px;
+      font-size: 1rem;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .inv-tot-row.pending { color: #dc2626; font-weight: 800; }
 
     .inv-footer {
-      margin-top: 14px;
-      padding-top: 10px;
-      border-top: 1px solid #e2e8f0;
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1.5px solid #e2e8f0;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
     }
 
-    .inv-footer-left { font-size: 0.76rem; font-weight: 800; color: #1e293b; white-space: nowrap; flex-shrink: 0; }
-    .inv-thanks { font-size: 0.76rem; font-weight: 800; color: #b45309; text-align: right; white-space: nowrap; flex-shrink: 0; }
+    .inv-footer-left { font-size: 0.8rem; font-weight: 800; color: #0f172a; white-space: nowrap; flex-shrink: 0; }
+    .inv-thanks { font-size: 0.8rem; font-weight: 800; color: #b45309; text-align: right; white-space: nowrap; flex-shrink: 0; }
 
-    .status-pill { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 0.68rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; white-space: nowrap; }
+    .status-pill { display: inline-block; padding: 4px 11px; border-radius: 999px; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px; white-space: nowrap; }
     .data-table .status-paid { background: var(--green-soft); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.4); }
     .data-table .status-partial { background: rgba(240, 196, 58, 0.2); color: var(--gold-light); border: 1px solid rgba(240, 196, 58, 0.45); }
     .data-table .status-pending { background: var(--red-soft); color: #fca5a5; border: 1px solid rgba(229, 57, 53, 0.4); }
-    .invoice-paper .status-paid { background: #dcfce7; color: #15803d; border: 1px solid #86efac; }
-    .invoice-paper .status-partial { background: #fef9c3; color: #a16207; border: 1px solid #fde047; }
-    .invoice-paper .status-pending { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }
+    .invoice-paper .status-paid { background: #dcfce7; color: #15803d; border: 1.5px solid #86efac; }
+    .invoice-paper .status-partial { background: #fef9c3; color: #a16207; border: 1.5px solid #fde047; }
+    .invoice-paper .status-pending { background: #fee2e2; color: #b91c1c; border: 1.5px solid #fca5a5; }
 
     .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: var(--radius-sm); }
     table.data-table { width: 100%; min-width: 720px; border-collapse: collapse; font-size: 0.84rem; }
@@ -972,7 +1045,7 @@
   <div id="shareModalBackdrop" class="share-modal-backdrop" onclick="if(event.target===this) closeShareModal()">
     <div class="share-modal-box">
       <div class="modal-top">
-        <h3>Customer Invoice Preview</h3>
+        <h3>HD Customer Invoice Preview</h3>
         <button type="button" class="btn btn-outline btn-sm" onclick="closeShareModal()">✕ Close</button>
       </div>
 
@@ -991,6 +1064,7 @@
           </div>
           <div class="inv-badge-box">
             <span class="inv-title-tag">INVOICE</span>
+            <div class="inv-from-sub">From Zam Zam Food</div>
             <div class="inv-num" id="prevInvNum">#ZZF-000000</div>
             <div class="inv-date" id="prevInvDate">2026-12-14</div>
           </div>
@@ -999,7 +1073,7 @@
         <div class="inv-customer-bar">
           <div>
             <div class="inv-cust-label">Billed To</div>
-            <div class="inv-cust-name" id="prevCustName">Walk-in Customer</div>
+            <div class="inv-cust-name" id="prevCustName">Valued Customer</div>
             <div class="inv-cust-phone" id="prevCustPhone"></div>
           </div>
           <span id="prevStatusPill" class="status-pill status-pending">PENDING</span>
@@ -1052,13 +1126,21 @@
         </div>
       </div>
 
+      <div class="share-caption-box">
+        <div class="share-caption-head">
+          <span>Share Message (Customer Personalized)</span>
+          <button type="button" class="btn btn-outline btn-sm" style="padding:3px 8px; font-size:0.7rem;" onclick="copyShareCaption()">Copy Text</button>
+        </div>
+        <textarea id="shareCaptionText" class="share-caption-text"></textarea>
+      </div>
+
       <div class="share-primary-row">
         <button type="button" class="btn btn-share-main" style="width:100%;" onclick="shareInvoiceImage()">
-          Share Invoice Image (WhatsApp / Apps)
+          Share HD Invoice + Message
         </button>
       </div>
       <div class="share-fallback-grid">
-        <button type="button" class="btn btn-gold" onclick="downloadInvoiceImage()">Download PNG</button>
+        <button type="button" class="btn btn-gold" onclick="downloadInvoiceImage()">Download HD PNG</button>
         <button type="button" class="btn btn-outline" onclick="window.print()">Print / PDF</button>
       </div>
     </div>
@@ -1068,14 +1150,18 @@
 
   <script>
     // Agar aap GitHub Pages par host kar rahe hain to apna Apps Script Web App URL yahan paste karein:
-    const API_URL = "https://script.google.com/macros/s/AKfycbwUefELTkxJvlFYngLL7xTxM4b8dh7BpHSvhl64bMccLQ6RvQAg5u9NuOATO7cS-Vuu/exec";
+    const API_URL = "";
 
-    const DEFAULT_LOGO_SVG = `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-      <rect width="100" height="100" fill="#181c24"/>
-      <circle cx="50" cy="50" r="42" fill="none" stroke="#f0c43a" stroke-width="3"/>
-      <text x="50" y="46" text-anchor="middle" fill="#f0c43a" font-size="22" font-weight="800" font-family="sans-serif">ZZF</text>
-      <text x="50" y="66" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="700" font-family="sans-serif">ZAM ZAM</text>
-    </svg>`;
+    const GITHUB_LOGO_PATH = "./ZamZam%20logo.png";
+
+    const FALLBACK_LOGO_DATA_URL = "data:image/svg+xml;base64," + btoa(
+      `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+        <rect width="240" height="240" rx="44" fill="#171b24"/>
+        <circle cx="120" cy="120" r="96" fill="none" stroke="#f0c43a" stroke-width="7"/>
+        <text x="120" y="110" text-anchor="middle" fill="#fde073" font-size="52" font-weight="900" font-family="Arial, sans-serif">ZZF</text>
+        <text x="120" y="154" text-anchor="middle" fill="#ffffff" font-size="20" font-weight="800" font-family="Arial, sans-serif">ZAM ZAM FOOD</text>
+      </svg>`
+    );
 
     let state = {
       sales: [],
@@ -1139,12 +1225,17 @@
       t._timer = setTimeout(() => t.classList.remove("show"), 3000);
     }
 
+    function getActiveLogoSrc() {
+      const uploaded = localStorage.getItem("zzf_uploaded_logo");
+      return uploaded || GITHUB_LOGO_PATH;
+    }
+
     function renderBrandLogos() {
-      const savedLogo = localStorage.getItem("zzf_custom_logo");
-      const content = savedLogo ? `<img src="${savedLogo}" alt="Zam Zam Food" />` : DEFAULT_LOGO_SVG;
+      const src = getActiveLogoSrc();
+      const html = `<img src="${src}" alt="Zam Zam Food Logo" crossorigin="anonymous" onerror="if(this.dataset.fb!=='1'){this.dataset.fb='1';this.src='${FALLBACK_LOGO_DATA_URL}';}" />`;
       ["loginLogoSlot", "headerLogoSlot", "invLogoSlot"].forEach(id => {
         const el = document.getElementById(id);
-        if (el) el.innerHTML = content;
+        if (el) el.innerHTML = html;
       });
     }
 
@@ -1153,7 +1244,7 @@
       if (!file) return;
       const reader = new FileReader();
       reader.onload = function(e) {
-        localStorage.setItem("zzf_custom_logo", e.target.result);
+        localStorage.setItem("zzf_uploaded_logo", e.target.result);
         renderBrandLogos();
         showToast("Logo updated!");
       };
@@ -1355,7 +1446,7 @@
       return {
         invoiceNo: document.getElementById("invNumber").value.trim() || generateInvoiceNo(),
         date: document.getElementById("invDate").value || new Date().toISOString().slice(0, 10),
-        customerName: document.getElementById("custName").value.trim() || "Walk-in Customer",
+        customerName: document.getElementById("custName").value.trim() || "Valued Customer",
         phone: document.getElementById("custPhone").value.trim(),
         isDeal: isDeal,
         dealNote: dealNote,
@@ -1369,6 +1460,24 @@
         pending: calc.pending,
         status: status
       };
+    }
+
+    function buildAttractiveShareMessage(inv) {
+      const cust = (inv.customerName || "Valued Customer").trim();
+      const invNo = inv.invoiceNo || "Invoice";
+      const gt = formatPKR(inv.grandTotal);
+      const pend = Number(inv.pending) || 0;
+      const statusLine = pend > 0
+        ? `Grand Total: *${gt}* | Pending Balance: *${formatPKR(pend)}*`
+        : `Grand Total: *${gt}* (Paid in Full)`;
+
+      return [
+        `Assalam-o-Alaikum *${cust}*!`,
+        `Thank you for ordering from *ZAM ZAM FOOD* — Bhook ka Best Mood.`,
+        `Invoice *#${invNo}* (${String(inv.date || "").slice(0, 10)})`,
+        `${statusLine}`,
+        `For orders & support: 0303-9115889 | 0323-6502324`
+      ].join("\n");
     }
 
     async function saveSaleToSheet() {
@@ -1425,7 +1534,7 @@
       }
 
       const parts = cleaned.split(",").map(s => s.trim()).filter(Boolean);
-      const parsed = parts.map(p => {
+      return parts.map(p => {
         const m = p.match(/^(.+?)\s*\(x(\d+(?:\.\d+)?)(?:\s*@\s*(\d+(?:\.\d+)?))?\)$/i);
         if (m) {
           const name = m[1].trim();
@@ -1435,15 +1544,15 @@
         }
         return { name: p, qty: 1, rate: parts.length === 1 ? fallbackTotal : 0, total: parts.length === 1 ? fallbackTotal : 0 };
       });
-      return parsed;
     }
 
     function openShareModalWithData(inv) {
+      renderBrandLogos();
       state.activeInvoiceSnapshot = inv;
 
       document.getElementById("prevInvNum").textContent = "#" + (inv.invoiceNo || "");
       document.getElementById("prevInvDate").textContent = String(inv.date || "").slice(0, 10);
-      document.getElementById("prevCustName").textContent = inv.customerName || "Walk-in Customer";
+      document.getElementById("prevCustName").textContent = inv.customerName || "Valued Customer";
       document.getElementById("prevCustPhone").textContent = inv.phone || "";
 
       const pill = document.getElementById("prevStatusPill");
@@ -1500,11 +1609,10 @@
 
       document.getElementById("prevGrandTotal").textContent = formatPKR(gt);
       document.getElementById("prevReceived").textContent = formatPKR(rec);
-
-      const pendRow = document.getElementById("prevPendingRow");
-      pendRow.style.display = "flex";
+      document.getElementById("prevPendingRow").style.display = "flex";
       document.getElementById("prevPending").textContent = formatPKR(pend);
 
+      document.getElementById("shareCaptionText").value = buildAttractiveShareMessage(inv);
       document.getElementById("shareModalBackdrop").classList.add("open");
     }
 
@@ -1512,31 +1620,57 @@
       document.getElementById("shareModalBackdrop").classList.remove("open");
     }
 
+    function copyShareCaption() {
+      const txt = document.getElementById("shareCaptionText").value;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => showToast("Message copied!"));
+      } else {
+        const ta = document.getElementById("shareCaptionText");
+        ta.select();
+        document.execCommand("copy");
+        showToast("Message copied!");
+      }
+    }
+
     async function captureInvoiceBlob() {
+      renderBrandLogos();
       const card = document.getElementById("invoicePreviewCard");
-      const canvas = await html2canvas(card, { scale: 2, backgroundColor: "#ffffff", useCORS: true });
-      return new Promise(resolve => canvas.toBlob(resolve, "image/png"));
+      const canvas = await html2canvas(card, {
+        scale: 3,
+        backgroundColor: "#ffffff",
+        useCORS: true,
+        allowTaint: true,
+        logging: false
+      });
+      return new Promise(resolve => canvas.toBlob(resolve, "image/png", 1.0));
     }
 
     async function shareInvoiceImage() {
       try {
         const blob = await captureInvoiceBlob();
         const invNo = (state.activeInvoiceSnapshot && state.activeInvoiceSnapshot.invoiceNo) || "Invoice";
+        const caption = document.getElementById("shareCaptionText").value.trim() ||
+          buildAttractiveShareMessage(state.activeInvoiceSnapshot || {});
         const file = new File([blob], `${invNo}.png`, { type: "image/png" });
 
         if (navigator.canShare && navigator.canShare({ files: [file] })) {
           await navigator.share({
             files: [file],
             title: `Zam Zam Food — ${invNo}`,
-            text: `Invoice ${invNo} from Zam Zam Food`
+            text: caption
           });
         } else {
           await downloadInvoiceImage();
-          showToast("Image downloaded! Ab WhatsApp par attach kar dein");
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(caption);
+            showToast("HD PNG downloaded & message copied for WhatsApp!");
+          } else {
+            showToast("HD PNG downloaded! Ab WhatsApp par attach kar dein");
+          }
         }
       } catch (err) {
         if (err && err.name !== "AbortError") {
-          showToast("Share cancel ya unsupported — PNG download kar lein");
+          showToast("Share cancel ya unsupported — HD PNG download kar lein");
         }
       }
     }
@@ -1547,7 +1681,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `${invNo}.png`;
+      a.download = `${invNo}-HD.png`;
       a.click();
       URL.revokeObjectURL(url);
     }
@@ -1731,7 +1865,6 @@
       document.getElementById("kpiProfit").textContent = formatPKR(netProfit);
       document.getElementById("kpiMarginSub").textContent = `${margin}% Margin`;
 
-      // Daily Sales Bar Chart (last 7 active dates)
       const byDate = {};
       state.sales.forEach(s => {
         const d = String(s.date || "").slice(5, 10);
@@ -1756,7 +1889,6 @@
         }).join("");
       }
 
-      // Expense Category Breakdown
       const expContainer = document.getElementById("expenseCategoryChart");
       const cats = Object.keys(catTotals);
       if (!cats.length) {
