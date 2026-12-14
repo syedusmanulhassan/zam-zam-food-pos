@@ -1462,24 +1462,16 @@
       };
     }
 
-    function buildAttractiveShareMessage(inv) {
+      function buildAttractiveShareMessage(inv) {
       const cust = (inv.customerName || "Valued Customer").trim();
-      const invNo = inv.invoiceNo || "Invoice";
-      const gt = formatPKR(inv.grandTotal);
-      const pend = Number(inv.pending) || 0;
-      const statusLine = pend > 0
-        ? `Grand Total: *${gt}* | Pending Balance: *${formatPKR(pend)}*`
-        : `Grand Total: *${gt}* (Paid in Full)`;
 
       return [
-        `Assalam-o-Alaikum *${cust}*!`,
-        `Thank you for ordering from *ZAM ZAM FOOD* — Bhook ka Best Mood.`,
-        `Invoice *#${invNo}* (${String(inv.date || "").slice(0, 10)})`,
-        `${statusLine}`,
-        `For orders & support: 0303-9115889 | 0323-6502324`
+        `Assalam-o-Alaikum *${cust}*! ✨`,
+        `Aapki *ZAM ZAM FOOD* (*Bhook ka Best Mood*) ki invoice haazir hai — shukriya! 🍔💛`,
+        `Dubara order ya complain k liye contact kre 0303-9115889 | 0323-6502324`
       ].join("\n");
     }
-
+    
     async function saveSaleToSheet() {
       const invData = buildCurrentInvoiceData();
       if (!invData.items.length || invData.grandTotal <= 0) {
